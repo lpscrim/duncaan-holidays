@@ -65,14 +65,12 @@ export default async function RootLayout({
         className={`bg-foreground min-h-lvh overflow-x-hidden ${josefinSans.variable} ${karla.variable} antialiased`}
       >
         {!isAdminRoute && <LenisScroll />}
-        {!isHomePage && (
           <Header
             siteName={config.site_name}
             siteTagline={config.site_tagline}
             contactPhone={config.contact_phone}
             properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
           />
-        )}
         {children}
         <Footer
           siteName={config.site_name}

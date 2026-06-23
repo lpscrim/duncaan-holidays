@@ -68,7 +68,7 @@ export default function Header({
   // Close dropdown on route change
   useEffect(() => { setDropdownOpen(false); }, [pathname]);
 
-  if (pathname?.startsWith("/admin")) return null;
+if (pathname === "/" || pathname?.startsWith("/admin")) return null;
 
   // Nav links: property-scoped when on a property, root-scoped otherwise
   const base = currentProperty ? `/${currentProperty.slug}` : "";
