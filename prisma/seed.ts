@@ -3,9 +3,14 @@ dotenvConfig({ path: ".env.local" });
 dotenvConfig({ path: ".env" });
 
 import { PrismaClient } from "@prisma/client";
+import { PrismaLibSql } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient();
+const adapter = new PrismaLibSql({
+  url: process.env.DATABASE_URL ?? "file:./prisma/dev.db",
+  authToken: process.env.TURSO_AUTH_TOKEN || undefined,
+});
+const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log("Seeding database…");
