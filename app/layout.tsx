@@ -53,7 +53,6 @@ export default async function RootLayout({
 }>) {
   const pathname = (await headers()).get("x-pathname") ?? "";
   const isAdminRoute = pathname.startsWith("/admin");
-  const isHomePage = pathname === "/" || pathname === "";
   const [config, properties] = await Promise.all([
     getSiteConfig(),
     getActiveProperties(),
