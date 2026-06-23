@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Karla, Josefin_Sans } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
 import Header from "../components/Layout/Header";
 import Footer from "../components/Layout/Footer";
@@ -20,22 +19,6 @@ const josefinSans = Josefin_Sans({
   variable: "--font-josefin-sans",
   subsets: ["latin"],
   weight: ["400", "600"],
-  display: "swap",
-});
-
-const jost = localFont({
-  src: [
-    { path: "../public/font/Jost/static/Jost-Regular.ttf", weight: "400", style: "normal" },
-    { path: "../public/font/Jost/static/Jost-Medium.ttf", weight: "500", style: "normal" },
-    { path: "../public/font/Jost/static/Jost-SemiBold.ttf", weight: "600", style: "normal" },
-  ],
-  variable: "--font-jost",
-  display: "swap",
-});
-
-const simplifica = localFont({
-  src: "../public/font/simplifica-webfont/SIMPLIFICA Typeface.woff",
-  variable: "--font-simplifica",
   display: "swap",
 });
 
@@ -75,7 +58,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className="bg-foreground">
       <body
-        className={`bg-foreground min-h-lvh overflow-x-hidden ${josefinSans.variable} ${karla.variable} ${jost.variable} ${simplifica.variable} antialiased`}
+        className={`bg-foreground min-h-lvh overflow-x-hidden ${josefinSans.variable} ${karla.variable} antialiased`}
       >
         {!isAdminRoute && <LenisScroll />}
         <Header
