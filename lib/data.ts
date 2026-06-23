@@ -95,13 +95,37 @@ export const getPropertyBySlug = cache(async (slug: string) => {
   }
 });
 
-/** Rooms belonging to a group property (e.g., BnB rooms). */
+/** Rooms belong to a group property (e.g., BnB rooms). */
 export const getPropertyRooms = cache(async (parentId: string) => {
   try {
     return await prisma.property.findMany({
       where: { parentId, isActive: true },
       orderBy: { order: "asc" },
     });
+  } catch {
+    return [];
+  }
+});
+
+/**
+ * Returns all visible sections whose slug starts with `{propertySlug}-`
+ * but are not the hero/about/location sections (those are homepage sections).
+ * Used to populate the per-property rooms page.
+ */
+export const getPropertyRoomSections = cache(async (propertySlug: string) => {
+  const EXCLUDED_SUFFIXES = ["-hero", "-about", "-location"];
+  try {
+    const sections = await prisma.section.findMany({
+      where: {
+        isVisible: true,
+        slug: { startsWith: `${propertySlug}-` },
+      },
+      orderBy: { order: "asc" },
+      include: { images: { orderBy: { order: "asc" } } },
+    });
+    return sections.filter(
+      (s) => !EXCLUDED_SUFFIXES.some((suffix) => s.slug.endsWith(suffix))
+    );
   } catch {
     return [];
   }

@@ -6,7 +6,7 @@ import Footer from "../components/Layout/Footer";
 import LenisScroll from "../components/Animations/LenisScroll";
 import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
-import { getSiteConfig } from "@/lib/data";
+import { getSiteConfig, getActiveProperties } from "@/lib/data";
 
 const karla = Karla({
   variable: "--font-karla",
@@ -53,7 +53,10 @@ export default async function RootLayout({
 }>) {
   const pathname = (await headers()).get("x-pathname") ?? "";
   const isAdminRoute = pathname.startsWith("/admin");
-  const config = await getSiteConfig();
+  const [config, properties] = await Promise.all([
+    getSiteConfig(),
+    getActiveProperties(),
+  ]);
 
   return (
     <html lang="en" className="bg-foreground">
@@ -65,6 +68,7 @@ export default async function RootLayout({
           siteName={config.site_name}
           siteTagline={config.site_tagline}
           contactPhone={config.contact_phone}
+          properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
         />
         {children}
         <Footer
