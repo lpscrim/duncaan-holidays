@@ -59,8 +59,8 @@ export default async function BookPage() {
           )}
         </p>
         <BookingForm
+          propertySlug="cottage"
           nightlyRate={effectiveNightlyRate}
-          rateSource={rateSource}
           minNights={minNights}
         />
       </div>

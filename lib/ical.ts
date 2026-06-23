@@ -75,8 +75,9 @@ async function fetchOneFeed(url: string): Promise<BlockedRange[]> {
   try {
     const res = await fetch(url, {
       // Cache for 15 minutes — cheap and avoids hammering Airbnb/Booking.com
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       next: { revalidate: 900 },
-    });
+    } as RequestInit & { next?: { revalidate?: number } });
     if (!res.ok) return [];
     const text = await res.text();
     return parseICal(text);
