@@ -30,12 +30,12 @@ export default async function Home() {
       {properties.length === 0 ? (
         <p className="text-gray-400 text-sm">No properties available at the moment.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl w-full mx-auto">
+        <div className="flex mx-auto justify-around w-full max-w-5xl flex-wrap ">
           {properties.map((property) => (
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group block rounded-xl border border-gray-200 bg-white p-8 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+              className="group block rounded-xl border border-gray-200 bg-white px-16 py-8 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
             >
               <div className="space-y-3">
                 <h2 className="text-xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors">
