@@ -1,0 +1,200 @@
+import type { Metadata } from "next";
+import { CldImage } from "@/components/UI/CloudinaryImage";
+import { getAllSections, getSection, getSiteConfig } from "@/lib/data";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await getSiteConfig();
+  const siteName = config.site_name || "Your Property";
+  return {
+    title: `Rooms & Features | ${siteName}`,
+    description:
+      config.rooms_description ||
+      `Explore the rooms and features at ${siteName}.`,
+    alternates: { canonical: "/rooms" },
+    openGraph: {
+      title: `Rooms & Features | ${siteName}`,
+      description:
+        config.rooms_description ||
+        `Explore the rooms and features at ${siteName}.`,
+      url: "/rooms",
+      type: "website",
+    },
+  };
+}
+
+const ROOM_SLUGS = [
+  "living-room",
+  "kitchen",
+  "bedroom-1",
+  "bedroom-2",
+  "bedroom-3",
+  "bathroom",
+  "dining",
+  "outside",
+  "surroundings",
+];
+
+function HeroImage({
+  image,
+  priority = false,
+}: {
+  image: { id: string; publicId: string; alt: string };
+  priority?: boolean;
+}) {
+  return (
+    <div className="w-full lg:max-w-md xl:max-w-[496px]">
+      <div className="relative aspect-video lg:aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden">
+        <CldImage
+          src={image.publicId}
+          alt={image.alt || "Room photo"}
+          fill
+          priority={priority}
+          sizes="(max-width: 1024px) 100vw, 496px"
+          className="object-cover"
+          quality="auto"
+        />
+        <div className="bg-background/0 absolute inset-0" />
+      </div>
+    </div>
+  );
+}
+
+function ExtraImagesGrid({
+  images,
+  wideFirst,
+}: {
+  images: { id: string; publicId: string; alt: string }[];
+  wideFirst: boolean;
+}) {
+  if (images.length === 0) return null;
+  const [a, b] = images;
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {a && (
+        <div
+          className={`relative aspect-video bg-secondary/30 rounded-sm overflow-hidden ${
+            wideFirst ? "md:col-span-2" : "md:aspect-auto"
+          }`}
+        >
+          <CldImage
+            src={a.publicId}
+            alt={a.alt || "Room photo"}
+            fill
+            loading="lazy"
+            sizes={wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
+            className="object-cover"
+            quality="auto"
+          />
+          <div className="bg-background/5 absolute inset-0" />
+        </div>
+      )}
+      {b && (
+        <div
+          className={`relative aspect-video bg-secondary/30 rounded-sm overflow-hidden ${
+            !wideFirst ? "md:col-span-2" : "md:aspect-auto"
+          }`}
+        >
+          <CldImage
+            src={b.publicId}
+            alt={b.alt || "Room photo"}
+            fill
+            loading="lazy"
+            sizes={!wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
+            className="object-cover"
+            quality="auto"
+          />
+          <div className="bg-background/5 absolute inset-0" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default async function Rooms() {
+  const [allSections, config, aboutSection] = await Promise.all([
+    getAllSections({ allImages: true }),
+    getSiteConfig(),
+    getSection("about"),
+  ]);
+
+  const roomSections = allSections.filter((s) => ROOM_SLUGS.includes(s.slug));
+  const siteName = config.site_name || "Your Property";
+  const aboutMetadata = (() => { try { return JSON.parse(aboutSection?.metadata ?? "{}"); } catch { return {}; } })();
+  const features: { label: string }[] = aboutMetadata.features ?? [];
+
+  return (
+    <section
+      id="rooms"
+      className="container mx-auto space-y-16 px-2 py-16 lg:py-32"
+    >
+      <div className="text-center max-w-4xl mx-auto space-y-4 pt-18 pb-8 border-b border-foreground/20">
+        <div className="px-4">
+          <h1 className="text-foreground underline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl pb-8">
+            Rooms &amp; Features
+          </h1>
+          <p className="px-4 py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed">
+            {config.rooms_intro ||
+              `Explore all that ${siteName} has to offer.`}
+          </p>
+        </div>
+      </div>
+
+      {roomSections.length === 0 && (
+        <div className="text-center py-24 text-foreground/40">
+          <p>Room content will appear here once added in the admin panel.</p>
+        </div>
+      )}
+
+      {roomSections.map((section, index) => {
+        const isEven = index % 2 === 0;
+        const [hero, ...extras] = section.images;
+        return (
+          <div key={section.id} className="space-y-4">
+            <div
+              className={`flex flex-col gap-y-8 ${
+                isEven ? "lg:flex-row" : "lg:flex-row-reverse"
+              } lg:items-start lg:justify-between`}
+            >
+              <div className="px-8 lg:px-16 py-4 flex-1">
+                <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
+                  {section.title || section.name}
+                </h2>
+                <div className="w-16 h-1 bg-accent my-4 rounded" />
+                {section.subtitle && (
+                  <p className="text-foreground/70 text-lg mb-2 italic">
+                    {section.subtitle}
+                  </p>
+                )}
+                <p className="px-4 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed">
+                  {section.description || "Description coming soon."}
+                </p>
+              </div>
+
+              {hero && <HeroImage image={hero} priority={index === 0} />}
+            </div>
+
+            <ExtraImagesGrid images={extras.slice(0, 2)} wideFirst={isEven} />
+          </div>
+        );
+      })}
+
+      {features.length > 0 && (
+        <div className="py-8 xl:py-12 rounded-lg bg-foreground text-background">
+          <h3 className="px-6 sm:px-12 text-background mb-6 text-lg font-semibold tracking-wide xl:text-xl">
+            {aboutSection?.subtitle || "FEATURES & AMENITIES"}
+          </h3>
+          <div className="px-8 sm:px-16 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
+            {features.map((f, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <svg className="text-primary h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-sm font-medium">{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

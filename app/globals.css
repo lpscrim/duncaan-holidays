@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "react-day-picker/style.css";
+
+html {
+  scrollbar-gutter: stable;
+}
+
+@theme {
+  --background: #f0e8e0;
+  --foreground: #0b121b;
+  --color-background: #f0e8e0;
+  --color-foreground: #0b121b;
+  --color-primary: #6C9A8B;
+  --color-secondary: #32726d;
+  --color-accent: #e9d7d3;
+  --color-button: #864d34;
+  --font-karla: var(--font-karla);
+  --font-josefin-sans: var(--font-josefin-sans);
+  --font-simplifica: var(--font-simplifica);
+  --font-jost: var(--font-jost);
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 500ms;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-karla), Helvetica, sans-serif;
+}
+
+/* react-day-picker theme overrides */
+.rdp-root {
+  --rdp-accent-color: #6C9A8B;
+  --rdp-accent-background-color: #EED2CC;
+  --rdp-day-font: inherit;
+  font-family: var(--font-karla), Helvetica, sans-serif;
+}
+
+H1, H2, H6, H3, H4, H5 {
+  font-family: var(--font-jost), Helvetica, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.05rem;  
+}
+
+.nav {
+  font-family: var(--font-jost), Helvetica, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.075rem;
+}
+
+#title {
+  font-family: var(--font-simplifica), Helvetica, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.4rem;
+}
+#subtitle {
+  font-family: var(--font-simplifica), Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.2rem;
+}
+
+
+
+/* Animations */
+
+.animated-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-accent, #EED2CC);
+  border-radius: 0.375rem;
+  opacity: 0;
+  transition: opacity var(--motion-slow) cubic-bezier(0.4,0,0.2,1);
+  pointer-events: none;
+}
+
+.animated-border:hover::after,
+.animated-border:focus-visible::after {
+  opacity: 1;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drop-in {
+  animation: dropIn var(--motion-slow) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 2s linear forwards;
+}
+
+
+
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  opacity: 0;
+  animation: slideInRight 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+
+.line-animate-horizontal {
+  opacity: 0;
+  width: 0;
+  animation: lineGrowHorizontal 0.8s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes lineGrowHorizontal {
+  to {
+    opacity: 1;
+    width: 70%;
+  }
+}
+
+.line-animate-vertical {
+  opacity: 0;
+  height: 0;
+  animation: lineGrowVertical 0.8s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes lineGrowVertical {
+  to {
+    opacity: 1;
+    height: 35%;
+  }
+}
+
+
+/*mobile scrollbar hidden*/
+@media (max-width: 640px) {
+  body {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+  }
+  * {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+  }
+
+  ::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+
+}
+
+/* Scrollbar Styles */
+
+
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--foreground);
+  border-radius: 0px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--background);
+  border-radius: 14px;
+  border: 3px solid var(--color-accent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--background);
+}

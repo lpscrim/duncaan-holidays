@@ -1,0 +1,37 @@
+"use client";
+
+import React from "react";
+import { useState } from "react";
+import Contact from "@/components/Contact/ContactForm";
+import Button from "@/components/UI/Button";
+
+export default function ContactButton({
+  children,
+  className,
+  style,
+  contactPhone,
+  ...props
+}: Readonly<{
+  children: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+  contactPhone?: string;
+  [key: string]: unknown;
+}>) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <span className="inline-flex">
+      <Button
+        aria={props["aria-label"] as string | undefined}
+        className={className}
+        onClick={() => setOpen(true)}
+        style={style}
+      >
+        {children}
+      </Button>
+
+      <Contact open={open} setOpen={setOpen} contactPhone={contactPhone} />
+    </span>
+  );
+}

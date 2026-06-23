@@ -1,0 +1,254 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { updateSectionText, toggleSectionVisibility } from "@/app/admin/sections/[slug]/actions";
+import ImageUploader from "./ImageUploader";
+import ImageGrid from "./ImageGrid";
+
+interface SectionEditorProps {
+  section: {
+    id: string;
+    slug: string;
+    name: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    metadata: string;
+    isVisible: boolean;
+    images: {
+      id: string;
+      publicId: string;
+      url: string;
+      alt: string;
+      width: number;
+      height: number;
+      order: number;
+      resourceType: string;
+    }[];
+  };
+}
+
+export default function SectionEditor({ section }: SectionEditorProps) {
+  const [title, setTitle] = useState(section.title);
+  const [subtitle, setSubtitle] = useState(section.subtitle);
+  const [description, setDescription] = useState(section.description);
+  const [saved, setSaved] = useState(false);
+  const [isVisible, setIsVisible] = useState(section.isVisible);
+  const [isPending, startTransition] = useTransition();
+  const [isTogglingVisibility, setIsTogglingVisibility] = useState(false);
+
+  const initialStats: { label: string; value: string }[] = (() => {
+    try { return JSON.parse(section.metadata ?? "{}").stats ?? []; }
+    catch { return []; }
+  })();
+  const [stats, setStats] = useState(initialStats);
+  const initialFeatures: { label: string }[] = (() => {
+    try { return JSON.parse(section.metadata ?? "{}").features ?? []; }
+    catch { return []; }
+  })();
+  const [features, setFeatures] = useState(initialFeatures);
+  const handleToggleVisibility = async () => {
+    setIsTogglingVisibility(true);
+    const next = !isVisible;
+    await toggleSectionVisibility(section.slug, next);
+    setIsVisible(next);
+    setIsTogglingVisibility(false);
+  };
+
+  const handleSave = () => {
+    startTransition(async () => {
+      const metadata = section.slug === "about"
+        ? JSON.stringify({ ...JSON.parse(section.metadata || "{}"), stats, features })
+        : undefined;
+      await updateSectionText(section.slug, { title, subtitle, description, ...(metadata !== undefined && { metadata }) });
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+    });
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Text Content */}
+      <div className="bg-white rounded-lg shadow p-4 border border-gray-200 flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium text-gray-900">Section visibility</p>
+          <p className="text-xs text-gray-500 mt-0.5">
+            {isVisible ? "Visible to guests on the public site" : "Hidden from the public site"}
+          </p>
+        </div>
+        <button
+          onClick={handleToggleVisibility}
+          disabled={isTogglingVisibility}
+          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors disabled:opacity-60 cursor-pointer ${
+            isVisible ? "bg-blue-600" : "bg-gray-300"
+          }`}
+        >
+          <span
+            className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+              isVisible ? "translate-x-6" : "translate-x-1"
+            }`}
+          />
+        </button>
+      </div>
+
+      <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+        <h2 className="text-lg font-semibold text-gray-900 mb-4">
+          Text Content
+        </h2>
+        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Title
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Section title..."
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Subtitle
+            </label>
+            <input
+              type="text"
+              value={subtitle}
+              onChange={(e) => setSubtitle(e.target.value)}
+              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Subtitle or tagline..."
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Description
+            </label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={6}
+              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Section description..."
+            />
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleSave}
+              disabled={isPending}
+              className="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
+            >
+              {isPending ? "Saving..." : "Save Text"}
+            </button>
+            {saved && (
+              <span className="text-green-600 text-sm font-medium">
+                ✓ Saved
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Stats table — about section only */}
+      {section.slug === "about" && (
+        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-gray-900">Info Table</h2>
+            <button
+              onClick={() => setStats((prev) => [...prev, { label: "", value: "" }])}
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
+            >
+              + Add row
+            </button>
+          </div>
+          <div className="space-y-2">
+            {stats.map((stat, i) => (
+              <div key={i} className="flex gap-2 items-center">
+                <input
+                  type="text"
+                  value={stat.label}
+                  onChange={(e) => setStats((prev) => prev.map((s, j) => j === i ? { ...s, label: e.target.value } : s))}
+                  placeholder="Label (e.g. Bedrooms)"
+                  className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <input
+                  type="text"
+                  value={stat.value}
+                  onChange={(e) => setStats((prev) => prev.map((s, j) => j === i ? { ...s, value: e.target.value } : s))}
+                  placeholder="Value (e.g. 3)"
+                  className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <button
+                  onClick={() => setStats((prev) => prev.filter((_, j) => j !== i))}
+                  className="text-gray-400 hover:text-red-600 transition-colors text-lg leading-none cursor-pointer"
+                  title="Remove row"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            {stats.length === 0 && (
+              <p className="text-sm text-gray-400 italic">No rows yet. Click &ldquo;+ Add row&rdquo; to add one.</p>
+            )}
+          </div>
+          <p className="text-xs text-gray-400 mt-3">Saved along with the text content above.</p>
+        </div>
+      )}
+
+      {/* Features list — about section only */}
+      {section.slug === "about" && (
+        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-gray-900">Features &amp; Amenities</h2>
+            <button
+              onClick={() => setFeatures((prev) => [...prev, { label: "" }])}
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
+            >
+              + Add feature
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {features.map((f, i) => (
+              <div key={i} className="flex gap-2 items-center">
+                <input
+                  type="text"
+                  value={f.label}
+                  onChange={(e) => setFeatures((prev) => prev.map((x, j) => j === i ? { label: e.target.value } : x))}
+                  placeholder="e.g. Free WiFi"
+                  className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <button
+                  onClick={() => setFeatures((prev) => prev.filter((_, j) => j !== i))}
+                  className="text-gray-400 hover:text-red-600 transition-colors text-lg leading-none cursor-pointer"
+                  title="Remove"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            {features.length === 0 && (
+              <p className="text-sm text-gray-400 italic col-span-2">No features yet. Click &ldquo;+ Add feature&rdquo; to add one.</p>
+            )}
+          </div>
+          <p className="text-xs text-gray-400 mt-3">Saved along with the text content above.</p>
+        </div>
+      )}
+
+      {/* Images */}
+      <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-gray-900">
+            {section.slug === "hero" ? "Media" : "Images"}
+          </h2>
+          <ImageUploader sectionSlug={section.slug} allowVideo={section.slug === "hero"} />
+        </div>
+        <p className="text-xs text-gray-500 mb-4">
+          {section.slug === "hero"
+            ? "Upload an image or video. Videos autoplay silently as the hero background. The first item is used as the hero."
+            : "Images are automatically compressed and served in the optimal format. The first image is used as the section cover."}
+        </p>
+        <ImageGrid sectionSlug={section.slug} initialImages={section.images} />
+      </div>
+    </div>
+  );
+}
