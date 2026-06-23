@@ -20,12 +20,12 @@ interface GuestDetails {
 }
 
 interface BookingFormProps {
-  nightlyRate: number; // effective flat rate in whole £ (modifier already applied)
-  rateSource: string;  // "flat" | "beds24"
+  propertySlug: string;
+  nightlyRate: number; // effective rate in whole £
   minNights: number;
 }
 
-export default function BookingForm({ nightlyRate, rateSource, minNights }: BookingFormProps) {
+export default function BookingForm({ propertySlug, nightlyRate, minNights }: BookingFormProps) {
   const [step, setStep] = useState<Step>("dates");
   const [range, setRange] = useState<DateRange | undefined>();
   const [details, setDetails] = useState<GuestDetails>({
@@ -45,11 +45,11 @@ export default function BookingForm({ nightlyRate, rateSource, minNights }: Book
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/bookings/blocked-dates")
+    fetch(`/api/bookings/${propertySlug}/blocked-dates`)
       .then((r) => r.json())
       .then(setBlockedRanges)
       .catch(() => {});
-  }, []);
+  }, [propertySlug]);
 
   const selectedNights =
     range?.from && range?.to
@@ -77,6 +77,7 @@ export default function BookingForm({ nightlyRate, rateSource, minNights }: Book
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          propertySlug,
           checkIn: range.from.toISOString(),
           checkOut: range.to.toISOString(),
           guestName: details.name,
@@ -158,13 +159,10 @@ export default function BookingForm({ nightlyRate, rateSource, minNights }: Book
                       year: "numeric",
                     })}
                   </p>
-                  {rateSource === "beds24" ? (
-                    <p className="text-sm text-gray-500 mt-0.5">Exact price confirmed at checkout</p>
-                  ) : (
-                    <p className="font-semibold text-gray-900 mt-0.5">
+                  <p className="font-semibold text-gray-900 mt-0.5">
                       £{estimatedTotal.toFixed(2)} estimated total
                     </p>
-                  )}
+                  {/* rateSource kept for compat — iCal-only now */}
                 </div>
                 {selectedNights >= minNights && (
                   <Button
@@ -289,6 +287,7 @@ export default function BookingForm({ nightlyRate, rateSource, minNights }: Book
             options={{ clientSecret, appearance: { theme: "stripe" } }}
           >
             <PaymentForm
+              propertySlug={propertySlug}
               bookingId={bookingId!}
               totalAmount={totalAmount}
               nights={nights}

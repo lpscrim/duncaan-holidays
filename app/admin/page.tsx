@@ -34,6 +34,12 @@ export default async function AdminDashboard() {
         </div>
         <div className="flex gap-2">
           <Link
+            href="/admin/properties"
+            className="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
+          >
+            Properties
+          </Link>
+          <Link
             href="/admin/bookings"
             className="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
           >

@@ -1,0 +1,57 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getPropertyBySlug, getPropertyRooms, getSiteConfig } from "@/lib/data";
+import Hero from "@/components/Home/Hero";
+import About from "@/components/Home/About";
+import BnbRoomList from "@/components/Property/BnbRoomList";
+
+interface Props {
+  params: Promise<{ propertySlug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { propertySlug } = await params;
+  const [property, config] = await Promise.all([
+    getPropertyBySlug(propertySlug),
+    getSiteConfig(),
+  ]);
+  if (!property) return {};
+  const siteName = config.site_name || "Skye House Retreats";
+  return {
+    title: `${property.name} | ${siteName}`,
+    description: config.meta_description || `Book ${property.name} on the Isle of Skye.`,
+    alternates: { canonical: `/${propertySlug}` },
+  };
+}
+
+export default async function PropertyPage({ params }: Props) {
+  const { propertySlug } = await params;
+  const property = await getPropertyBySlug(propertySlug);
+
+  if (!property || !property.isActive) {
+    notFound();
+  }
+
+  // BnB group: show room listing instead of booking CTA
+  if (property.type === "group") {
+    const rooms = await getPropertyRooms(property.id);
+    return (
+      <div className="flex w-lvw font-sans">
+        <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
+          <Hero propertySlug={propertySlug} />
+          <About propertySlug={propertySlug} />
+          <BnbRoomList rooms={rooms} />
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex w-lvw font-sans">
+      <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
+        <Hero propertySlug={propertySlug} />
+        <About propertySlug={propertySlug} />
+      </main>
+    </div>
+  );
+}

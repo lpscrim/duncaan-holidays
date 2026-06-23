@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteConfig {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String   @default("")
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+/// A bookable property (cottage, annex) or BnB group/room.
+/// type = "property" | "group" | "room"
+/// parentId links BnB rooms to the "bnb" group Property.
+model Property {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  type        String    @default("property") // "property" | "group" | "room"
+  parentId    String?   // null for top-level; BnB rooms point to the BnB group id
+  isActive    Boolean   @default(true)
+  /// JSON array of iCal URLs, e.g. ["https://airbnb.com/...ical", "https://booking.com/...ical"]
+  icalUrls    String    @default("[]")
+  /// Nightly rate in pence (0 = use global default)
+  nightlyRate Int       @default(0)
+  /// Minimum nights (0 = use global default)
+  minNights   Int       @default(1)
+  order       Int       @default(0)
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Section {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  title       String   @default("")
+  subtitle    String   @default("")
+  description String   @default("")
+  metadata    String   @default("{}")
+  isVisible   Boolean  @default(true)
+  order       Int      @default(0)
+  images      Image[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Booking {
+  id                    String    @id @default(cuid())
+  propertyId            String?   // nullable for backward-compat with legacy bookings
+  property              Property? @relation(fields: [propertyId], references: [id])
+  checkIn               DateTime
+  checkOut              DateTime
+  nights                Int
+  guestName             String
+  guestEmail            String
+  guestPhone            String    @default("")
+  guests                Int       @default(1)
+  totalAmount           Int       // in pence
+  applicationFee        Int       @default(0) // platform fee in pence (1.5%)
+  stripeFee             Int       @default(0) // estimated Stripe processing fee in pence
+  channelFee            Int       @default(0) // channel commission in pence (external bookings)
+  status                String    @default("pending") // pending | confirmed | failed | cancelled
+  stripePaymentIntentId String    @unique
+  notes                 String    @default("")
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model Image {
+  id           String   @id @default(cuid())
+  publicId     String   @unique
+  url          String
+  alt          String   @default("")
+  width        Int      @default(0)
+  height       Int      @default(0)
+  order        Int      @default(0)
+  resourceType String   @default("image")
+  sectionId    String
+  section      Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+}

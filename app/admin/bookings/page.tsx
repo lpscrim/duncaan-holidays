@@ -22,6 +22,7 @@ function formatMoney(pence: number) {
 export default async function BookingsPage() {
   const bookings = await prisma.booking.findMany({
     orderBy: { checkIn: "asc" },
+    include: { property: { select: { name: true, slug: true } } },
   });
 
   const now = new Date();
@@ -80,6 +81,7 @@ export default async function BookingsPage() {
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50 text-left text-xs text-gray-500 uppercase tracking-wide">
                   <th className="px-4 py-3">Guest</th>
+                  <th className="px-4 py-3">Property</th>
                   <th className="px-4 py-3">Check-in</th>
                   <th className="px-4 py-3">Check-out</th>
                   <th className="px-4 py-3">Nights</th>
@@ -103,6 +105,9 @@ export default async function BookingsPage() {
                         {booking.guestPhone && (
                           <p className="text-gray-400 text-xs">{booking.guestPhone}</p>
                         )}
+                      </td>
+                      <td className="px-4 py-3 text-gray-700 text-xs whitespace-nowrap">
+                        {booking.property?.name ?? "—"}
                       </td>
                       <td className="px-4 py-3 text-gray-700 whitespace-nowrap">
                         {formatDate(booking.checkIn)}

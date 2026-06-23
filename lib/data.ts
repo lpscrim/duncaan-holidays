@@ -60,3 +60,50 @@ export const getSectionAdmin = async (slug: string) => {
     },
   });
 };
+
+// ── Property queries ──────────────────────────────────────────────────────────
+
+export type PropertyData = Awaited<ReturnType<typeof getActiveProperties>>[number];
+
+/** Top-level bookable properties and groups (no rooms). */
+export const getActiveProperties = cache(async () => {
+  try {
+    return await prisma.property.findMany({
+      where: { isActive: true, parentId: null },
+      orderBy: { order: "asc" },
+    });
+  } catch {
+    return [];
+  }
+});
+
+/** All properties including inactive, for admin. */
+export const getAllPropertiesAdmin = async () => {
+  return prisma.property.findMany({
+    orderBy: [{ parentId: "asc" }, { order: "asc" }],
+    include: {
+      bookings: { where: { status: "confirmed" }, select: { id: true } },
+    },
+  });
+};
+
+export const getPropertyBySlug = cache(async (slug: string) => {
+  try {
+    return await prisma.property.findUnique({ where: { slug } });
+  } catch {
+    return null;
+  }
+});
+
+/** Rooms belonging to a group property (e.g., BnB rooms). */
+export const getPropertyRooms = cache(async (parentId: string) => {
+  try {
+    return await prisma.property.findMany({
+      where: { parentId, isActive: true },
+      orderBy: { order: "asc" },
+    });
+  } catch {
+    return [];
+  }
+});
+

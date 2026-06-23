@@ -7,8 +7,14 @@ function buildVideoUrl(publicId: string) {
   return `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/f_auto,q_auto/${publicId}`;
 }
 
-export default async function Hero() {
-  const section = await getSection("hero");
+interface HeroProps {
+  /** When provided, looks up `${propertySlug}-hero`. Defaults to "hero". */
+  propertySlug?: string;
+}
+
+export default async function Hero({ propertySlug }: HeroProps) {
+  const sectionSlug = propertySlug ? `${propertySlug}-hero` : "hero";
+  const section = await getSection(sectionSlug);
   const coverMedia = section?.images?.[0];
   const siteName = section?.title || "Your Property";
   const isVideo = coverMedia?.resourceType === "video";

@@ -12,10 +12,11 @@ function ImagePlaceholder({ className = "" }: { className?: string }) {
   );
 }
 
-export default async function About() {
+export default async function About({ propertySlug }: { propertySlug?: string }) {
+  const prefix = propertySlug ? `${propertySlug}-` : "";
   const [aboutSection, locationSection, config] = await Promise.all([
-    getSection("about"),
-    getSection("location"),
+    getSection(`${prefix}about`),
+    getSection(`${prefix}location`),
     getSiteConfig(),
   ]);
 
@@ -204,7 +205,7 @@ export default async function About() {
           <div className="mx-auto mt-12 mb-8 flex w-full justify-center">
             <Button>
                 <Link
-                href="/book"
+                href={propertySlug ? `/${propertySlug}/book` : "/book"}
                 aria-label="Book Now"
                 className="text-accent bg-foreground rounded-sm px-6 py-3 font-semibold transition-all duration-500"
               >

@@ -5,12 +5,13 @@ import { useState, FormEvent } from "react";
 import { PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
 interface PaymentFormProps {
+  propertySlug: string;
   bookingId: string;
   totalAmount: number;
   nights: number;
 }
 
-export default function PaymentForm({ bookingId, totalAmount, nights }: PaymentFormProps) {
+export default function PaymentForm({ propertySlug, bookingId, totalAmount, nights }: PaymentFormProps) {
   const stripe = useStripe();
   const elements = useElements();
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +27,7 @@ export default function PaymentForm({ bookingId, totalAmount, nights }: PaymentF
     const { error: stripeError } = await stripe.confirmPayment({
       elements,
       confirmParams: {
-        return_url: `${window.location.origin}/book/success?bookingId=${bookingId}`,
+        return_url: `${window.location.origin}/${propertySlug}/book/success?bookingId=${bookingId}`,
       },
     });
 
