@@ -53,6 +53,7 @@ export default async function RootLayout({
 }>) {
   const pathname = (await headers()).get("x-pathname") ?? "";
   const isAdminRoute = pathname.startsWith("/admin");
+  const isHomePage = pathname === "/" || pathname === "";
   const [config, properties] = await Promise.all([
     getSiteConfig(),
     getActiveProperties(),
@@ -64,12 +65,14 @@ export default async function RootLayout({
         className={`bg-foreground min-h-lvh overflow-x-hidden ${josefinSans.variable} ${karla.variable} antialiased`}
       >
         {!isAdminRoute && <LenisScroll />}
-        <Header
-          siteName={config.site_name}
-          siteTagline={config.site_tagline}
-          contactPhone={config.contact_phone}
-          properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
-        />
+        {!isHomePage && (
+          <Header
+            siteName={config.site_name}
+            siteTagline={config.site_tagline}
+            contactPhone={config.contact_phone}
+            properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
+          />
+        )}
         {children}
         <Footer
           siteName={config.site_name}
