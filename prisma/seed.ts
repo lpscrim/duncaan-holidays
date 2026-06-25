@@ -137,6 +137,77 @@ async function main() {
   }
   console.log("  Sections seeded");
 
+  // ── Placeholder images (dev-only, picsum.photos) ───────────────────────────
+  const placeholderImages: {
+    sectionSlug: string;
+    images: { seed: string; width: number; height: number; alt: string }[];
+  }[] = [
+    {
+      sectionSlug: "cottage-hero",
+      images: [{ seed: "cottage-hero", width: 1920, height: 1080, alt: "The Cottage" }],
+    },
+    {
+      sectionSlug: "cottage-about",
+      images: [
+        { seed: "cottage-about-1", width: 1200, height: 800, alt: "Cottage interior" },
+        { seed: "cottage-about-2", width: 800, height: 1067, alt: "Cottage bedroom" },
+        { seed: "cottage-about-3", width: 1200, height: 800, alt: "Cottage living area" },
+      ],
+    },
+    {
+      sectionSlug: "cottage-location",
+      images: [
+        { seed: "cottage-location-1", width: 1200, height: 800, alt: "Cottage surroundings" },
+        { seed: "cottage-location-2", width: 1200, height: 800, alt: "Local area" },
+      ],
+    },
+    {
+      sectionSlug: "annex-hero",
+      images: [{ seed: "annex-hero", width: 1920, height: 1080, alt: "The Annex" }],
+    },
+    {
+      sectionSlug: "annex-about",
+      images: [
+        { seed: "annex-about-1", width: 1200, height: 800, alt: "Annex interior" },
+        { seed: "annex-about-2", width: 800, height: 1067, alt: "Annex bedroom" },
+        { seed: "annex-about-3", width: 1200, height: 800, alt: "Annex living area" },
+      ],
+    },
+    {
+      sectionSlug: "annex-location",
+      images: [
+        { seed: "annex-location-1", width: 1200, height: 800, alt: "Annex surroundings" },
+        { seed: "annex-location-2", width: 1200, height: 800, alt: "Local area" },
+      ],
+    },
+    {
+      sectionSlug: "bnb-hero",
+      images: [{ seed: "bnb-hero", width: 1920, height: 1080, alt: "The B&B" }],
+    },
+    {
+      sectionSlug: "bnb-about",
+      images: [
+        { seed: "bnb-about-1", width: 1200, height: 800, alt: "B&B interior" },
+        { seed: "bnb-about-2", width: 800, height: 1067, alt: "B&B room" },
+      ],
+    },
+  ];
+
+  for (const { sectionSlug, images } of placeholderImages) {
+    const section = await prisma.section.findUnique({ where: { slug: sectionSlug } });
+    if (!section) continue;
+    for (let i = 0; i < images.length; i++) {
+      const { seed, width, height, alt } = images[i];
+      const url = `https://picsum.photos/seed/${seed}/${width}/${height}`;
+      await prisma.image.upsert({
+        where: { publicId: url },
+        update: {},
+        create: { publicId: url, url, alt, width, height, resourceType: "image", order: i, sectionId: section.id },
+      });
+    }
+  }
+  console.log("  Placeholder images seeded");
+
   console.log("Done ✓");
 }
 
