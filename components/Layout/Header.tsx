@@ -108,39 +108,6 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
             <Link href={roomsHref} className={navLinkClass}>ROOMS</Link>
             <Link href={bookHref} className={navLinkClass}>BOOK</Link>
 
-            {/* Property switcher dropdown */}
-            {properties.length > 1 && (
-              <div className="relative" ref={dropdownRef}>
-                <button
-                  onClick={() => setDropdownOpen((v) => !v)}
-                  className={`${navLinkClass} flex items-center gap-1 cursor-pointer`}
-                  aria-haspopup="true"
-                  aria-expanded={dropdownOpen}
-                >
-                  PROPERTIES
-                  <ChevronDownIcon className={`w-3.5 h-3.5 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {dropdownOpen && (
-                  <div className=" top-full right-0 mt-2 w-48 bg-foreground/95 border border-accent/20 rounded-md shadow-lg py-1 z-999">
-                    {properties.map((p) => (
-                      <Link
-                        key={p.slug}
-                        href={`/${p.slug}`}
-                        className={`block px-4 py-2.5 text-sm tracking-wide transition-colors ${
-                          p.slug === currentProperty?.slug
-                            ? "text-accent font-semibold"
-                            : "text-background/80 hover:text-accent hover:bg-white/5"
-                        }`}
-                      >
-                        {p.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
             <ContactButton
               aria-label="Contact"
               className="block sm:hidden rounded-md shadow-none hover:shadow-none pl-3 pr-2"

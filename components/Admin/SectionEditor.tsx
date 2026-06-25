@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { updateSectionText, toggleSectionVisibility } from "@/app/admin/sections/[slug]/actions";
+import {
+  updateSectionText,
+  toggleSectionVisibility,
+} from "@/app/admin/sections/[slug]/actions";
 import ImageUploader from "./ImageUploader";
 import ImageGrid from "./ImageGrid";
 
@@ -38,13 +41,19 @@ export default function SectionEditor({ section }: SectionEditorProps) {
   const [isTogglingVisibility, setIsTogglingVisibility] = useState(false);
 
   const initialStats: { label: string; value: string }[] = (() => {
-    try { return JSON.parse(section.metadata ?? "{}").stats ?? []; }
-    catch { return []; }
+    try {
+      return JSON.parse(section.metadata ?? "{}").stats ?? [];
+    } catch {
+      return [];
+    }
   })();
   const [stats, setStats] = useState(initialStats);
   const initialFeatures: { label: string }[] = (() => {
-    try { return JSON.parse(section.metadata ?? "{}").features ?? []; }
-    catch { return []; }
+    try {
+      return JSON.parse(section.metadata ?? "{}").features ?? [];
+    } catch {
+      return [];
+    }
   })();
   const [features, setFeatures] = useState(initialFeatures);
   const handleToggleVisibility = async () => {
@@ -57,10 +66,20 @@ export default function SectionEditor({ section }: SectionEditorProps) {
 
   const handleSave = () => {
     startTransition(async () => {
-      const metadata = section.slug === "about"
-        ? JSON.stringify({ ...JSON.parse(section.metadata || "{}"), stats, features })
-        : undefined;
-      await updateSectionText(section.slug, { title, subtitle, description, ...(metadata !== undefined && { metadata }) });
+      const metadata =
+        section.slug === "about"
+          ? JSON.stringify({
+              ...JSON.parse(section.metadata || "{}"),
+              stats,
+              features,
+            })
+          : undefined;
+      await updateSectionText(section.slug, {
+        title,
+        subtitle,
+        description,
+        ...(metadata !== undefined && { metadata }),
+      });
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     });
@@ -71,9 +90,13 @@ export default function SectionEditor({ section }: SectionEditorProps) {
       {/* Text Content */}
       <div className="bg-white rounded-lg shadow p-4 border border-gray-200 flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-900">Section visibility</p>
+          <p className="text-sm font-medium text-gray-900">
+            Section visibility
+          </p>
           <p className="text-xs text-gray-500 mt-0.5">
-            {isVisible ? "Visible to guests on the public site" : "Hidden from the public site"}
+            {isVisible
+              ? "Visible to guests on the public site"
+              : "Hidden from the public site"}
           </p>
         </div>
         <button
@@ -150,12 +173,14 @@ export default function SectionEditor({ section }: SectionEditorProps) {
       </div>
 
       {/* Stats table — about section only */}
-      {section.slug === "about" && (
+      {(section.slug === "about" || section.slug.endsWith("-about")) && (
         <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-gray-900">Info Table</h2>
             <button
-              onClick={() => setStats((prev) => [...prev, { label: "", value: "" }])}
+              onClick={() =>
+                setStats((prev) => [...prev, { label: "", value: "" }])
+              }
               className="text-sm text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
             >
               + Add row
@@ -167,19 +192,33 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                 <input
                   type="text"
                   value={stat.label}
-                  onChange={(e) => setStats((prev) => prev.map((s, j) => j === i ? { ...s, label: e.target.value } : s))}
+                  onChange={(e) =>
+                    setStats((prev) =>
+                      prev.map((s, j) =>
+                        j === i ? { ...s, label: e.target.value } : s,
+                      ),
+                    )
+                  }
                   placeholder="Label (e.g. Bedrooms)"
                   className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <input
                   type="text"
                   value={stat.value}
-                  onChange={(e) => setStats((prev) => prev.map((s, j) => j === i ? { ...s, value: e.target.value } : s))}
+                  onChange={(e) =>
+                    setStats((prev) =>
+                      prev.map((s, j) =>
+                        j === i ? { ...s, value: e.target.value } : s,
+                      ),
+                    )
+                  }
                   placeholder="Value (e.g. 3)"
                   className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <button
-                  onClick={() => setStats((prev) => prev.filter((_, j) => j !== i))}
+                  onClick={() =>
+                    setStats((prev) => prev.filter((_, j) => j !== i))
+                  }
                   className="text-gray-400 hover:text-red-600 transition-colors text-lg leading-none cursor-pointer"
                   title="Remove row"
                 >
@@ -188,10 +227,14 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               </div>
             ))}
             {stats.length === 0 && (
-              <p className="text-sm text-gray-400 italic">No rows yet. Click &ldquo;+ Add row&rdquo; to add one.</p>
+              <p className="text-sm text-gray-400 italic">
+                No rows yet. Click &ldquo;+ Add row&rdquo; to add one.
+              </p>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-3">Saved along with the text content above.</p>
+          <p className="text-xs text-gray-400 mt-3">
+            Saved along with the text content above.
+          </p>
         </div>
       )}
 
@@ -199,7 +242,9 @@ export default function SectionEditor({ section }: SectionEditorProps) {
       {section.slug === "about" && (
         <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Features &amp; Amenities</h2>
+            <h2 className="text-lg font-semibold text-gray-900">
+              Features &amp; Amenities
+            </h2>
             <button
               onClick={() => setFeatures((prev) => [...prev, { label: "" }])}
               className="text-sm text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
@@ -213,12 +258,20 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                 <input
                   type="text"
                   value={f.label}
-                  onChange={(e) => setFeatures((prev) => prev.map((x, j) => j === i ? { label: e.target.value } : x))}
+                  onChange={(e) =>
+                    setFeatures((prev) =>
+                      prev.map((x, j) =>
+                        j === i ? { label: e.target.value } : x,
+                      ),
+                    )
+                  }
                   placeholder="e.g. Free WiFi"
                   className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <button
-                  onClick={() => setFeatures((prev) => prev.filter((_, j) => j !== i))}
+                  onClick={() =>
+                    setFeatures((prev) => prev.filter((_, j) => j !== i))
+                  }
                   className="text-gray-400 hover:text-red-600 transition-colors text-lg leading-none cursor-pointer"
                   title="Remove"
                 >
@@ -227,10 +280,14 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               </div>
             ))}
             {features.length === 0 && (
-              <p className="text-sm text-gray-400 italic col-span-2">No features yet. Click &ldquo;+ Add feature&rdquo; to add one.</p>
+              <p className="text-sm text-gray-400 italic col-span-2">
+                No features yet. Click &ldquo;+ Add feature&rdquo; to add one.
+              </p>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-3">Saved along with the text content above.</p>
+          <p className="text-xs text-gray-400 mt-3">
+            Saved along with the text content above.
+          </p>
         </div>
       )}
 
@@ -240,7 +297,10 @@ export default function SectionEditor({ section }: SectionEditorProps) {
           <h2 className="text-lg font-semibold text-gray-900">
             {section.slug === "hero" ? "Media" : "Images"}
           </h2>
-          <ImageUploader sectionSlug={section.slug} allowVideo={section.slug === "hero"} />
+          <ImageUploader
+            sectionSlug={section.slug}
+            allowVideo={section.slug === "hero"}
+          />
         </div>
         <p className="text-xs text-gray-500 mb-4">
           {section.slug === "hero"

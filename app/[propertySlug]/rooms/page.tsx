@@ -14,11 +14,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getSiteConfig(),
   ]);
   if (!property) return {};
-  const siteName = config.site_name || "Skye House Retreats";
+  const siteName = config.site_name || "Your Property";
   return {
     title: `Rooms & Features | ${property.name} | ${siteName}`,
-    description: `Explore the rooms and features at ${property.name}.`,
+    description: config[`${propertySlug}_rooms_description`] || `Explore the rooms and features at ${property.name}.`,
     alternates: { canonical: `/${propertySlug}/rooms` },
+    openGraph: {
+      title: `Rooms & Features | ${property.name} | ${siteName}`,
+      description: config[`${propertySlug}_rooms_description`] || `Explore the rooms and features at ${property.name}.`,
+      url: `/${propertySlug}/rooms`,
+      type: "website",
+    },
   };
 }
 
@@ -35,6 +41,7 @@ function HeroImage({ image, priority = false }: { image: { publicId: string; alt
           className="object-cover"
           quality="auto"
         />
+        <div className="bg-background/0 absolute inset-0" />
       </div>
     </div>
   );
@@ -48,13 +55,17 @@ function ExtraImagesGrid({ images, wideFirst }: { images: { publicId: string; al
       {a && (
         <div className={`relative aspect-video bg-secondary/30 rounded-sm overflow-hidden ${wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
           <CldImage src={a.publicId} alt={a.alt || "Room photo"} fill loading="lazy"
-            sizes={wideFirst ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"} className="object-cover" quality="auto" />
+            sizes={wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
+            className="object-cover" quality="auto" />
+          <div className="bg-background/5 absolute inset-0" />
         </div>
       )}
       {b && (
         <div className={`relative aspect-video bg-secondary/30 rounded-sm overflow-hidden ${!wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
           <CldImage src={b.publicId} alt={b.alt || "Room photo"} fill loading="lazy"
-            sizes={!wideFirst ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"} className="object-cover" quality="auto" />
+            sizes={!wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
+            className="object-cover" quality="auto" />
+          <div className="bg-background/5 absolute inset-0" />
         </div>
       )}
     </div>
@@ -64,10 +75,11 @@ function ExtraImagesGrid({ images, wideFirst }: { images: { publicId: string; al
 export default async function PropertyRoomsPage({ params }: Props) {
   const { propertySlug } = await params;
 
-  const [property, roomSections, aboutSection] = await Promise.all([
+  const [property, roomSections, aboutSection, config] = await Promise.all([
     getPropertyBySlug(propertySlug),
     getPropertyRoomSections(propertySlug),
     getSection(`${propertySlug}-about`),
+    getSiteConfig(),
   ]);
 
   if (!property || !property.isActive) notFound();
@@ -76,6 +88,7 @@ export default async function PropertyRoomsPage({ params }: Props) {
     try { return JSON.parse(aboutSection?.metadata ?? "{}"); } catch { return {}; }
   })();
   const features: { label: string }[] = aboutMetadata.features ?? [];
+  const roomsIntro = config[`${propertySlug}_rooms_intro`] || `Explore all that ${property.name} has to offer.`;
 
   return (
     <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-32">
@@ -84,15 +97,15 @@ export default async function PropertyRoomsPage({ params }: Props) {
           <h1 className="text-foreground underline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl pb-8">
             {property.name} — Rooms &amp; Features
           </h1>
+          <p className="px-4 py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed">
+            {roomsIntro}
+          </p>
         </div>
       </div>
 
       {roomSections.length === 0 && (
         <div className="text-center py-24 text-foreground/40">
-          <p>
-            Room content will appear here once added in the admin panel.
-            Create sections with slugs like <code className="text-xs bg-foreground/10 px-1 rounded">{propertySlug}-bedroom-1</code>, <code className="text-xs bg-foreground/10 px-1 rounded">{propertySlug}-kitchen</code>, etc.
-          </p>
+          <p>Room content will appear here once added in the admin panel.</p>
         </div>
       )}
 

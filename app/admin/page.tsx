@@ -1,6 +1,4 @@
-import { getAllSectionsAdmin } from "@/lib/data";
 import { prisma } from "@/lib/prisma";
-import SectionCard from "@/components/Admin/SectionCard";
 import Link from "next/link";
 
 function formatMoney(pence: number) {
@@ -11,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
   const now = new Date();
-  const [sections, imageCount, upcomingBookings, totalRevenue] = await Promise.all([
-    getAllSectionsAdmin(),
+  const [sectionCount, imageCount, upcomingBookings, totalRevenue] = await Promise.all([
+    prisma.section.count(),
     prisma.image.count(),
     prisma.booking.count({
       where: { status: "confirmed", checkIn: { gte: now } },
@@ -33,6 +31,12 @@ export default async function AdminDashboard() {
           </p>
         </div>
         <div className="flex gap-2">
+          <Link
+            href="/admin/sections"
+            className="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
+          >
+            Sections
+          </Link>
           <Link
             href="/admin/properties"
             className="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
@@ -56,10 +60,10 @@ export default async function AdminDashboard() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
+        <Link href="/admin/sections" className="bg-white rounded-lg border border-gray-200 p-4 hover:border-gray-400 transition-colors">
           <p className="text-xs text-gray-500 uppercase tracking-wide">Sections</p>
-          <p className="text-2xl font-bold text-gray-900 mt-1">{sections.length}</p>
-        </div>
+          <p className="text-2xl font-bold text-gray-900 mt-1">{sectionCount}</p>
+        </Link>
         <div className="bg-white rounded-lg border border-gray-200 p-4">
           <p className="text-xs text-gray-500 uppercase tracking-wide">Total Images</p>
           <p className="text-2xl font-bold text-gray-900 mt-1">{imageCount}</p>
@@ -74,23 +78,23 @@ export default async function AdminDashboard() {
         </Link>
       </div>
 
-      {/* Sections grid */}
-      <div>
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Sections</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {sections.map((section) => (
-            <SectionCard
-              key={section.id}
-              section={{
-                ...section,
-                images: section.images.map((img) => ({
-                  publicId: img.publicId,
-                  alt: img.alt,
-                })),
-              }}
-            />
-          ))}
-        </div>
+      {/* Quick links */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <Link href="/admin/sections" className="bg-white rounded-lg border border-gray-200 p-6 hover:border-blue-400 hover:shadow-sm transition-all group">
+          <div className="text-2xl mb-2">🖼️</div>
+          <h3 className="font-semibold text-gray-900 group-hover:text-blue-600">Manage Sections</h3>
+          <p className="text-sm text-gray-500 mt-1">Edit room content, images, and text for each property</p>
+        </Link>
+        <Link href="/admin/properties" className="bg-white rounded-lg border border-gray-200 p-6 hover:border-blue-400 hover:shadow-sm transition-all group">
+          <div className="text-2xl mb-2">🏡</div>
+          <h3 className="font-semibold text-gray-900 group-hover:text-blue-600">Properties</h3>
+          <p className="text-sm text-gray-500 mt-1">Manage properties, rates, and availability</p>
+        </Link>
+        <Link href="/admin/bookings" className="bg-white rounded-lg border border-gray-200 p-6 hover:border-blue-400 hover:shadow-sm transition-all group">
+          <div className="text-2xl mb-2">📅</div>
+          <h3 className="font-semibold text-gray-900 group-hover:text-blue-600">Bookings</h3>
+          <p className="text-sm text-gray-500 mt-1">View and manage guest bookings</p>
+        </Link>
       </div>
     </div>
   );
