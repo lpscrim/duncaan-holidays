@@ -26,7 +26,6 @@ export default function Footer({
 
   const firstSegment = pathname?.split("/")[1] ?? "";
   const currentProperty = properties.find((p) => p.slug === firstSegment) ?? null;
-  const otherProperties = properties.filter((p) => p.slug !== firstSegment);
 
   return (
     <footer className="w-full bg-foreground/90 text-background pb-6 pt-10 px-4 sm:px-8">

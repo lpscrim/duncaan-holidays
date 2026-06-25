@@ -1,5 +1,7 @@
 import { getSection } from "@/lib/data";
 import { CldImage } from "@/components/UI/CloudinaryImage";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import HeroParallax from "./HeroParallax";
 
 const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
@@ -8,48 +10,78 @@ function buildVideoUrl(publicId: string) {
 }
 
 interface HeroProps {
-  /** When provided, looks up `${propertySlug}-hero`. Defaults to "hero". */
   propertySlug?: string;
+  /** Property name shown as the hero title when section.title is empty */
+  propertyName?: string;
+  /** Site tagline shown beneath the title */
+  tagline?: string;
 }
 
-export default async function Hero({ propertySlug }: HeroProps) {
+export default async function Hero({ propertySlug, propertyName, tagline }: HeroProps) {
   const sectionSlug = propertySlug ? `${propertySlug}-hero` : "hero";
   const section = await getSection(sectionSlug);
   const coverMedia = section?.images?.[0];
-  const siteName = section?.title || "Your Property";
+  const displayTitle = section?.title || propertyName;
+  const displayTagline = section?.subtitle || tagline;
   const isVideo = coverMedia?.resourceType === "video";
 
   return (
     <section id="hero" className="flex w-lvw flex-col items-center justify-center">
       <div className="relative h-svh w-lvw overflow-hidden">
-        <h1 className="sr-only">{siteName}</h1>
+        <h1 className="sr-only">{displayTitle}</h1>
+
+        {/* Background media — wrapped in parallax */}
         {coverMedia ? (
-          isVideo ? (
-            <video
-              src={buildVideoUrl(coverMedia.publicId)}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="h-full w-full object-cover object-[70%_center] sm:object-[60%_center]"
-            />
-          ) : (
-            <CldImage
-              src={coverMedia.publicId}
-              alt={coverMedia.alt || siteName}
-              fill
-              priority
-              fetchPriority="high"
-              sizes="100vw"
-              className="h-full w-full object-cover object-[70%_center] brightness-105 sm:object-[60%_center]"
-              quality="auto"
-            />
-          )
+          <HeroParallax>
+            {isVideo ? (
+              <video
+                src={buildVideoUrl(coverMedia.publicId)}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover object-[70%_center] sm:object-[60%_center]"
+              />
+            ) : (
+              <CldImage
+                src={coverMedia.publicId}
+                alt={coverMedia.alt || displayTitle || "Hero"}
+                fill
+                priority
+                fetchPriority="high"
+                sizes="100vw"
+                className="h-full w-full object-cover object-[70%_center] brightness-105 sm:object-[60%_center]"
+                quality="auto"
+              />
+            )}
+          </HeroParallax>
         ) : (
           <div className="h-full w-full bg-foreground/20 flex items-center justify-center">
             <p className="text-background/60 text-sm">Upload a hero image or video in the admin panel</p>
           </div>
         )}
+
+        {/* Gradient overlays — darken top and bottom edges */}
+        <div className="absolute inset-0 bg-linear-to-b from-foreground/50 via-transparent to-foreground/70 pointer-events-none" />
+
+        {/* Centred title + tagline */}
+        {displayTitle && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center">
+            <div id="title" className="text-6xl md:text-8xl lg:text-9xl text-accent drop-shadow-lg">
+              {displayTitle}
+            </div>
+            {displayTagline && (
+              <div id="subtitle" className="mt-6 text-base md:text-xl text-accent/80 drop-shadow">
+                {displayTagline}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 animate-bounce pointer-events-none">
+          <ChevronDownIcon className="size-6 text-accent/60" strokeWidth={1.5} />
+        </div>
       </div>
     </section>
   );

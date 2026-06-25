@@ -26,11 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PropertyPage({ params }: Props) {
   const { propertySlug } = await params;
-  const property = await getPropertyBySlug(propertySlug);
+  const [property, config] = await Promise.all([
+    getPropertyBySlug(propertySlug),
+    getSiteConfig(),
+  ]);
 
   if (!property || !property.isActive) {
     notFound();
   }
+
+  const tagline = config.site_tagline || undefined;
 
   // BnB group: show room listing instead of booking CTA
   if (property.type === "group") {
@@ -38,7 +43,7 @@ export default async function PropertyPage({ params }: Props) {
     return (
       <div className="flex w-lvw font-sans">
         <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
-          <Hero propertySlug={propertySlug} />
+          <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
           <About propertySlug={propertySlug} />
           <BnbRoomList rooms={rooms} />
         </main>
@@ -49,7 +54,7 @@ export default async function PropertyPage({ params }: Props) {
   return (
     <div className="flex w-lvw font-sans">
       <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
-        <Hero propertySlug={propertySlug} />
+        <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
         <About propertySlug={propertySlug} />
       </main>
     </div>

@@ -66,7 +66,6 @@ export default async function RootLayout({
         {!isAdminRoute && <LenisScroll />}
           <Header
             siteName={config.site_name}
-            siteTagline={config.site_tagline}
             contactPhone={config.contact_phone}
             properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
           />

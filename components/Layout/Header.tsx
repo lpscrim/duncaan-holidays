@@ -12,14 +12,12 @@ interface PropertyLink {
 
 interface HeaderProps {
   siteName?: string;
-  siteTagline?: string;
   contactPhone?: string;
   properties?: PropertyLink[];
 }
 
 export default function Header({
   siteName = "Your Property",
-  siteTagline = "",
   contactPhone,
   properties = [],
 }: HeaderProps) {
@@ -67,15 +65,6 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
         isFixed ? "fixed top-0 bg-foreground" : "absolute bottom-0"
       } left-0 z-200 w-full text-background transition-all duration-300`}
     >
-      <div className={`${isFixed ? "hidden" : "flex flex-col"} w-full bg-foreground/0 mx-auto mb-[10vh] pointer-events-none`}>
-        <div id="title" className="text-6xl md:text-7xl lg:text-8xl tracking-wider mb-8 text-center text-accent">
-          {currentProperty?.name ?? siteName}
-        </div>
-        <div id="subtitle" className="text-center  text-base/6 md:text-lg/6 lg:text-xl/6 text-accent/90 italic">
-          {siteTagline}
-        </div>
-      </div>
-
       <nav aria-label="Global" className="bg-foreground/0 mx-auto flex w-full items-center overflow-hidden justify-end px-2 py-4 sm:px-8 max">
         <div className="flex text-accent w-full items-center justify-center relative">
           {/* Site/property name (fixed position left) */}
@@ -101,7 +90,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
           </div>
 
           {/* Contact button (right) */}
-          <div className="hidden sm:flex items-center absolute right-3 sm:right-0 xl:pr-10 mt-0.5">
+          <div className="hidden sm:flex items-center absolute right-3 sm:right-0 xl:pr-10 mt-2">
             <ContactButton aria-label="Contact" className="rounded-md shadow-none hover:shadow-none" contactPhone={contactPhone}>
               <EnvelopeIcon className="size-5 sm:size-6 lg:size-7" />
             </ContactButton>
