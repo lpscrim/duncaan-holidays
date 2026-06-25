@@ -64,19 +64,19 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
   return (
     <header
       className={`${
-        isFixed ? "fixed top-0 bg-foreground/80" : "absolute bottom-0"
+        isFixed ? "fixed top-0 bg-foreground" : "absolute bottom-0"
       } left-0 z-200 w-full text-background transition-all duration-300`}
     >
-      <div className={`${isFixed ? "hidden" : "block"} w-full bg-foreground/75 pt-8 pb-4 pointer-events-none`}>
-        <div id="title" className="text-4xl md:text-5xl lg:text-6xl tracking-wider text-center text-background">
+      <div className={`${isFixed ? "hidden" : "flex flex-col"} w-full bg-foreground/0 mx-auto mb-[10vh] pointer-events-none`}>
+        <div id="title" className="text-6xl md:text-7xl lg:text-8xl tracking-wider mb-8 text-center text-accent">
           {currentProperty?.name ?? siteName}
         </div>
-        <div id="subtitle" className="text-center mt-3 text-base/6 md:text-lg/6 lg:text-xl/6 text-accent/70 italic">
+        <div id="subtitle" className="text-center  text-base/6 md:text-lg/6 lg:text-xl/6 text-accent/90 italic">
           {siteTagline}
         </div>
       </div>
 
-      <nav aria-label="Global" className="bg-foreground/75 mx-auto flex w-full items-center overflow-hidden justify-end px-2 py-4 sm:px-8 max">
+      <nav aria-label="Global" className="bg-foreground/0 mx-auto flex w-full items-center overflow-hidden justify-end px-2 py-4 sm:px-8 max">
         <div className="flex text-accent w-full items-center justify-center relative">
           {/* Site/property name (fixed position left) */}
           <div className={`${isFixed ? "opacity-100" : "opacity-0"} flex xl:pl-10 items-center absolute left-4 sm:left-0 gap-x-4 transition-all duration-500`}>

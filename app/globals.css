@@ -12,7 +12,7 @@ html {
   --color-foreground: #0b121b;
   --color-primary: #6C9A8B;
   --color-secondary: #32726d;
-  --color-accent: #e9d7d3;
+  --color-accent: #fff9f5;
   --color-button: #864d34;
   --font-karla: var(--font-karla);
   --font-josefin-sans: var(--font-josefin-sans);
@@ -32,7 +32,7 @@ body {
 /* react-day-picker theme overrides */
 .rdp-root {
   --rdp-accent-color: #6C9A8B;
-  --rdp-accent-background-color: #EED2CC;
+  --rdp-accent-background-color: #fff9f5;
   --rdp-day-font: inherit;
   font-family: var(--font-karla), Helvetica, sans-serif;
 }
