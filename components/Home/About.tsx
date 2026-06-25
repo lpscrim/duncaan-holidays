@@ -129,12 +129,12 @@ export default async function About({ propertySlug }: { propertySlug?: string })
         {/* Location section */}
         {(locationSection || locationImages.length > 0) && (
           <div className="space-y-4 py-0 ">
-            <div className="flex gap-4 md:items-center md:justify-between ">
-              <div className="bg-foreground py-8 min-w-2/5 text-background mb-8 h-full max-w-5xl rounded-md sm:mx-auto md:mb-12">
-                <h3 className="px-4  pb-4 text-lg font-semibold tracking-wide sm:px-12 xl:text-xl">
+            <div className="flex gap-4 items-center justify-between ">
+              <div className="bg-foreground py-4 sm:py-8 lg:min-h-60 min-w-2/5 text-background h-full max-w-5xl rounded-md mx-auto ">
+                <h3 className="px-4  pb-4 sm:text-lg font-semibold tracking-wide sm:px-12 xl:text-xl">
                   {locationSection?.title || "LOCATION"}
                 </h3>
-                <p className="px-8 text-lg font-medium leading-relaxed sm:px-16 xl:text-xl">
+                <p className="px-8 sm:text-lg font-medium leading-relaxed sm:px-16 xl:text-xl">
                   {locationSection?.description ||
                     "Add your location description in the admin panel."}
                 </p>
