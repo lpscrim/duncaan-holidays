@@ -1,30 +1,70 @@
 "use client";
 import AnimateMe from "../Animations/AnimateMe";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
+
+interface PropertyLink {
+  slug: string;
+  name: string;
+}
 
 interface FooterProps {
   siteName?: string;
   contactEmail?: string;
   contactPhone?: string;
+  properties?: PropertyLink[];
 }
 
 export default function Footer({
   siteName = "Your Property",
   contactEmail = "",
   contactPhone = "",
+  properties = [],
 }: FooterProps) {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return null;
+
+  const firstSegment = pathname?.split("/")[1] ?? "";
+  const currentProperty = properties.find((p) => p.slug === firstSegment) ?? null;
+  const otherProperties = properties.filter((p) => p.slug !== firstSegment);
+
   return (
     <footer className="w-full bg-foreground/90 text-background pb-6 pt-10 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col gap-6 items-center">
+
+        {/* Property switcher */}
+        {properties.length > 1 && (
+          <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-wrap justify-center gap-3">
+              {properties.map((p) => {
+                const isCurrent = p.slug === currentProperty?.slug;
+                return (
+                  <Link
+                    key={p.slug}
+                    href={`/${p.slug}`}
+                    className={`text-sm px-4 py-1.5 rounded-full border transition-colors ${
+                      isCurrent
+                        ? "border-accent/60 text-accent bg-accent/10 pointer-events-none"
+                        : "border-accent/20 text-accent/60 hover:border-accent/60 hover:text-accent"
+                    }`}
+                  >
+                    {p.name}
+                  </Link>
+                );
+              })}
+            </div>
+          
+          </div>
+        )}
+
+        {/* Contact */}
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-8 items-center">
           {contactEmail && (
             <a
               href={`mailto:${contactEmail}`}
               className="hover:underline transition text-sm sm:text-base"
             >
-              <span className="font-semibold">Email:</span> {contactEmail}
+              {contactEmail}
             </a>
           )}
           {contactEmail && contactPhone && (
@@ -32,10 +72,11 @@ export default function Footer({
           )}
           {contactPhone && (
             <a href={`tel:${contactPhone.replace(/\s/g, "")}`} className="hover:underline transition text-sm sm:text-base">
-              <span className="font-semibold">Phone:</span> {contactPhone}
+               {contactPhone}
             </a>
           )}
         </div>
+
         <div className="w-full border-t border-accent/20 pt-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <p className="text-xs sm:text-sm">
             &copy; {new Date().getFullYear()} {siteName}. All rights reserved.

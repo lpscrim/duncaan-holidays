@@ -75,6 +75,7 @@ export default async function RootLayout({
           siteName={config.site_name}
           contactEmail={config.contact_email}
           contactPhone={config.contact_phone}
+          properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
         />
       </body>
     </html>

@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import ContactButton from "../Contact/ContactButton";
-import { EnvelopeIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
 
 interface PropertyLink {
@@ -28,14 +28,11 @@ export default function Header({
   // Detect which property we're currently on (first path segment)
   const firstSegment = pathname?.split("/")[1] ?? "";
   const currentProperty = properties.find((p) => p.slug === firstSegment) ?? null;
-  const otherProperties = properties.filter((p) => p.slug !== firstSegment);
 
   // "Home" = root `/` or the property landing page `/{slug}`
   const isOnHome = pathname === "/" || (currentProperty !== null && pathname === `/${currentProperty.slug}`);
 
   const [scrolledPast, setScrolledPast] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isFixed = !isOnHome || scrolledPast;
 
@@ -53,20 +50,6 @@ export default function Header({
       window.removeEventListener("resize", check);
     };
   }, [isOnHome]);
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  // Close dropdown on route change
-  useEffect(() => { setDropdownOpen(false); }, [pathname]);
 
 if (pathname === "/" || pathname?.startsWith("/admin")) return null;
 
@@ -101,7 +84,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
               {currentProperty?.name ?? siteName}
             </div>
           </div>
-
+          
           {/* Main nav links */}
           <div className="nav ml-5 xl:ml-12 mt-1 text-base/6 lg:text-lg/6 gap-x-8 xl:gap-x-16 items-center flex">
             <Link href={homeHref} className={navLinkClass}>HOME</Link>
