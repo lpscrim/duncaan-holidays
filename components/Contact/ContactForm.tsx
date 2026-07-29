@@ -1,4 +1,4 @@
-"use client";
+  "use client";
 import { useState } from "react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import Button from "../UI/Button";
@@ -312,30 +312,30 @@ export default function Contact({
             transition
             className="isolate relative bg-background transform overflow-hidden rounded-sm px-8 py-6 lg:py-12 text-left shadow-xl transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 sm:w-full sm:max-w-3xl sm:p-6 data-closed:sm:translate-y-0 data-closed:sm:scale-95"
           >
-            <div className="absolute right-5 sm:right-10">
-              <Button onClick={handleClose}>
-                <p className="rounded-sm py-1 px-3 bg-secondary/80 hover:bg-foreground/30 text-background cursor-pointer transition-all">
-                  X
-                </p>
-              </Button>
+            <div className="relative text-center">
+              <DialogTitle className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+                {propertyName ? `Book ${propertyName}` : "Message us"}
+              </DialogTitle>
+              <div className="absolute right-1 top-1/2 -translate-y-1/2">
+                <Button onClick={handleClose}>
+                  <p className="rounded-sm  py-0.5 px-2 bg-secondary/80 hover:bg-foreground/30 text-background cursor-pointer transition-all">
+                    X
+                  </p>
+                </Button>
+              </div>
             </div>
 
-            <div className="mx-auto max-w-2xl min-w-[80lvw] sm:min-w-0 text-center">
-              <DialogTitle className="text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-                {propertyName ? "Book your stay" : "Message us"}
-              </DialogTitle>
-              {!propertyName && (
-                <>
-                  <p className="block sm:hidden mt-6 text-base/8 sm:text-lg/8 text-foreground">
-                    {contactPhone ? <>Or call us on <u>{contactPhone}</u></> : null}
-                  </p>
-                  <p className="hidden sm:block mt-6 text-base/8 sm:text-lg/8 text-foreground">
-                    Please send us an email with any questions you have!
-                    {contactPhone && <><br />Or call us on <u>{contactPhone}</u></>}
-                  </p>
-                </>
-              )}
-            </div>
+            {!propertyName && (
+              <div className="mx-auto max-w-2xl min-w-[80lvw] sm:min-w-0 text-center">
+                <p className="block sm:hidden mt-6 text-base/8 sm:text-lg/8 text-foreground">
+                  {contactPhone ? <>Or call us on <u>{contactPhone}</u></> : null}
+                </p>
+                <p className="hidden sm:block mt-6 text-base/8 sm:text-lg/8 text-foreground">
+                  Please send us an email with any questions you have!
+                  {contactPhone && <><br />Or call us on <u>{contactPhone}</u></>}
+                </p>
+              </div>
+            )}
 
             {submitMessage && (
               <div
@@ -407,8 +407,8 @@ export default function Contact({
                     <p className="text-sm/6 font-semibold text-foreground">
                       Property &amp; dates
                     </p>
-                    <div className="mt-2.5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                      <div>
+                    <div className="mt-2.5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                      <div className="col-span-2 sm:col-span-1">
                         <label
                           htmlFor="property"
                           className="block text-xs font-medium text-foreground/70"
@@ -450,6 +450,24 @@ export default function Contact({
                           id="check-out"
                           name="check-out"
                           type="date"
+                          disabled={isSubmitting}
+                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="party-size"
+                          className="block text-xs font-medium text-foreground/70"
+                        >
+                          Guests
+                        </label>
+                        <input
+                          id="party-size"
+                          name="party-size"
+                          type="number"
+                          min={1}
+                          step={1}
+                          inputMode="numeric"
                           disabled={isSubmitting}
                           className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
                         />
