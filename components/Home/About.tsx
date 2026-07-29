@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CldImage } from "@/components/UI/CloudinaryImage";
 import  Button from "@/components/UI/Button";
-import { getSection, getSiteConfig } from "@/lib/data";
+import { getSection, getSiteConfig, type ImageData } from "@/lib/data";
 import Reviews from "@/components/Home/Reviews";
 
 function ImagePlaceholder({ className = "" }: { className?: string }) {
@@ -123,18 +123,51 @@ export default async function About({ propertySlug }: { propertySlug?: string })
                 )}
               </div>
             )}
+
+            {aboutImages.length > 4 && (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {aboutImages[4] && (
+                  <div className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm md:col-span-2 md:aspect-auto">
+                    <CldImage
+                      src={aboutImages[4].publicId}
+                      alt={aboutImages[4].alt || "Property photo"}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 66vw"
+                      className="h-full w-full object-cover"
+                      quality="auto"
+                    />
+                    <div className="bg-background/5 absolute inset-0" />
+                  </div>
+                )}
+                {aboutImages[5] && (
+                  <div className="bg-secondary/30 relative hidden aspect-3/4 overflow-hidden rounded-sm md:flex">
+                    <CldImage
+                      src={aboutImages[5].publicId}
+                      alt={aboutImages[5].alt || "Property photo"}
+                      fill
+                      loading="lazy"
+                      sizes="33vw"
+                      className="h-full w-full object-cover"
+                      quality="auto"
+                    />
+                    <div className="bg-background/5 absolute inset-0" />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
         {/* Location section */}
         {(locationSection || locationImages.length > 0) && (
-          <div className="space-y-4 py-0 ">
-            <div className="flex gap-4 items-center justify-between ">
-              <div className="bg-foreground py-4 sm:py-8 lg:min-h-60 min-w-2/5 text-background h-full max-w-5xl rounded-md mx-auto ">
-                <h3 className="px-4  pb-4 sm:text-lg font-semibold tracking-wide sm:px-12 xl:text-xl">
+          <div className="space-y-4 py-0 xl:py-16">
+            <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between xl:grid-cols-2">
+              <div className="bg-foreground text-background mb-8 h-full max-w-4xl rounded-md sm:mx-auto md:mb-12">
+                <h3 className="px-6 pt-11 pb-6 text-lg font-semibold tracking-wide sm:px-14 xl:text-xl">
                   {locationSection?.title || "LOCATION"}
                 </h3>
-                <p className="px-8 sm:text-lg font-medium leading-relaxed sm:px-16 xl:text-xl">
+                <p className="px-8 pb-10 text-lg font-medium leading-relaxed sm:px-18 xl:text-xl">
                   {locationSection?.description ||
                     "Add your location description in the admin panel."}
                 </p>
@@ -156,36 +189,41 @@ export default async function About({ propertySlug }: { propertySlug?: string })
 
             {/* Extra location images */}
             {locationImages.length === 2 && (
-              <div className="relative aspect-video w-full overflow-hidden rounded-sm">
-                <CldImage
-                  src={locationImages[1].publicId}
-                  alt={locationImages[1].alt || "Location photo"}
-                  fill
-                  loading="lazy"
-                  sizes="100vw"
-                  className="h-full w-full object-cover"
-                  quality="auto"
-                />
+              <div className="space-y-4">
+                <div className="bg-secondary/30 relative aspect-video w-full overflow-hidden rounded-sm">
+                  <CldImage
+                    src={locationImages[1].publicId}
+                    alt={locationImages[1].alt || "Location photo"}
+                    fill
+                    loading="lazy"
+                    sizes="100vw"
+                    className="h-full w-full object-cover"
+                    quality="auto"
+                  />
+                  <div className="bg-background/5 absolute inset-0" />
+                </div>
               </div>
             )}
-            {locationImages.length === 3 && (
-              <div className="grid grid-cols-2 gap-4">
-                {locationImages.slice(1, 3).map((img, i) => (
-                  <div key={i} className="relative aspect-video overflow-hidden rounded-sm">
-                    <CldImage
-                      src={img.publicId}
-                      alt={img.alt || "Location photo"}
-                      fill
-                      loading="lazy"
-                      sizes="50vw"
-                      className="h-full w-full object-cover"
-                      quality="auto"
-                    />
-                  </div>
-                ))}
+            {locationImages.length >= 3 && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {locationImages.slice(1, 3).map((img: ImageData, i: number) => (
+                    <div key={i} className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm">
+                      <CldImage
+                        src={img.publicId}
+                        alt={img.alt || "Location photo"}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="h-full w-full object-cover"
+                        quality="auto"
+                      />
+                      <div className="bg-background/5 absolute inset-0" />
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
-
           </div>
         )}
 

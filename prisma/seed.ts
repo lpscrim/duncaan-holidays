@@ -186,8 +186,13 @@ async function main() {
   // ── Placeholder images (dev-only, real photos from the Airbnb listing) ─────
   // Photos pulled from https://www.airbnb.co.uk/rooms/49795691 ("The Rest").
   // Replace with real uploads via admin as each property's own photos are ready.
+  // Airbnb's image CDN only serves a fixed set of im_w presets (multiples of
+  // 240) — any other width 404s — so we snap to the nearest valid preset.
+  let airbnbUniqueCounter = 0;
   function airbnb(path: string, w: number) {
-    return `https://a0.muscache.com/im/pictures/${path}?im_w=${w}`;
+    const snapped = Math.max(240, Math.round(w / 240) * 240);
+    airbnbUniqueCounter++;
+    return `https://a0.muscache.com/im/pictures/${path}?im_w=${snapped}&v=${airbnbUniqueCounter}`;
   }
 
   const placeholderImages: {
@@ -205,6 +210,8 @@ async function main() {
         { path: "hosting/Hosting-49795691/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 800, height: 1067, alt: "Cottage bedroom" },
         { path: "miso/Hosting-49795691/original/fe464e52-353f-4b20-b7f1-7c82346bfcab.jpeg", width: 1200, height: 800, alt: "Cottage kitchen" },
         { path: "miso/Hosting-49795691/original/f3efc3cc-9617-4d61-84b9-2b2d839019ee.jpeg", width: 1200, height: 800, alt: "Cottage exterior" },
+        { path: "miso/Hosting-49795691/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Cottage dining area" },
+        { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 800, height: 1067, alt: "Cottage snug" },
       ],
     },
     {
@@ -212,6 +219,7 @@ async function main() {
       images: [
         { path: "miso/Hosting-49795691/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Scenic landscape" },
         { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 1200, height: 800, alt: "Rolling countryside" },
+        { path: "hosting/Hosting-49795691/original/58fb3993-470c-4f42-b8b9-be87f58465e1.jpeg", width: 1200, height: 800, alt: "Nearby views" },
       ],
     },
     {
@@ -225,6 +233,8 @@ async function main() {
         { path: "miso/Hosting-49795691/original/b4d993c8-beeb-460f-9727-902243c41d7c.jpeg", width: 800, height: 1067, alt: "Annex bedroom" },
         { path: "miso/Hosting-49795691/original/6b4b918f-71bf-4289-b085-486a0c53648f.jpeg", width: 1200, height: 800, alt: "Annex kitchen" },
         { path: "miso/Hosting-49795691/original/eeadaf65-d841-4574-ba84-084412120a38.jpeg", width: 1200, height: 800, alt: "Annex exterior" },
+        { path: "miso/Hosting-49795691/original/c1bf02b5-0a2b-48f5-81f2-9c83bcb22af2.jpeg", width: 1200, height: 800, alt: "Annex dining area" },
+        { path: "miso/Hosting-49795691/original/24093840-bde6-4dd6-88e6-a03838e403ab.jpeg", width: 800, height: 1067, alt: "Annex snug" },
       ],
     },
     {
@@ -232,6 +242,7 @@ async function main() {
       images: [
         { path: "miso/Hosting-49795691/original/c1bf02b5-0a2b-48f5-81f2-9c83bcb22af2.jpeg", width: 1200, height: 800, alt: "Aerial countryside" },
         { path: "miso/Hosting-49795691/original/24093840-bde6-4dd6-88e6-a03838e403ab.jpeg", width: 1200, height: 800, alt: "Rural road" },
+        { path: "hosting/Hosting-49795691/original/251b4106-022f-4e7a-930b-1c6cb482e5df.jpeg", width: 1200, height: 800, alt: "Nearby views" },
       ],
     },
     {
