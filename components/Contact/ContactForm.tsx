@@ -322,15 +322,19 @@ export default function Contact({
 
             <div className="mx-auto max-w-2xl min-w-[80lvw] sm:min-w-0 text-center">
               <DialogTitle className="text-4xl font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
-                Message us
+                {propertyName ? "Book your stay" : "Message us"}
               </DialogTitle>
-              <p className="block sm:hidden mt-6 text-base/8 sm:text-lg/8 text-foreground">
-                {contactPhone ? <>Or call us on <u>{contactPhone}</u></> : null}
-              </p>
-              <p className="hidden sm:block mt-6 text-base/8 sm:text-lg/8 text-foreground">
-                Please send us an email with any questions you have!
-                {contactPhone && <><br />Or call us on <u>{contactPhone}</u></>}
-              </p>
+              {!propertyName && (
+                <>
+                  <p className="block sm:hidden mt-6 text-base/8 sm:text-lg/8 text-foreground">
+                    {contactPhone ? <>Or call us on <u>{contactPhone}</u></> : null}
+                  </p>
+                  <p className="hidden sm:block mt-6 text-base/8 sm:text-lg/8 text-foreground">
+                    Please send us an email with any questions you have!
+                    {contactPhone && <><br />Or call us on <u>{contactPhone}</u></>}
+                  </p>
+                </>
+              )}
             </div>
 
             {submitMessage && (
