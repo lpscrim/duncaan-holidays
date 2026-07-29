@@ -166,17 +166,20 @@ async function main() {
   for (const prop of ["cottage", "annex"]) {
     for (const room of roomDefs) {
       const slug = `${prop}-${room.key}`;
+      const name = `${prop.charAt(0).toUpperCase() + prop.slice(1)} – ${room.name}`;
+      // Rooms appear after hero/about/location in the page flow, so offset their order.
+      const order = 3 + room.order;
       await prisma.section.upsert({
         where: { slug },
-        update: {},
+        update: { name, order },
         create: {
           slug,
-          name: `${prop.charAt(0).toUpperCase() + prop.slice(1)} – ${room.name}`,
+          name,
           title: room.title,
           subtitle: room.subtitle,
           description: room.description,
           isVisible: true,
-          order: room.order,
+          order,
         },
       });
     }

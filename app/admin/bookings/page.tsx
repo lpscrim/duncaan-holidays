@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { bookingEnabled } from "@/lib/features";
 import CancelBookingButton from "@/components/Admin/CancelBookingButton";
 import RefreshButton from "@/components/Admin/RefreshButton";
 
@@ -20,6 +22,10 @@ function formatMoney(pence: number) {
 }
 
 export default async function BookingsPage() {
+  if (!bookingEnabled) {
+    redirect("/admin");
+  }
+
   const bookings = await prisma.booking.findMany({
     orderBy: { checkIn: "asc" },
     include: { property: { select: { name: true, slug: true } } },

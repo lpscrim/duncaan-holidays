@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { CldImage } from "@/components/UI/CloudinaryImage";
 import  Button from "@/components/UI/Button";
+import ContactButton from "@/components/Contact/ContactButton";
 import { getSection, getSiteConfig, type ImageData } from "@/lib/data";
+import { bookingEnabled } from "@/lib/features";
 import Reviews from "@/components/Home/Reviews";
 
 function ImagePlaceholder({ className = "" }: { className?: string }) {
@@ -12,7 +14,7 @@ function ImagePlaceholder({ className = "" }: { className?: string }) {
   );
 }
 
-export default async function About({ propertySlug }: { propertySlug?: string }) {
+export default async function About({ propertySlug, propertyName }: { propertySlug?: string; propertyName?: string }) {
   const prefix = propertySlug ? `${propertySlug}-` : "";
   const [aboutSection, locationSection, config] = await Promise.all([
     getSection(`${prefix}about`),
@@ -241,15 +243,26 @@ export default async function About({ propertySlug }: { propertySlug?: string })
               "Contact us to check availability and make a booking. We look forward to welcoming you."}
           </p>
           <div className="mx-auto mt-12 mb-8 flex w-full justify-center">
-            <Button>
-                <Link
-                href={propertySlug ? `/${propertySlug}/book` : "/book"}
+            {bookingEnabled ? (
+              <Button>
+                  <Link
+                  href={propertySlug ? `/${propertySlug}/book` : "/book"}
+                  aria-label="Book Now"
+                  className="text-accent bg-foreground rounded-sm px-6 py-3 font-semibold transition-all duration-500"
+                >
+                BOOK NOW
+                </Link>
+              </Button>
+            ) : (
+              <ContactButton
                 aria-label="Book Now"
                 className="text-accent bg-foreground rounded-sm px-6 py-3 font-semibold transition-all duration-500"
+                contactPhone={config.contact_phone}
+                propertyName={propertyName}
               >
-              BOOK NOW
-              </Link>
-            </Button>
+                BOOK NOW
+              </ContactButton>
+            )}
           </div>
           {config.booking_url && (
             <p className="text-foreground/60 px-6 text-center text-sm">

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
+import { bookingEnabled } from "@/lib/features";
 
 export default function AdminHeader() {
   const pathname = usePathname();
 
   const navLinks = [
     { href: "/admin", label: "Dashboard" },
-    { href: "/admin/bookings", label: "Bookings" },
+    ...(bookingEnabled ? [{ href: "/admin/bookings", label: "Bookings" }] : []),
     { href: "/admin/site-config", label: "Site Settings" },
     { href: "/", label: "Website" },
   ];

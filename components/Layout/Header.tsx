@@ -4,6 +4,7 @@ import Link from "next/link";
 import ContactButton from "../Contact/ContactButton";
 import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
+import { bookingEnabled } from "@/lib/features";
 
 interface PropertyLink {
   slug: string;
@@ -78,7 +79,18 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
           <div className="nav ml-5 xl:ml-12 mt-1 text-base/6 lg:text-lg/6 gap-x-8 xl:gap-x-16 items-center flex">
             <Link href={homeHref} className={navLinkClass}>HOME</Link>
             <Link href={roomsHref} className={navLinkClass}>ROOMS</Link>
-            <Link href={bookHref} className={navLinkClass}>BOOK</Link>
+            {bookingEnabled ? (
+              <Link href={bookHref} className={navLinkClass}>BOOK</Link>
+            ) : (
+              <ContactButton
+                aria-label="Book"
+                className={navLinkClass}
+                contactPhone={contactPhone}
+                propertyName={currentProperty?.name}
+              >
+                BOOK
+              </ContactButton>
+            )}
 
             <ContactButton
               aria-label="Contact"

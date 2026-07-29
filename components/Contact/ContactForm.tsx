@@ -242,10 +242,12 @@ export default function Contact({
   open,
   setOpen,
   contactPhone,
+  propertyName,
 }: {
   open: boolean;
   setOpen: (value: boolean) => void;
   contactPhone?: string;
+  propertyName?: string;
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
@@ -352,7 +354,7 @@ export default function Contact({
               className="mx-auto mt-8 max-w-6xl sm:mt-16"
             >
               <input type="hidden" name="form-name" value="contact-2" />
-              <input type="hidden" name="form-type" value="Contact" />
+              <input type="hidden" name="form-type" value={propertyName ? "Booking enquiry" : "Contact"} />
               <input type="hidden" name="bot-field" />
 
               <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
@@ -395,6 +397,62 @@ export default function Contact({
                     />
                   </div>
                 </div>
+
+                {propertyName && (
+                  <div className="sm:col-span-2">
+                    <p className="text-sm/6 font-semibold text-foreground">
+                      Property &amp; dates
+                    </p>
+                    <div className="mt-2.5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <div>
+                        <label
+                          htmlFor="property"
+                          className="block text-xs font-medium text-foreground/70"
+                        >
+                          Property
+                        </label>
+                        <input
+                          id="property"
+                          name="property"
+                          type="text"
+                          defaultValue={propertyName}
+                          disabled={isSubmitting}
+                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="check-in"
+                          className="block text-xs font-medium text-foreground/70"
+                        >
+                          Check-in
+                        </label>
+                        <input
+                          id="check-in"
+                          name="check-in"
+                          type="date"
+                          disabled={isSubmitting}
+                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="check-out"
+                          className="block text-xs font-medium text-foreground/70"
+                        >
+                          Check-out
+                        </label>
+                        <input
+                          id="check-out"
+                          name="check-out"
+                          type="date"
+                          disabled={isSubmitting}
+                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
 
 
                 <div className="sm:col-span-2">

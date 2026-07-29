@@ -1,6 +1,7 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getPropertyBySlug, getSiteConfig } from "@/lib/data";
+import { bookingEnabled } from "@/lib/features";
 import BookingForm from "@/components/Book/BookingForm";
 import Link from "next/link";
 
@@ -25,6 +26,10 @@ const roundToNearest10 = (p: number) => Math.round(p / 1000) * 1000;
 
 export default async function PropertyBookPage({ params }: Props) {
   const { propertySlug } = await params;
+
+  if (!bookingEnabled) {
+    redirect(`/${propertySlug}`);
+  }
 
   const [property, config] = await Promise.all([
     getPropertyBySlug(propertySlug),

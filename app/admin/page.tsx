@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { bookingEnabled } from "@/lib/features";
 import Link from "next/link";
 
 function formatMoney(pence: number) {
@@ -12,13 +13,12 @@ export default async function AdminDashboard() {
   const [sectionCount, imageCount, upcomingBookings, totalRevenue] = await Promise.all([
     prisma.section.count(),
     prisma.image.count(),
-    prisma.booking.count({
-      where: { status: "confirmed", checkIn: { gte: now } },
-    }),
-    prisma.booking.aggregate({
-      where: { status: "confirmed" },
-      _sum: { totalAmount: true },
-    }),
+    bookingEnabled
+      ? prisma.booking.count({ where: { status: "confirmed", checkIn: { gte: now } } })
+      : Promise.resolve(0),
+    bookingEnabled
+      ? prisma.booking.aggregate({ where: { status: "confirmed" }, _sum: { totalAmount: true } })
+      : Promise.resolve({ _sum: { totalAmount: 0 } }),
   ]);
 
   return (
@@ -43,12 +43,14 @@ export default async function AdminDashboard() {
           >
             Properties
           </Link>
-          <Link
-            href="/admin/bookings"
-            className="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
-          >
-            Bookings
-          </Link>
+          {bookingEnabled && (
+            <Link
+              href="/admin/bookings"
+              className="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
+            >
+              Bookings
+            </Link>
+          )}
           <Link
             href="/admin/site-config"
             className="bg-gray-800 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
@@ -68,14 +70,18 @@ export default async function AdminDashboard() {
           <p className="text-xs text-gray-500 uppercase tracking-wide">Total Images</p>
           <p className="text-2xl font-bold text-gray-900 mt-1">{imageCount}</p>
         </div>
-        <Link href="/admin/bookings" className="bg-white rounded-lg border border-gray-200 p-4 hover:border-gray-400 transition-colors">
-          <p className="text-xs text-gray-500 uppercase tracking-wide">Upcoming Bookings</p>
-          <p className="text-2xl font-bold text-green-600 mt-1">{upcomingBookings}</p>
-        </Link>
-        <Link href="/admin/bookings" className="bg-white rounded-lg border border-gray-200 p-4 hover:border-gray-400 transition-colors">
-          <p className="text-xs text-gray-500 uppercase tracking-wide">Revenue</p>
-          <p className="text-2xl font-bold text-gray-900 mt-1">{formatMoney(totalRevenue._sum.totalAmount ?? 0)}</p>
-        </Link>
+        {bookingEnabled && (
+          <>
+            <Link href="/admin/bookings" className="bg-white rounded-lg border border-gray-200 p-4 hover:border-gray-400 transition-colors">
+              <p className="text-xs text-gray-500 uppercase tracking-wide">Upcoming Bookings</p>
+              <p className="text-2xl font-bold text-green-600 mt-1">{upcomingBookings}</p>
+            </Link>
+            <Link href="/admin/bookings" className="bg-white rounded-lg border border-gray-200 p-4 hover:border-gray-400 transition-colors">
+              <p className="text-xs text-gray-500 uppercase tracking-wide">Revenue</p>
+              <p className="text-2xl font-bold text-gray-900 mt-1">{formatMoney(totalRevenue._sum.totalAmount ?? 0)}</p>
+            </Link>
+          </>
+        )}
       </div>
 
       {/* Quick links */}
@@ -90,11 +96,13 @@ export default async function AdminDashboard() {
           <h3 className="font-semibold text-gray-900 group-hover:text-blue-600">Properties</h3>
           <p className="text-sm text-gray-500 mt-1">Manage properties, rates, and availability</p>
         </Link>
-        <Link href="/admin/bookings" className="bg-white rounded-lg border border-gray-200 p-6 hover:border-blue-400 hover:shadow-sm transition-all group">
-          <div className="text-2xl mb-2">📅</div>
-          <h3 className="font-semibold text-gray-900 group-hover:text-blue-600">Bookings</h3>
-          <p className="text-sm text-gray-500 mt-1">View and manage guest bookings</p>
-        </Link>
+        {bookingEnabled && (
+          <Link href="/admin/bookings" className="bg-white rounded-lg border border-gray-200 p-6 hover:border-blue-400 hover:shadow-sm transition-all group">
+            <div className="text-2xl mb-2">📅</div>
+            <h3 className="font-semibold text-gray-900 group-hover:text-blue-600">Bookings</h3>
+            <p className="text-sm text-gray-500 mt-1">View and manage guest bookings</p>
+          </Link>
+        )}
       </div>
     </div>
   );
