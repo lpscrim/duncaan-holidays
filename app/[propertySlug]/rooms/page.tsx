@@ -92,12 +92,16 @@ export default async function PropertyRoomsPage({ params }: Props) {
 
   return (
     <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-32">
-      <div className="text-center max-w-4xl mx-auto space-y-4 pt-18 pb-8 border-b border-foreground/20">
+      <div className="text-center max-w-4xl mx-auto space-y-4 pt-12 pb-8 border-b border-foreground/20">
         <div className="px-4">
-          <h1 className="text-foreground underline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl pb-8">
-            {property.name} — Rooms &amp; Features
+          <h2 className="text-foreground/70 mb-8 text-xl md:text-2xl lg:text-3xl font-medium tracking-wide">
+            {property.name}
+          </h2>
+          <h1 className="text-foreground text-2xl font-bold tracking-tight md:text-5xl lg:text-6xl pb-8">
+             Rooms & Features
           </h1>
-          <p className="px-4 py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed">
+          
+          <p className="px-4 py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed mx-auto">
             {roomsIntro}
           </p>
         </div>
