@@ -127,7 +127,7 @@ export default function TextAnimation() {
       <article 
         id="horizontal-split" 
         ref={animationRef}
-        className="flex flex-col justify-center items-center  text-text hover:text-accent transition-colors duration-300 ease-out"
+        className="flex flex-col justify-center items-center  text-background hover:text-accent transition-colors duration-300 ease-out"
       > 
         <Link 
           href="https://lpscrim.com" 

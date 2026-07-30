@@ -67,10 +67,10 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
       } left-0 z-200 w-full text-background transition-all duration-300`}
     >
       <nav aria-label="Global" className="bg-foreground/0 mx-auto flex w-full items-center overflow-hidden justify-end px-2 py-4 sm:px-8 max">
-        <div className="flex text-accent w-full items-center justify-center relative">
+        <div className="flex text-background w-full items-center justify-center relative">
           {/* Site/property name (fixed position left) */}
           <div className={`${isFixed ? "opacity-100" : "opacity-0"} flex xl:pl-10 items-center absolute left-4 sm:left-0 gap-x-4 transition-all duration-500`}>
-            <div className="hidden xl:block mt-1 font-light text-md lg:text-lg text-accent font-simplifica text-center tracking-widest">
+            <div className="hidden xl:block mt-1 font-light text-md lg:text-lg text-background font-simplifica text-center tracking-widest">
               {currentProperty?.name ?? siteName}
             </div>
           </div>

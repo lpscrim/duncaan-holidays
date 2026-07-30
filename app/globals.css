@@ -8,11 +8,11 @@ html {
 
 :root {
   /* Six core colors */
-  --colour-background: #fffaf6;
-  --colour-foreground: #101c26;
-  --colour-primary: #3f8b80;
+  --colour-background: #fcf6f1;
+  --colour-foreground: #0b151d;
+  --colour-primary: #236f63;
   --colour-secondary: #2f726d;
-  --colour-accent: #f7f2ee;
+  --colour-accent: #ffc895;
   --colour-danger: #8f3a3a;
 
   /* RGB channels for derived tokens */
