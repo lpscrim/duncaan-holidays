@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Karla, Josefin_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Layout/Header";
 import Footer from "../components/Layout/Footer";
@@ -8,19 +7,7 @@ import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";
 
-const karla = Karla({
-  variable: "--font-karla",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  display: "swap",
-});
 
-const josefinSans = Josefin_Sans({
-  variable: "--font-josefin-sans",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  display: "swap",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
@@ -61,7 +48,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className="bg-foreground">
       <body
-        className={`bg-foreground min-h-lvh overflow-x-hidden ${josefinSans.variable} ${karla.variable} antialiased`}
+        className="bg-foreground min-h-lvh overflow-x-hidden antialiased"
       >
         {!isAdminRoute && <LenisScroll />}
           <Header

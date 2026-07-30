@@ -1,8 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Jost:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
 @import "tailwindcss";
 @import "react-day-picker/style.css";
 
 html {
   scrollbar-gutter: stable;
+}
+
+:root {
+  --background: #f0e8e0;
+  --foreground: #0b121b;
+  --color-background: #f0e8e0;
+  --color-foreground: #0b121b;
+  --color-primary: #6C9A8B;
+  --color-secondary: #32726d;
+  --color-text: #000000;
+  --color-accent: #fff9f5;
+  --color-button: #153039;
+  --font-karla: "Karla", Helvetica, sans-serif;
+  --font-jost: "Jost", Helvetica, sans-serif;
+  --font-lora: var(--font-lora);
+  --font-jakarta: "Plus Jakarta Sans", Helvetica, sans-serif;
+  --font-lato: var(--font-lato);
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 500ms;
 }
 
 @theme {
@@ -12,12 +33,14 @@ html {
   --color-foreground: #0b121b;
   --color-primary: #6C9A8B;
   --color-secondary: #32726d;
+  --color-text: #000000;
   --color-accent: #fff9f5;
   --color-button: #864d34;
-  --font-karla: var(--font-karla);
-  --font-josefin-sans: var(--font-josefin-sans);
-  --font-simplifica: var(--font-simplifica);
-  --font-jost: var(--font-jost);
+  --font-karla: "Karla", Helvetica, sans-serif;
+  --font-jost: "Jost", Helvetica, sans-serif;
+  --font-lora: var(--font-lora);
+  --font-jakarta: "Plus Jakarta Sans", Helvetica, sans-serif;
+  --font-lato: var(--font-lato);
   --motion-fast: 150ms;
   --motion-base: 200ms;
   --motion-slow: 500ms;
@@ -38,24 +61,24 @@ body {
 }
 
 H1, H2, H6, H3, H4, H5 {
-  font-family: var(--font-jost), Helvetica, sans-serif;
+  font-family: var(--font-lora), Helvetica, sans-serif;
   font-weight: 500;
   letter-spacing: 0.05rem;  
 }
 
 .nav {
-  font-family: var(--font-jost), Helvetica, sans-serif;
+  font-family: var(--font-lora), Helvetica, sans-serif;
   font-weight: 400;
   letter-spacing: 0.075rem;
 }
 
 #title {
-  font-family: var(--font-simplifica), Helvetica, sans-serif;
-  font-weight: 500;
+  font-family: var(--font-jakarta), Helvetica, sans-serif;
+  font-weight: 600;
   letter-spacing: 0.4rem;
 }
 #subtitle {
-  font-family: var(--font-simplifica), Helvetica, sans-serif;
+  font-family: var(--font-jakarta), Helvetica, sans-serif;
   font-weight: 700;
   letter-spacing: 0.2rem;
 }

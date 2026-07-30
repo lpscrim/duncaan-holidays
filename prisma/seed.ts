@@ -63,10 +63,10 @@ async function main() {
   // Annex
   const annex = await prisma.property.upsert({
     where: { slug: "annex" },
-    update: {},
+    update: { name: "The Rest" },
     create: {
       slug: "annex",
-      name: "The Annex",
+      name: "The Rest",
       type: "property",
       isActive: true,
       nightlyRate: 10000, // £100/night default
@@ -79,10 +79,10 @@ async function main() {
   // BnB group (toggled off until they're ready)
   const bnb = await prisma.property.upsert({
     where: { slug: "bnb" },
-    update: {},
+    update: { name: "Duncaan" },
     create: {
       slug: "bnb",
-      name: "B&B",
+      name: "Duncaan",
       type: "group",
       isActive: false,
       order: 2,
@@ -227,7 +227,7 @@ async function main() {
     },
     {
       sectionSlug: "annex-hero",
-      images: [{ path: "miso/Hosting-49795691/original/d06b6074-a512-4754-afae-c71d31916532.jpeg", width: 1920, height: 1080, alt: "The Annex" }],
+      images: [{ path: "miso/Hosting-49795691/original/d06b6074-a512-4754-afae-c71d31916532.jpeg", width: 1920, height: 1080, alt: "The Rest" }],
     },
     {
       sectionSlug: "annex-about",
