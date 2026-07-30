@@ -88,12 +88,12 @@ export default function SectionEditor({ section }: SectionEditorProps) {
   return (
     <div className="space-y-8">
       {/* Text Content */}
-      <div className="bg-white rounded-lg shadow p-4 border border-gray-200 flex items-center justify-between">
+      <div className="bg-accent rounded-lg shadow p-4 border border-soft flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-900">
+          <p className="text-sm font-medium text-strong">
             Section visibility
           </p>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             {isVisible
               ? "Visible to guests on the public site"
               : "Hidden from the public site"}
@@ -103,55 +103,55 @@ export default function SectionEditor({ section }: SectionEditorProps) {
           onClick={handleToggleVisibility}
           disabled={isTogglingVisibility}
           className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors disabled:opacity-60 cursor-pointer ${
-            isVisible ? "bg-blue-600" : "bg-gray-300"
+            isVisible ? "bg-secondary" : "bg-surface-muted"
           }`}
         >
           <span
-            className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+            className={`inline-block h-4 w-4 transform rounded-full bg-accent shadow transition-transform ${
               isVisible ? "translate-x-6" : "translate-x-1"
             }`}
           />
         </button>
       </div>
 
-      <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft">
+        <h2 className="text-lg font-semibold text-strong mb-4">
           Text Content
         </h2>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               Title
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Section title..."
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               Subtitle
             </label>
             <input
               type="text"
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Subtitle or tagline..."
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               Description
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={6}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Section description..."
             />
           </div>
@@ -159,12 +159,12 @@ export default function SectionEditor({ section }: SectionEditorProps) {
             <button
               onClick={handleSave}
               disabled={isPending}
-              className="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
+              className="bg-secondary text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-primary disabled:opacity-60 transition-colors cursor-pointer"
             >
               {isPending ? "Saving..." : "Save Text"}
             </button>
             {saved && (
-              <span className="text-green-600 text-sm font-medium">
+              <span className="text-primary text-sm font-medium">
                 ✓ Saved
               </span>
             )}
@@ -174,14 +174,14 @@ export default function SectionEditor({ section }: SectionEditorProps) {
 
       {/* Stats table — about section only */}
       {(section.slug === "about" || section.slug.endsWith("-about")) && (
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Info Table</h2>
+            <h2 className="text-lg font-semibold text-strong">Info Table</h2>
             <button
               onClick={() =>
                 setStats((prev) => [...prev, { label: "", value: "" }])
               }
-              className="text-sm text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
+              className="text-sm text-secondary hover:text-primary font-medium cursor-pointer"
             >
               + Add row
             </button>
@@ -200,7 +200,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                     )
                   }
                   placeholder="Label (e.g. Bedrooms)"
-                  className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <input
                   type="text"
@@ -213,13 +213,13 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                     )
                   }
                   placeholder="Value (e.g. 3)"
-                  className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <button
                   onClick={() =>
                     setStats((prev) => prev.filter((_, j) => j !== i))
                   }
-                  className="text-gray-400 hover:text-red-600 transition-colors text-lg leading-none cursor-pointer"
+                  className="text-subtle hover:text-button transition-colors text-lg leading-none cursor-pointer"
                   title="Remove row"
                 >
                   ✕
@@ -227,12 +227,12 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               </div>
             ))}
             {stats.length === 0 && (
-              <p className="text-sm text-gray-400 italic">
+              <p className="text-sm text-subtle italic">
                 No rows yet. Click &ldquo;+ Add row&rdquo; to add one.
               </p>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-3">
+          <p className="text-xs text-subtle mt-3">
             Saved along with the text content above.
           </p>
         </div>
@@ -240,14 +240,14 @@ export default function SectionEditor({ section }: SectionEditorProps) {
 
       {/* Features list — about section only */}
       {section.slug === "about" && (
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="text-lg font-semibold text-strong">
               Features &amp; Amenities
             </h2>
             <button
               onClick={() => setFeatures((prev) => [...prev, { label: "" }])}
-              className="text-sm text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
+              className="text-sm text-secondary hover:text-primary font-medium cursor-pointer"
             >
               + Add feature
             </button>
@@ -266,13 +266,13 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                     )
                   }
                   placeholder="e.g. Free WiFi"
-                  className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <button
                   onClick={() =>
                     setFeatures((prev) => prev.filter((_, j) => j !== i))
                   }
-                  className="text-gray-400 hover:text-red-600 transition-colors text-lg leading-none cursor-pointer"
+                  className="text-subtle hover:text-button transition-colors text-lg leading-none cursor-pointer"
                   title="Remove"
                 >
                   ✕
@@ -280,21 +280,21 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               </div>
             ))}
             {features.length === 0 && (
-              <p className="text-sm text-gray-400 italic col-span-2">
+              <p className="text-sm text-subtle italic col-span-2">
                 No features yet. Click &ldquo;+ Add feature&rdquo; to add one.
               </p>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-3">
+          <p className="text-xs text-subtle mt-3">
             Saved along with the text content above.
           </p>
         </div>
       )}
 
       {/* Images */}
-      <div className="bg-white rounded-lg shadow p-6 border border-gray-200">
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-gray-900">
+          <h2 className="text-lg font-semibold text-strong">
             {section.slug === "hero" ? "Media" : "Images"}
           </h2>
           <ImageUploader
@@ -302,7 +302,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
             allowVideo={section.slug === "hero"}
           />
         </div>
-        <p className="text-xs text-gray-500 mb-4">
+        <p className="text-xs text-muted mb-4">
           {section.slug === "hero"
             ? "Upload an image or video. Videos autoplay silently as the hero background. The first item is used as the hero."
             : "Images are automatically compressed and served in the optimal format. The first image is used as the section cover."}

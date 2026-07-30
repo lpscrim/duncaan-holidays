@@ -40,9 +40,9 @@ export default async function BookSuccessPage({
 
   return (
     <main className="min-h-screen bg-[--color-accent]/30 flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl shadow-lg p-10 max-w-md w-full text-center">
-        <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 ${isConfirmed ? "bg-[--color-primary]" : "bg-yellow-400"}`}>
-          <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="bg-accent rounded-2xl shadow-lg p-10 max-w-md w-full text-center">
+        <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 ${isConfirmed ? "bg-[--color-primary]" : "bg-secondary"}`}>
+          <svg className="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {isConfirmed ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             ) : (
@@ -51,35 +51,35 @@ export default async function BookSuccessPage({
           </svg>
         </div>
 
-        <h1 className="text-2xl font-bold text-gray-900 mb-3">
+        <h1 className="text-2xl font-bold text-strong mb-3">
           {isConfirmed ? "Booking Confirmed!" : "Payment Received"}
         </h1>
-        <p className="text-gray-600 mb-6">
+        <p className="text-muted mb-6">
           {isConfirmed
             ? "Thank you for your booking. A confirmation email will be sent to you shortly."
             : "Your payment was received — confirmation is being processed. Please check back shortly."}
         </p>
 
         {booking && (
-          <div className="bg-gray-50 rounded-xl p-4 text-left space-y-2 text-sm mb-6">
+          <div className="bg-surface-soft rounded-xl p-4 text-left space-y-2 text-sm mb-6">
             <div className="flex justify-between">
-              <span className="text-gray-500">Name</span>
+              <span className="text-muted">Name</span>
               <span className="font-medium">{booking.guestName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500">Check in</span>
+              <span className="text-muted">Check in</span>
               <span className="font-medium">{formatDate(booking.checkIn)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500">Check out</span>
+              <span className="text-muted">Check out</span>
               <span className="font-medium">{formatDate(booking.checkOut)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-500">Nights</span>
+              <span className="text-muted">Nights</span>
               <span className="font-medium">{booking.nights}</span>
             </div>
-            <div className="flex justify-between border-t border-gray-200 pt-2 mt-2">
-              <span className="text-gray-500">Total paid</span>
+            <div className="flex justify-between border-t border-soft pt-2 mt-2">
+              <span className="text-muted">Total paid</span>
               <span className="font-semibold">£{(booking.totalAmount / 100).toFixed(2)}</span>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default async function BookSuccessPage({
 
         <Link
           href="/"
-          className="inline-block bg-[--color-button] text-white font-medium px-6 py-3 rounded-md hover:opacity-90 transition-opacity"
+          className="inline-block bg-[--color-button] text-accent font-medium px-6 py-3 rounded-md hover:opacity-90 transition-opacity"
         >
           Return home
         </Link>

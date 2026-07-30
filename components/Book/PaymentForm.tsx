@@ -40,9 +40,9 @@ export default function PaymentForm({ propertySlug, bookingId, totalAmount, nigh
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="p-4 bg-white rounded-lg border border-gray-200">
-        <p className="text-sm text-gray-600 mb-4">
-          <span className="font-semibold text-gray-900">
+      <div className="p-4 bg-accent rounded-lg border border-soft">
+        <p className="text-sm text-muted mb-4">
+          <span className="font-semibold text-strong">
             £{(totalAmount / 100).toFixed(2)}
           </span>{" "}
           · {nights} night{nights !== 1 ? "s" : ""}
@@ -50,12 +50,12 @@ export default function PaymentForm({ propertySlug, bookingId, totalAmount, nigh
         <PaymentElement />
       </div>
       {error && (
-        <p className="text-red-600 text-sm">{error}</p>
+        <p className="text-button text-sm">{error}</p>
       )}
       <Button
         type="submit"
         disabled={!stripe || processing}
-        className="w-full bg-foreground text-white font-medium py-3 px-6 rounded-md hover:opacity-90 disabled:opacity-60 transition-opacity cursor-pointer"
+        className="w-full bg-foreground text-accent font-medium py-3 px-6 rounded-md hover:opacity-90 disabled:opacity-60 transition-opacity cursor-pointer"
       >
         {processing ? "Processing..." : `Pay £${(totalAmount / 100).toFixed(2)}`}
       </Button>

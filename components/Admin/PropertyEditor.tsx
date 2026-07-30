@@ -60,18 +60,18 @@ export default function PropertyEditor({ property }: { property: Property }) {
   return (
     <div className="space-y-6">
       {/* Status */}
-      <div className="bg-white rounded-lg shadow p-6 border border-gray-200 space-y-4">
-        <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Status</h2>
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+        <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Status</h2>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-gray-900">
+            <p className="text-sm font-medium text-strong">
               {isGroup ? "B&B section" : "Property"} is{" "}
-              <span className={isActive ? "text-green-600" : "text-gray-400"}>
+              <span className={isActive ? "text-primary" : "text-subtle"}>
                 {isActive ? "active" : "inactive"}
               </span>
             </p>
             {isGroup && (
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-muted mt-1">
                 Toggling this off hides all rooms from guests.
               </p>
             )}
@@ -80,11 +80,11 @@ export default function PropertyEditor({ property }: { property: Property }) {
             type="button"
             onClick={() => setIsActive((v) => !v)}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${
-              isActive ? "bg-green-500" : "bg-gray-300"
+              isActive ? "bg-primary" : "bg-surface-muted"
             }`}
           >
             <span
-              className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
+              className={`inline-block h-4 w-4 rounded-full bg-accent shadow transition-transform ${
                 isActive ? "translate-x-6" : "translate-x-1"
               }`}
             />
@@ -93,36 +93,36 @@ export default function PropertyEditor({ property }: { property: Property }) {
       </div>
 
       {/* Name */}
-      <div className="bg-white rounded-lg shadow p-6 border border-gray-200 space-y-4">
-        <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Details</h2>
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+        <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Details</h2>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
+          <label className="block text-sm font-medium text-muted mb-1">Display Name</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">URL Slug</label>
+          <label className="block text-sm font-medium text-muted mb-1">URL Slug</label>
           <input
             type="text"
             value={`/${property.slug}`}
             readOnly
-            className="w-full rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-400 cursor-not-allowed"
+            className="w-full rounded-md border border-soft bg-surface-soft px-3 py-2 text-sm text-subtle cursor-not-allowed"
           />
-          <p className="text-xs text-gray-400 mt-1">Slug cannot be changed after creation.</p>
+          <p className="text-xs text-subtle mt-1">Slug cannot be changed after creation.</p>
         </div>
       </div>
 
       {/* Pricing (only for bookable properties/rooms, not groups) */}
       {!isGroup && (
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200 space-y-4">
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Pricing</h2>
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+          <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Pricing</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-muted mb-1">
                 Nightly Rate (£)
               </label>
               <input
@@ -132,12 +132,12 @@ export default function PropertyEditor({ property }: { property: Property }) {
                 value={nightlyRatePounds}
                 onChange={(e) => setNightlyRatePounds(e.target.value)}
                 placeholder="e.g. 150"
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
-              <p className="text-xs text-gray-400 mt-1">Leave blank to use global default.</p>
+              <p className="text-xs text-subtle mt-1">Leave blank to use global default.</p>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-muted mb-1">
                 Minimum Nights
               </label>
               <input
@@ -145,7 +145,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
                 min="1"
                 value={minNights}
                 onChange={(e) => setMinNights(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
@@ -154,25 +154,25 @@ export default function PropertyEditor({ property }: { property: Property }) {
 
       {/* iCal feeds */}
       {!isGroup && (
-        <div className="bg-white rounded-lg shadow p-6 border border-gray-200 space-y-4">
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
+            <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">
               iCal Feeds
             </h2>
             <button
               type="button"
               onClick={handleAddUrl}
-              className="text-xs text-blue-600 hover:text-blue-800 font-medium"
+              className="text-xs text-secondary hover:text-primary font-medium"
             >
               + Add feed
             </button>
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted">
             Paste the iCal (.ics) export URLs from Airbnb, Booking.com, or any other platform. 
             Blocked dates are refreshed every 15 minutes.
           </p>
           {icalUrls.length === 0 && (
-            <p className="text-sm text-gray-400 italic">No iCal feeds configured.</p>
+            <p className="text-sm text-subtle italic">No iCal feeds configured.</p>
           )}
           {icalUrls.map((url, i) => (
             <div key={i} className="flex gap-2">
@@ -181,12 +181,12 @@ export default function PropertyEditor({ property }: { property: Property }) {
                 value={url}
                 onChange={(e) => handleUrlChange(i, e.target.value)}
                 placeholder="https://www.airbnb.co.uk/calendar/ical/..."
-                className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <button
                 type="button"
                 onClick={() => handleRemoveUrl(i)}
-                className="text-red-400 hover:text-red-600 text-sm px-2"
+                className="text-subtle hover:text-button text-sm px-2"
               >
                 ✕
               </button>
@@ -201,11 +201,11 @@ export default function PropertyEditor({ property }: { property: Property }) {
           type="button"
           onClick={handleSave}
           disabled={isPending}
-          className="bg-gray-900 text-white text-sm font-medium px-5 py-2 rounded-md hover:bg-gray-700 disabled:opacity-60 transition-colors cursor-pointer"
+          className="bg-button text-accent text-sm font-medium px-5 py-2 rounded-md hover:bg-secondary disabled:opacity-60 transition-colors cursor-pointer"
         >
           {isPending ? "Saving…" : "Save changes"}
         </button>
-        {saved && <span className="text-sm text-green-600">Saved ✓</span>}
+        {saved && <span className="text-sm text-primary">Saved ✓</span>}
       </div>
     </div>
   );

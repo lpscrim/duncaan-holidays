@@ -29,7 +29,7 @@ export default function BookingCalendar({
 
   return (
     <div className="flex flex-col items-center">
-      <div className="w-full bg-white py-8 px-8 rounded-lg flex justify-center" style={{ minHeight: "22rem" }}>
+      <div className="w-full bg-accent py-8 px-8 rounded-lg flex justify-center" style={{ minHeight: "22rem" }}>
         <DayPicker
           mode="range"
           selected={selected}
@@ -41,7 +41,7 @@ export default function BookingCalendar({
         />
       </div>
       {minNights > 1 && (
-        <p className="text-xs text-gray-500 text-center mt-1 ">
+        <p className="text-xs text-muted text-center mt-1 ">
           Minimum stay: {minNights} nights
         </p>
       )}

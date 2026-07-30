@@ -26,17 +26,17 @@ export default async function PropertyAdminPage({ params }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Link href="/admin/properties" className="text-sm text-gray-500 hover:text-gray-700">
+        <Link href="/admin/properties" className="text-sm text-muted hover:text-strong">
           ← Properties
         </Link>
         {parentName && (
           <>
-            <span className="text-gray-300">/</span>
-            <span className="text-sm text-gray-500">{parentName}</span>
+            <span className="text-subtle">/</span>
+            <span className="text-sm text-muted">{parentName}</span>
           </>
         )}
-        <span className="text-gray-300">/</span>
-        <h1 className="text-xl font-bold text-gray-900">{property.name}</h1>
+        <span className="text-subtle">/</span>
+        <h1 className="text-xl font-bold text-strong">{property.name}</h1>
       </div>
 
       <PropertyEditor property={property} />

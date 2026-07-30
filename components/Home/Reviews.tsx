@@ -7,7 +7,7 @@ const FEATURABLE_WIDGET_ID = process.env.NEXT_PUBLIC_FEATURABLE_WIDGET_ID!;
 
 export default function Reviews() {
   return (
-    <section className="container mx-auto mt-8 px-0 sm:px-2 py-16 lg:py-24 border bg-white/50 rounded-md">
+    <section className="container mx-auto mt-8 px-0 sm:px-2 py-16 lg:py-24 border bg-surface rounded-md">
       <div className="mx-auto mb-16 text-center">
         <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
           What Our Guests Say

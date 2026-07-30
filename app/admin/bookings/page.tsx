@@ -7,10 +7,10 @@ import RefreshButton from "@/components/Admin/RefreshButton";
 export const dynamic = "force-dynamic";
 
 const STATUS_STYLES: Record<string, string> = {
-  confirmed: "bg-green-100 text-green-800",
-  pending:   "bg-yellow-100 text-yellow-800",
-  failed:    "bg-red-100 text-red-800",
-  cancelled: "bg-gray-100 text-gray-500",
+  confirmed: "bg-surface-soft text-primary",
+  pending:   "bg-surface-soft text-secondary",
+  failed:    "bg-surface-soft text-button",
+  cancelled: "bg-surface-muted text-muted",
 };
 
 function formatDate(d: Date) {
@@ -49,43 +49,43 @@ export default async function BookingsPage() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Bookings</h1>
-          <p className="text-gray-500 text-sm mt-1">All reservations from direct bookings and channel partners</p>
+          <h1 className="text-2xl font-bold text-strong">Bookings</h1>
+          <p className="text-muted text-sm mt-1">All reservations from direct bookings and channel partners</p>
         </div>
         <RefreshButton />
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <p className="text-xs text-gray-500 uppercase tracking-wide">Total</p>
-          <p className="text-2xl font-bold text-gray-900 mt-1">{bookings.length}</p>
+        <div className="bg-accent rounded-lg border border-soft p-4">
+          <p className="text-xs text-muted uppercase tracking-wide">Total</p>
+          <p className="text-2xl font-bold text-strong mt-1">{bookings.length}</p>
         </div>
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <p className="text-xs text-gray-500 uppercase tracking-wide">Upcoming</p>
-          <p className="text-2xl font-bold text-green-600 mt-1">{upcoming.length}</p>
+        <div className="bg-accent rounded-lg border border-soft p-4">
+          <p className="text-xs text-muted uppercase tracking-wide">Upcoming</p>
+          <p className="text-2xl font-bold text-primary mt-1">{upcoming.length}</p>
         </div>
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <p className="text-xs text-gray-500 uppercase tracking-wide">Active Now</p>
-          <p className="text-2xl font-bold text-blue-600 mt-1">{active.length}</p>
+        <div className="bg-accent rounded-lg border border-soft p-4">
+          <p className="text-xs text-muted uppercase tracking-wide">Active Now</p>
+          <p className="text-2xl font-bold text-secondary mt-1">{active.length}</p>
         </div>
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <p className="text-xs text-gray-500 uppercase tracking-wide">Revenue</p>
-          <p className="text-2xl font-bold text-gray-900 mt-1">{formatMoney(totalRevenue)}</p>
+        <div className="bg-accent rounded-lg border border-soft p-4">
+          <p className="text-xs text-muted uppercase tracking-wide">Revenue</p>
+          <p className="text-2xl font-bold text-strong mt-1">{formatMoney(totalRevenue)}</p>
         </div>
       </div>
 
       {/* Table */}
       {bookings.length === 0 ? (
-        <div className="bg-white rounded-lg border border-gray-200 p-12 text-center text-gray-400">
+        <div className="bg-accent rounded-lg border border-soft p-12 text-center text-subtle">
           No bookings yet.
         </div>
       ) : (
-        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+        <div className="bg-accent rounded-lg border border-soft overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-200 bg-gray-50 text-left text-xs text-gray-500 uppercase tracking-wide">
+                <tr className="border-b border-soft bg-surface-soft text-left text-xs text-muted uppercase tracking-wide">
                   <th className="px-4 py-3">Guest</th>
                   <th className="px-4 py-3">Property</th>
                   <th className="px-4 py-3">Check-in</th>
@@ -99,64 +99,64 @@ export default async function BookingsPage() {
                   <th className="px-4 py-3"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-soft">
                 {bookings.map((booking) => {
                   const isChannel = booking.stripePaymentIntentId.startsWith("beds24_");
                   const canCancel = booking.status === "confirmed" || booking.status === "pending";
                   return (
-                    <tr key={booking.id} className="hover:bg-gray-50 transition-colors">
+                    <tr key={booking.id} className="hover:bg-surface-soft transition-colors">
                       <td className="px-4 py-3">
-                        <p className="font-medium text-gray-900">{booking.guestName}</p>
-                        <p className="text-gray-400 text-xs">{booking.guestEmail}</p>
+                        <p className="font-medium text-strong">{booking.guestName}</p>
+                        <p className="text-subtle text-xs">{booking.guestEmail}</p>
                         {booking.guestPhone && (
-                          <p className="text-gray-400 text-xs">{booking.guestPhone}</p>
+                          <p className="text-subtle text-xs">{booking.guestPhone}</p>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-gray-700 text-xs whitespace-nowrap">
+                      <td className="px-4 py-3 text-muted text-xs whitespace-nowrap">
                         {booking.property?.name ?? "—"}
                       </td>
-                      <td className="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      <td className="px-4 py-3 text-muted whitespace-nowrap">
                         {formatDate(booking.checkIn)}
                       </td>
-                      <td className="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      <td className="px-4 py-3 text-muted whitespace-nowrap">
                         {formatDate(booking.checkOut)}
                       </td>
-                      <td className="px-4 py-3 text-gray-700">{booking.nights}</td>
-                      <td className="px-4 py-3 text-gray-700">{booking.guests}</td>
-                      <td className="px-4 py-3 text-gray-700 whitespace-nowrap">
+                      <td className="px-4 py-3 text-muted">{booking.nights}</td>
+                      <td className="px-4 py-3 text-muted">{booking.guests}</td>
+                      <td className="px-4 py-3 text-muted whitespace-nowrap">
                         {formatMoney(booking.totalAmount)}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         {isChannel ? (
                           booking.channelFee > 0 ? (
-                            <span className="text-xs text-purple-700">
+                            <span className="text-xs text-secondary">
                               Channel {formatMoney(booking.channelFee)}
                             </span>
                           ) : (
-                            <span className="text-xs text-gray-400">—</span>
+                            <span className="text-xs text-subtle">—</span>
                           )
                         ) : (
                           booking.applicationFee > 0 ? (
                             <div className="text-xs space-y-0.5">
-                              <p className="text-blue-700">
+                              <p className="text-secondary">
                                 Platform {formatMoney(booking.applicationFee - booking.stripeFee)}
                               </p>
-                              <p className="text-gray-500">
+                              <p className="text-muted">
                                 Stripe ~{formatMoney(booking.stripeFee)}
                               </p>
                             </div>
                           ) : (
-                            <span className="text-xs text-gray-400">—</span>
+                            <span className="text-xs text-subtle">—</span>
                           )
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${isChannel ? "bg-purple-100 text-purple-700" : "bg-blue-100 text-blue-700"}`}>
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${isChannel ? "bg-surface-soft text-secondary" : "bg-surface-soft text-secondary"}`}>
                           {isChannel ? "Channel" : "Direct"}
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${STATUS_STYLES[booking.status] ?? "bg-gray-100 text-gray-500"}`}>
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${STATUS_STYLES[booking.status] ?? "bg-surface-muted text-muted"}`}>
                           {booking.status}
                         </span>
                       </td>

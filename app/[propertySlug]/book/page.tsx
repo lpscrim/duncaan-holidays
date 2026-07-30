@@ -60,12 +60,12 @@ export default async function PropertyBookPage({ params }: Props) {
       <div className="max-w-4xl mx-auto">
         <Link
           href={`/${propertySlug}`}
-          className="text-sm text-gray-500 hover:text-gray-700 mb-6 inline-block"
+          className="text-sm text-muted hover:text-strong mb-6 inline-block"
         >
           ← Back to {property.name}
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Book {property.name}</h1>
-        <p className="text-gray-600 mb-8">
+        <h1 className="text-3xl font-bold text-strong mb-2">Book {property.name}</h1>
+        <p className="text-muted mb-8">
           From <span className="font-semibold">£{nightlyRate.toFixed(0)}</span> / night
           {minNights > 1 && (
             <> · <span className="font-semibold">{minNights} night</span> minimum</>

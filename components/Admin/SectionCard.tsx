@@ -18,9 +18,9 @@ export default function SectionCard({ section }: SectionCardProps) {
   return (
     <Link
       href={`/admin/sections/${section.slug}`}
-      className="group block bg-white rounded-lg shadow hover:shadow-md transition-shadow overflow-hidden border border-gray-200"
+      className="group block bg-accent rounded-lg shadow hover:shadow-md transition-shadow overflow-hidden border border-soft"
     >
-      <div className="relative aspect-video bg-gray-100">
+      <div className="relative aspect-video bg-surface-muted">
         {coverImage ? (
           <CldImage
             src={coverImage.publicId}
@@ -31,26 +31,26 @@ export default function SectionCard({ section }: SectionCardProps) {
             quality="auto"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-sm">
+          <div className="absolute inset-0 flex items-center justify-center text-subtle text-sm">
             No image
           </div>
         )}
         {!section.isVisible && (
-          <span className="absolute top-2 right-2 bg-yellow-500 text-white text-xs px-2 py-0.5 rounded">
+          <span className="absolute top-2 right-2 bg-secondary text-accent text-xs px-2 py-0.5 rounded">
             Hidden
           </span>
         )}
       </div>
       <div className="p-4 flex items-center justify-between">
         <div>
-          <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+          <h3 className="font-semibold text-strong group-hover:text-secondary transition-colors">
             {section.name}
           </h3>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             {section.images.length} image{section.images.length !== 1 ? "s" : ""}
           </p>
         </div>
-        <span className="text-gray-400 group-hover:text-blue-500 transition-colors text-sm">
+        <span className="text-subtle group-hover:text-secondary transition-colors text-sm">
           Edit →
         </span>
       </div>

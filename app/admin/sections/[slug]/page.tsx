@@ -20,12 +20,12 @@ export default async function SectionAdminPage({
       <div className="flex items-center gap-3">
         <Link
           href="/admin"
-          className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+          className="text-sm text-muted hover:text-strong transition-colors"
         >
           ← Dashboard
         </Link>
-        <span className="text-gray-300">/</span>
-        <h1 className="text-xl font-bold text-gray-900">{section.name}</h1>
+        <span className="text-subtle">/</span>
+        <h1 className="text-xl font-bold text-strong">{section.name}</h1>
       </div>
 
       <SectionEditor section={section} />

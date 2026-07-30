@@ -234,7 +234,7 @@ export default async function About({ propertySlug, propertyName }: { propertySl
       <Reviews />
 
       <section id="book" className="container mx-auto px-4 sm:px-2">
-        <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-white/50 px-4 py-10 lg:my-32">
+        <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 lg:my-32">
           <h2 className="text-foreground px-4 pb-2 text-lg font-semibold tracking-wide xl:text-xl">
             BOOKING
           </h2>

@@ -12,15 +12,15 @@ export default async function SiteConfigPage() {
       <div className="flex items-center gap-3">
         <Link
           href="/admin"
-          className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+          className="text-sm text-muted hover:text-strong transition-colors"
         >
           ← Dashboard
         </Link>
-        <span className="text-gray-300">/</span>
-        <h1 className="text-xl font-bold text-gray-900">Site Settings</h1>
+        <span className="text-subtle">/</span>
+        <h1 className="text-xl font-bold text-strong">Site Settings</h1>
       </div>
 
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-muted">
         These settings control the site-wide content such as name, contact details, and SEO metadata.
       </p>
 

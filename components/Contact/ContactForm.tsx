@@ -341,8 +341,8 @@ export default function Contact({
               <div
                 className={`mx-auto mt-4 max-w-2xl text-center p-4 rounded-md ${
                   submitMessage.includes("Thank you")
-                    ? "bg-green-100 text-green-800"
-                    : "bg-red-100 text-red-800"
+                    ? "bg-surface-soft text-primary"
+                    : "bg-surface-soft text-button"
                 }`}
               >
                 {submitMessage}
@@ -513,7 +513,7 @@ export default function Contact({
                           autoComplete="country"
                           aria-label="Country"
                           disabled={isSubmitting}
-                          className="col-start-1 row-start-1 w-full appearance-none rounded-md py-2 pr-7 pl-3.5 text-base text-gray-500 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent sm:text-sm/6 disabled:opacity-50"
+                          className="col-start-1 row-start-1 w-full appearance-none rounded-md py-2 pr-7 pl-3.5 text-base text-muted placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent sm:text-sm/6 disabled:opacity-50"
                           defaultValue="UK"
                         >
                           {countryOptions.map((country) => (
@@ -522,7 +522,7 @@ export default function Contact({
                         </select>
                         <ChevronDownIcon
                           aria-hidden="true"
-                          className="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4"
+                          className="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-muted sm:size-4"
                         />
                       </div>
                       <input

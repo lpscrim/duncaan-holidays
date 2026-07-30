@@ -57,7 +57,7 @@ export default function ImageUploader({ sectionSlug, allowVideo = false }: Image
         <button
           onClick={() => open()}
           disabled={uploading}
-          className="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
+          className="bg-secondary text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-primary disabled:opacity-60 transition-colors cursor-pointer"
         >
           {uploading ? "Saving..." : allowVideo ? "Upload Image / Video" : "Upload Images"}
         </button>

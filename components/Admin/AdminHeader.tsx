@@ -30,8 +30,8 @@ export default function AdminHeader() {
                   href={link.href}
                   className={`text-sm px-3 py-1.5 rounded transition-colors ${
                     pathname === link.href
-                      ? "bg-white/20 text-white"
-                      : "text-gray-300 hover:text-white hover:bg-white/10"
+                      ? "bg-overlay text-accent"
+                      : "text-subtle hover:text-accent hover:bg-overlay"
                   }`}
                 >
                   {link.label}
@@ -41,7 +41,7 @@ export default function AdminHeader() {
           </div>
           <button
             onClick={() => signOut({ callbackUrl: "/admin/login" })}
-            className="text-sm text-gray-300 hover:text-white px-3 py-1.5 rounded hover:bg-white/10 transition-colors cursor-pointer"
+            className="text-sm text-subtle hover:text-accent px-3 py-1.5 rounded hover:bg-overlay transition-colors cursor-pointer"
           >
             Sign out
           </button>

@@ -56,7 +56,7 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
 
   if (images.length === 0) {
     return (
-      <p className="text-gray-400 text-sm text-center py-8 border-2 border-dashed border-gray-200 rounded-lg">
+      <p className="text-subtle text-sm text-center py-8 border-2 border-dashed border-soft rounded-lg">
         No images yet. Upload images using the button above.
       </p>
     );
@@ -67,7 +67,7 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
       {images.map((image, index) => (
         <div
           key={image.id}
-          className="group relative rounded-md overflow-hidden border border-gray-200 bg-gray-50"
+          className="group relative rounded-md overflow-hidden border border-soft bg-surface-soft"
         >
           <div className="relative aspect-video">
             {image.resourceType === "video" ? (
@@ -88,7 +88,7 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
               />
             )}
             {index === 0 && (
-              <span className="absolute top-1 left-1 bg-blue-600 text-white text-xs px-1.5 py-0.5 rounded">
+              <span className="absolute top-1 left-1 bg-secondary text-accent text-xs px-1.5 py-0.5 rounded">
                 {image.resourceType === "video" ? "Video" : "Cover"}
               </span>
             )}
@@ -104,11 +104,11 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
                     setAltDrafts((prev) => ({ ...prev, [image.id]: e.target.value }))
                   }
                   placeholder="Alt text"
-                  className="flex-1 text-xs border border-gray-300 rounded px-1.5 py-1 min-w-0 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="flex-1 text-xs border border-strong rounded px-1.5 py-1 min-w-0 focus:outline-none focus:ring-1 focus:ring-primary"
                 />
                 <button
                   onClick={() => handleAltSave(image.id)}
-                  className="text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700 cursor-pointer"
+                  className="text-xs bg-secondary text-accent px-2 py-1 rounded hover:bg-primary cursor-pointer"
                 >
                   ✓
                 </button>
@@ -119,7 +119,7 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
                   setEditingId(image.id);
                   setAltDrafts((prev) => ({ ...prev, [image.id]: image.alt }));
                 }}
-                className="w-full text-left text-xs text-gray-500 truncate hover:text-gray-700 cursor-pointer"
+                className="w-full text-left text-xs text-muted truncate hover:text-strong cursor-pointer"
                 title="Click to edit alt text"
               >
                 {image.alt || <span className="italic">Add alt text</span>}
@@ -130,7 +130,7 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
           <button
             onClick={() => handleDelete(image.id)}
             disabled={deletingId === image.id}
-            className="absolute top-1 right-1 bg-red-600 text-white text-xs w-6 h-6 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-700 disabled:opacity-60 cursor-pointer"
+            className="absolute top-1 right-1 bg-button text-accent text-xs w-6 h-6 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-button disabled:opacity-60 cursor-pointer"
             title="Delete image"
           >
             {deletingId === image.id ? "…" : "✕"}

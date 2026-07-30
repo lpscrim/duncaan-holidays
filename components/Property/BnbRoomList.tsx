@@ -16,16 +16,16 @@ export default function BnbRoomList({ rooms, contactPhone }: { rooms: Room[]; co
 
   return (
     <section className="container mx-auto px-4 py-16">
-      <h2 className="text-2xl font-bold text-gray-900 mb-8">Choose Your Room</h2>
+      <h2 className="text-2xl font-bold text-strong mb-8">Choose Your Room</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {rooms.map((room) => (
           <div
             key={room.id}
-            className="border border-gray-200 rounded-lg p-6 bg-white hover:shadow-md transition-shadow"
+            className="border border-soft rounded-lg p-6 bg-accent hover:shadow-md transition-shadow"
           >
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">{room.name}</h3>
+            <h3 className="text-lg font-semibold text-strong mb-2">{room.name}</h3>
             {room.nightlyRate > 0 && (
-              <p className="text-gray-600 text-sm mb-4">
+              <p className="text-muted text-sm mb-4">
                 From{" "}
                 <span className="font-semibold">
                   £{Math.round(room.nightlyRate / 100)}
@@ -40,14 +40,14 @@ export default function BnbRoomList({ rooms, contactPhone }: { rooms: Room[]; co
               bookingEnabled ? (
                 <Link
                   href={`/${room.slug}/book`}
-                  className="inline-block bg-gray-900 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
+                  className="inline-block bg-button text-accent px-5 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
                 >
                   Book this room
                 </Link>
               ) : (
                 <ContactButton
                   aria-label="Enquire"
-                  className="inline-block bg-gray-900 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors"
+                  className="inline-block bg-button text-accent px-5 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
                   contactPhone={contactPhone}
                   propertyName={room.name}
                 >
@@ -55,7 +55,7 @@ export default function BnbRoomList({ rooms, contactPhone }: { rooms: Room[]; co
                 </ContactButton>
               )
             ) : (
-              <span className="text-sm text-gray-400">Not currently available</span>
+              <span className="text-sm text-subtle">Not currently available</span>
             )}
           </div>
         ))}

@@ -124,8 +124,8 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
             key={s}
             className={`px-4 py-1.5 rounded-full font-medium transition-colors ${
               step === s
-                ? "bg-gray-100 text-black"
-                : "bg-gray-600 text-white"
+                ? "bg-surface-muted text-strong"
+                : "bg-button text-accent"
             }`}
           >
             {STEP_LABELS[s]}
@@ -143,10 +143,10 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
             minNights={minNights}
           />
           { (
-            <div className="p-4 bg-white rounded-lg border border-gray-200 space-y-3">
+            <div className="p-4 bg-accent rounded-lg border border-soft space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted">
                     {selectedNights} night{selectedNights !== 1 ? "s" : ""} ·{" "}
                     {range?.from?.toLocaleDateString("en-GB", {
                       day: "numeric",
@@ -159,7 +159,7 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                       year: "numeric",
                     })}
                   </p>
-                  <p className="font-semibold text-gray-900 mt-0.5">
+                  <p className="font-semibold text-strong mt-0.5">
                       £{estimatedTotal.toFixed(2)} estimated total
                     </p>
                   {/* rateSource kept for compat — iCal-only now */}
@@ -167,14 +167,14 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                 {selectedNights >= minNights && (
                   <Button
                     onClick={handleProceedToDetails}
-                    className="bg-foreground text-white text-sm font-medium px-5 py-2.5 rounded-md"
+                    className="bg-foreground text-accent text-sm font-medium px-5 py-2.5 rounded-md"
                   >
                     Continue →
                   </Button>
                 )}
               </div>
               {selectedNights < minNights && (
-                <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-2">
+                <p className="text-sm text-secondary bg-surface-soft border border-soft rounded-md px-3 py-2">
                   Minimum stay is {minNights} night{minNights !== 1 ? "s" : ""}. Please select{" "}
                   {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
                 </p>
@@ -187,10 +187,10 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
       {/* Step 2: Guest details */}
       {step === "details" && (
         <form onSubmit={handleProceedToPayment} className="space-y-4 py-4">
-          <div className="p-4 bg-white rounded-lg border border-gray-200 space-y-4">
+          <div className="p-4 bg-accent rounded-lg border border-soft space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Full name
                 </label>
                 <input
@@ -200,12 +200,12 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                   onChange={(e) =>
                     setDetails((d) => ({ ...d, name: e.target.value }))
                   }
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[--color-primary]"
+                  className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="Jane Smith"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Email
                 </label>
                 <input
@@ -215,12 +215,12 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                   onChange={(e) =>
                     setDetails((d) => ({ ...d, email: e.target.value }))
                   }
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[--color-primary]"
+                  className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="jane@example.com"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Phone
                 </label>
                 <input
@@ -229,12 +229,12 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                   onChange={(e) =>
                     setDetails((d) => ({ ...d, phone: e.target.value }))
                   }
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[--color-primary]"
+                  className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="+44 7000 000000"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-muted mb-1">
                   Number of guests
                 </label>
                 <input
@@ -246,26 +246,26 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                   onChange={(e) =>
                     setDetails((d) => ({ ...d, guests: e.target.value }))
                   }
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[--color-primary]"
+                  className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
             </div>
           </div>
 
-          {error && <p className="text-red-600 text-sm">{error}</p>}
+          {error && <p className="text-button text-sm">{error}</p>}
 
           <div className="flex gap-3 py-4">
             <Button
               type="button"
               onClick={() => setStep("dates")}
-              className="px-4 py-2.5 text-sm text-gray-600 border border-gray-300 rounded-md bg-white"
+              className="px-4 py-2.5 text-sm text-muted border border-strong rounded-md bg-accent"
             >
               ← Back
             </Button>
             <Button
               type="submit"
               disabled={loading}
-              className="flex-1 justify-center bg-foreground text-white text-sm font-medium py-2.5 rounded-md disabled:opacity-60"
+              className="flex-1 justify-center bg-foreground text-accent text-sm font-medium py-2.5 rounded-md disabled:opacity-60"
             >
               {loading ? "Loading..." : "Proceed to Payment →"}
             </Button>
@@ -278,7 +278,7 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
         <div className="space-y-4">
           <Button
             onClick={() => setStep("details")}
-            className="text-sm text-gray-500 border border-gray-200 px-3 py-1.5 rounded-md bg-white"
+            className="text-sm text-muted border border-soft px-3 py-1.5 rounded-md bg-accent"
           >
             ← Back to details
           </Button>

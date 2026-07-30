@@ -53,18 +53,18 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
   return (
     <div className="space-y-6">
       {/* General settings */}
-      <div className="bg-white rounded-lg shadow p-6 border border-gray-200 space-y-5">
-        <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">General</h2>
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-5">
+        <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">General</h2>
         {GENERAL_FIELDS.map(({ key, label, placeholder, type, multiline }) => (
           <div key={key}>
-            <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+            <label className="block text-sm font-medium text-muted mb-1">{label}</label>
             {multiline ? (
               <textarea
                 value={values[key] ?? ""}
                 onChange={(e) => set(key, e.target.value)}
                 rows={3}
                 placeholder={placeholder}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             ) : (
               <input
@@ -72,7 +72,7 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
                 value={values[key] ?? ""}
                 onChange={(e) => set(key, e.target.value)}
                 placeholder={placeholder}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             )}
           </div>
@@ -80,16 +80,16 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
       </div>
 
       {/* Global default pricing fallback */}
-      <div className="bg-white rounded-lg shadow p-6 border border-gray-200 space-y-4">
-        <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+        <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">
           Global Default Rate
         </h2>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-muted">
           Used as a fallback when a property has no nightly rate set. Set each property&apos;s own
           rate in the <strong>Properties</strong> section.
         </p>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Nightly Rate (£)</label>
+          <label className="block text-sm font-medium text-muted mb-1">Nightly Rate (£)</label>
           <input
             type="number"
             min="0"
@@ -97,7 +97,7 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
             value={values.nightly_rate ?? ""}
             onChange={(e) => set("nightly_rate", e.target.value)}
             placeholder="100"
-            className="w-40 rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-40 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
       </div>
@@ -107,12 +107,12 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
         <button
           onClick={handleSave}
           disabled={isPending}
-          className="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
+          className="bg-secondary text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-primary disabled:opacity-60 transition-colors cursor-pointer"
         >
           {isPending ? "Saving..." : "Save Settings"}
         </button>
         {saved && (
-          <span className="text-green-600 text-sm font-medium">✓ Saved</span>
+          <span className="text-primary text-sm font-medium">✓ Saved</span>
         )}
       </div>
     </div>

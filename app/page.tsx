@@ -33,36 +33,36 @@ export default async function Home() {
         sizes="100vw"
         className="absolute inset-0 z-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 z-0 bg-black/15" />
+      <div className="absolute inset-0 z-0 bg-overlay" />
       <div className="relative z-10 mx-auto mb-16 w-full max-w-4xl text-center space-y-6">
-        <h1 className="text-5xl font-bold tracking-tight text-gray-900">{siteName}</h1>
-        {tagline && <p className="text-xl text-gray-500">{tagline}</p>}
+        <h1 className="text-5xl font-bold tracking-tight text-strong">{siteName}</h1>
+        {tagline && <p className="text-xl text-muted">{tagline}</p>}
       </div>
 
       {properties.length === 0 ? (
-        <p className="relative z-10 text-sm text-gray-400">No properties available at the moment.</p>
+        <p className="relative z-10 text-sm text-subtle">No properties available at the moment.</p>
       ) : (
         <div className="relative z-10 flex mx-auto justify-around w-full max-w-5xl flex-wrap ">
           {properties.map((property) => (
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group block rounded-xl border border-gray-200 bg-white px-12 py-8 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+              className="group block rounded-xl border border-soft bg-accent px-12 py-8 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
             >
               <div className="space-y-3">
-                <h2 className="text-xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors">
+                <h2 className="text-xl font-bold text-strong group-hover:text-strong transition-colors">
                   {property.name}
                 </h2>
                 {bookingEnabled && property.nightlyRate > 0 && (
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-muted text-sm">
                     From{" "}
-                    <span className="font-semibold text-gray-700">
+                    <span className="font-semibold text-muted">
                       £{Math.round(property.nightlyRate / 100)}
                     </span>{" "}
                     / night
                   </p>
                 )}
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-gray-800 group-hover:gap-2 transition-all">
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-strong group-hover:gap-2 transition-all">
                   {property.type === "group" ? "View rooms" : "View & book"}
                   <span>→</span>
                 </span>

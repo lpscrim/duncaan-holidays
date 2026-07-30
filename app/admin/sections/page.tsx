@@ -28,15 +28,15 @@ export default async function AdminSectionsPage() {
     <div className="space-y-10">
       <div className="flex items-center justify-between">
         <div>
-          <Link href="/admin" className="text-sm text-gray-500 hover:text-gray-700">← Dashboard</Link>
-          <h1 className="text-2xl font-bold text-gray-900 mt-1">Sections</h1>
+          <Link href="/admin" className="text-sm text-muted hover:text-strong">← Dashboard</Link>
+          <h1 className="text-2xl font-bold text-strong mt-1">Sections</h1>
         </div>
         <CreateSectionForm properties={properties.map((p) => ({ slug: p.slug, name: p.name }))} />
       </div>
 
       {/* General sections */}
       <div>
-        <h2 className="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">
+        <h2 className="text-lg font-semibold text-strong mb-4 pb-2 border-b border-soft">
           General
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -47,7 +47,7 @@ export default async function AdminSectionsPage() {
             />
           ))}
           {generalSections.length === 0 && (
-            <p className="text-sm text-gray-400 italic col-span-3">No general sections yet.</p>
+            <p className="text-sm text-subtle italic col-span-3">No general sections yet.</p>
           )}
         </div>
       </div>
@@ -55,9 +55,9 @@ export default async function AdminSectionsPage() {
       {/* Per-property sections */}
       {propertySections.map(({ property, sections }) => (
         <div key={property.id}>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">
+          <h2 className="text-lg font-semibold text-strong mb-4 pb-2 border-b border-soft">
             {property.name}
-            <span className="ml-2 text-sm font-normal text-gray-400">/{property.slug}-*</span>
+            <span className="ml-2 text-sm font-normal text-subtle">/{property.slug}-*</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {sections.map((section) => (
@@ -67,8 +67,8 @@ export default async function AdminSectionsPage() {
               />
             ))}
             {sections.length === 0 && (
-              <p className="text-sm text-gray-400 italic">
-                No sections yet. Create one with slug <code className="bg-gray-100 px-1 rounded text-xs">{property.slug}-bedroom-1</code>, <code className="bg-gray-100 px-1 rounded text-xs">{property.slug}-kitchen</code>, etc.
+              <p className="text-sm text-subtle italic">
+                No sections yet. Create one with slug <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-bedroom-1</code>, <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-kitchen</code>, etc.
               </p>
             )}
           </div>
@@ -78,7 +78,7 @@ export default async function AdminSectionsPage() {
       {/* Uncategorised */}
       {uncategorised.length > 0 && (
         <div>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-200">
+          <h2 className="text-lg font-semibold text-strong mb-4 pb-2 border-b border-soft">
             Other
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

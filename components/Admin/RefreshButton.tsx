@@ -17,7 +17,7 @@ export default function RefreshButton() {
     <button
       onClick={handleRefresh}
       disabled={loading}
-      className="flex items-center gap-2 px-3 py-1.5 text-sm border border-gray-300 rounded-md bg-white hover:bg-gray-50 disabled:opacity-50 transition-colors"
+      className="flex items-center gap-2 px-3 py-1.5 text-sm border border-strong rounded-md bg-accent hover:bg-surface-soft disabled:opacity-50 transition-colors"
     >
       <svg
         className={`w-4 h-4 ${loading ? "animate-spin" : ""}`}
