@@ -318,7 +318,7 @@ export default function Contact({
               </DialogTitle>
               <div className="absolute right-1 top-1/2 -translate-y-1/2">
                 <Button onClick={handleClose}>
-                  <p className="rounded-sm  py-0.5 px-2 bg-secondary/80 hover:bg-foreground/30 text-background cursor-pointer transition-all">
+                  <p className="rounded-sm  py-0.75 px-2.5 bg-primary/90 hover:bg-primary text-foreground cursor-pointer transition-all">
                     X
                   </p>
                 </Button>
@@ -561,7 +561,7 @@ export default function Contact({
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-30 sm:w-50 rounded-sm bg-secondary px-3.5 py-2.5 text-center justify-center text-sm font-semibold text-background ${
+                  className={`w-30 sm:w-50 rounded-sm bg-primary/90 hover:bg-primary px-3.5 py-2.5 text-center justify-center text-sm font-semibold text-foreground ${
                     isSubmitting
                       ? "opacity-50 cursor-not-allowed"
                       : "hover:brightness-110"

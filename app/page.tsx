@@ -34,9 +34,9 @@ export default async function Home() {
         className="absolute inset-0 z-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 z-0 bg-overlay" />
-      <div className="relative z-10 mx-auto mb-16 w-full max-w-4xl text-center space-y-6">
-        <h1 className="text-5xl font-bold tracking-tight text-strong">{siteName}</h1>
-        {tagline && <p className="text-xl text-muted">{tagline}</p>}
+      <div className="relative z-10 mx-auto mb-26 w-full max-w-4xl text-center space-y-6">
+        <h1 className="text-6xl font-bold tracking-tight text-background">{siteName}</h1>
+        {tagline && <p className="text-xl text-background/80">{tagline}</p>}
       </div>
 
       {properties.length === 0 ? (
@@ -47,22 +47,22 @@ export default async function Home() {
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group block rounded-xl border border-soft bg-accent px-12 py-8 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+              className="group block rounded-xl border-2 border-foreground bg-foreground/65 hover:bg-foreground/85 px-12 py-6 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
             >
-              <div className="space-y-3">
-                <h2 className="text-xl font-bold text-strong group-hover:text-strong transition-colors">
+              <div className="space-y-2">
+                <h2 className="text-xl font-bold text-background min-w-26 transition-colors">
                   {property.name}
                 </h2>
                 {bookingEnabled && property.nightlyRate > 0 && (
-                  <p className="text-muted text-sm">
+                  <p className="text-background/80 text-sm">
                     From{" "}
-                    <span className="font-semibold text-muted">
+                    <span className="font-semibold text-background/80">
                       £{Math.round(property.nightlyRate / 100)}
                     </span>{" "}
                     / night
                   </p>
                 )}
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-strong group-hover:gap-2 transition-all">
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-background/90 group-hover:gap-2 transition-all">
                   {property.type === "group" ? "View rooms" : "View & book"}
                   <span>→</span>
                 </span>

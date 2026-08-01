@@ -248,7 +248,7 @@ export default async function About({ propertySlug, propertyName }: { propertySl
                   <Link
                   href={propertySlug ? `/${propertySlug}/book` : "/book"}
                   aria-label="Book Now"
-                  className="text-background bg-button rounded-sm px-6 py-3 font-semibold transition-all duration-500"
+                  className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
                 >
                 BOOK NOW
                 </Link>
@@ -256,7 +256,7 @@ export default async function About({ propertySlug, propertyName }: { propertySl
             ) : (
               <ContactButton
                 aria-label="Book Now"
-                className="text-background bg-button rounded-sm px-6 py-3 font-semibold transition-all duration-500"
+                className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
                 contactPhone={config.contact_phone}
                 propertyName={propertyName}
               >
