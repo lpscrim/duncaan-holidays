@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Karla, Jost, Plus_Jakarta_Sans, Lora } from "next/font/google";
 import "./globals.css";
 import Header from "./_components/Layout/Header";
 import Footer from "./_components/Layout/Footer";
@@ -8,6 +9,11 @@ import { getSiteUrl } from "./lib/siteUrl";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";
 
 
+
+const karla = Karla({ subsets: ["latin"], variable: "--font-karla" });
+const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
@@ -46,10 +52,11 @@ export default async function RootLayout({
   ]);
 
   return (
-    <html lang="en" className="bg-foreground">
-      <body
-        className="bg-foreground min-h-lvh overflow-x-hidden antialiased"
-      >
+    <html
+      lang="en"
+      className={`bg-foreground ${karla.variable} ${jost.variable} ${jakarta.variable} ${lora.variable}`}
+    >
+      <body className="bg-foreground min-h-lvh overflow-x-hidden antialiased">
         {!isAdminRoute && <LenisScroll />}
           <Header
             siteName={config.site_name}

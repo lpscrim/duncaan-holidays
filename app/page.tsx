@@ -42,29 +42,37 @@ export default async function Home() {
       {properties.length === 0 ? (
         <p className="relative z-10 text-sm text-subtle">No properties available at the moment.</p>
       ) : (
-        <div className="relative z-10 flex mx-auto justify-around w-full max-w-5xl flex-wrap ">
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-8">
           {properties.map((property) => (
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group block rounded-xl border-2 border-foreground bg-foreground/65 hover:bg-foreground/85 px-12 py-6 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+              className="group relative flex min-h-40 w-full max-w-70 flex-col justify-between overflow-hidden rounded-md border border-white/20 bg-accent/70 hover:bg-accent/90 px-6 py-7 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(15,23,42,0.24)]"
             >
-              <div className="space-y-2">
-                <h2 className="text-xl font-bold text-background min-w-26 transition-colors">
+              <div className="relative">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-foreground/60">
+                  {property.type === "group" ? "Property group" : "Stay with us"}
+                </p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
                   {property.name}
                 </h2>
-                {bookingEnabled && property.nightlyRate > 0 && (
-                  <p className="text-background/80 text-sm">
-                    From{" "}
-                    <span className="font-semibold text-background/80">
-                      £{Math.round(property.nightlyRate / 100)}
-                    </span>{" "}
-                    / night
-                  </p>
-                )}
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-background/90 group-hover:gap-2 transition-all">
-                  {property.type === "group" ? "View rooms" : "View & book"}
-                  <span>→</span>
+              </div>
+
+              <div className="relative mt-6 flex items-end justify-between gap-3">
+                <div className="space-y-1">
+                  {bookingEnabled && property.nightlyRate > 0 && (
+                    <p className="text-sm text-foreground/70">
+                      From{" "}
+                      <span className="font-semibold text-foreground">
+                        £{Math.round(property.nightlyRate / 100)}
+                      </span>{" "}
+                      / night
+                    </p>
+                  )}
+
+                </div>
+                <span className="inline-flex items-center rounded-full bg-foreground px-3 py-1.5 text-sm font-semibold text-accent transition-transform duration-300 group-hover:translate-x-1">
+                  View
                 </span>
               </div>
             </Link>
