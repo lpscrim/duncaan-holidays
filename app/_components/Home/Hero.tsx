@@ -71,7 +71,7 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
               {displayTitle}
             </h1>
             {displayTagline && (
-              <h2 id="subtitle" className="mt-6 text-base md:text-xl text-background/80 drop-shadow">
+              <h2 id="subtitle" className="mt-6 text-md md:text-lg text-background/80 uppercase drop-shadow-lg">
                 {displayTagline}
               </h2>
             )}

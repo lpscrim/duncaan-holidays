@@ -136,14 +136,14 @@ H1, H2, H6, H3, H4, H5 {
 }
 
 #title {
-  font-family: var(--font-jakarta), Helvetica, sans-serif;
+  font-family: var(--font-lora), Helvetica, sans-serif;
   font-weight: 600;
   letter-spacing: 0.4rem;
 }
 #subtitle {
   font-family: var(--font-jakarta), Helvetica, sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.2rem;
+  font-weight: 500;
+  letter-spacing: 0.3rem;
 }
 
 
