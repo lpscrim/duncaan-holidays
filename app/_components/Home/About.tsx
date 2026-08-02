@@ -32,12 +32,12 @@ export default async function About({ propertySlug, propertyName }: { propertySl
     <>
       <section id="about" className="container mx-auto space-y-4 px-0 pt-12 lg:pt-24">
         <div>
-          <div className="mx-auto flex flex-col items-center gap-y-12 py-8 lg:flex-row lg:items-start lg:justify-between">
+          <div className="mx-auto flex flex-col items-center gap-y-12 py-16 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex-1 px-6">
               <h2 className="text-foreground text-4xl font-bold tracking-tight md:text-5xl xl:text-6xl">
                 {aboutSection?.title || "Welcome to Your Property"}
               </h2>
-              <p className="text-foreground mt-8 mx-auto max-w-4xl text-lg font-medium leading-relaxed xl:mt-14 xl:text-xl">
+              <p className="text-foreground mt-8 mx-auto max-w-4xl text-lg leading-relaxed xl:mt-14 xl:text-xl">
                 {aboutSection?.description ||
                   "Add your property description in the admin panel."}
               </p>
