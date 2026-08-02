@@ -1,5 +1,5 @@
 import { getSection } from "@/lib/data";
-import { CldImage } from "@/components/UI/CloudinaryImage";
+import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import HeroParallax from "./HeroParallax";
 

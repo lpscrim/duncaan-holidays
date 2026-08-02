@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ContactButton from "@/components/Contact/ContactButton";
+import ContactButton from "@/_components/Contact/ContactButton";
 import { bookingEnabled } from "@/lib/features";
 
 interface Room {

@@ -1,5 +1,5 @@
 import { getSectionAdmin } from "@/lib/data";
-import SectionEditor from "@/components/Admin/SectionEditor";
+import SectionEditor from "@/_components/Admin/SectionEditor";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 

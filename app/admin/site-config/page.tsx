@@ -1,5 +1,5 @@
 import { getSiteConfig } from "@/lib/data";
-import SiteConfigForm from "@/components/Admin/SiteConfigForm";
+import SiteConfigForm from "@/_components/Admin/SiteConfigForm";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";

@@ -1,6 +1,6 @@
 "use client";
 
-import  Button  from "@/components/UI/Button";
+import  Button  from "@/_components/UI/Button";
 import { useState, FormEvent } from "react";
 import { PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 

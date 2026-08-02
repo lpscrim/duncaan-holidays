@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import PropertyEditor from "@/components/Admin/PropertyEditor";
+import PropertyEditor from "@/_components/Admin/PropertyEditor";
 
 export const dynamic = "force-dynamic";
 

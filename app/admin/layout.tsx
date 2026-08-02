@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import AdminHeader from "@/components/Admin/AdminHeader";
+import AdminHeader from "@/_components/Admin/AdminHeader";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 

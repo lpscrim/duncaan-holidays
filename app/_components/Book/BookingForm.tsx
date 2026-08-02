@@ -6,7 +6,7 @@ import { Elements } from "@stripe/react-stripe-js";
 import type { DateRange } from "react-day-picker";
 import BookingCalendar from "./BookingCalendar";
 import PaymentForm from "./PaymentForm";
-import Button from "@/components/UI/Button";
+import Button from "@/_components/UI/Button";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 

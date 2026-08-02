@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { bookingEnabled } from "@/lib/features";
-import CancelBookingButton from "@/components/Admin/CancelBookingButton";
-import RefreshButton from "@/components/Admin/RefreshButton";
+import CancelBookingButton from "@/_components/Admin/CancelBookingButton";
+import RefreshButton from "@/_components/Admin/RefreshButton";
 
 export const dynamic = "force-dynamic";
 

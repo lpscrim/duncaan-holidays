@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CldImage } from "@/components/UI/CloudinaryImage";
+import { CldImage } from "@/_components/UI/CloudinaryImage";
 
 interface SectionCardProps {
   section: {

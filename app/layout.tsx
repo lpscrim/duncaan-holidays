@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "../components/Layout/Header";
-import Footer from "../components/Layout/Footer";
-import LenisScroll from "../components/Animations/LenisScroll";
+import Header from "./_components/Layout/Header";
+import Footer from "./_components/Layout/Footer";
+import LenisScroll from "./_components/Animations/LenisScroll";
 import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";

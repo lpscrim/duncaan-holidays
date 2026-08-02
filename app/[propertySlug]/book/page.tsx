@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getPropertyBySlug, getSiteConfig } from "@/lib/data";
 import { bookingEnabled } from "@/lib/features";
-import BookingForm from "@/components/Book/BookingForm";
+import BookingForm from "@/_components/Book/BookingForm";
 import Link from "next/link";
 
 interface Props {

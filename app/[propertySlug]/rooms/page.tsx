@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { CldImage } from "@/components/UI/CloudinaryImage";
+import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { getPropertyBySlug, getPropertyRoomSections, getSection, getSiteConfig } from "@/lib/data";
 
 interface Props {

@@ -1,6 +1,6 @@
 import { getAllSectionsAdmin, getActiveProperties } from "@/lib/data";
-import SectionCard from "@/components/Admin/SectionCard";
-import CreateSectionForm from "@/components/Admin/CreateSectionForm";
+import SectionCard from "@/_components/Admin/SectionCard";
+import CreateSectionForm from "@/_components/Admin/CreateSectionForm";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";

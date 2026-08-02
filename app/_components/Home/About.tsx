@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { CldImage } from "@/components/UI/CloudinaryImage";
-import  Button from "@/components/UI/Button";
-import ContactButton from "@/components/Contact/ContactButton";
+import { CldImage } from "@/_components/UI/CloudinaryImage";
+import  Button from "@/_components/UI/Button";
+import ContactButton from "@/_components/Contact/ContactButton";
 import { getSection, getSiteConfig, type ImageData } from "@/lib/data";
 import { bookingEnabled } from "@/lib/features";
-import Reviews from "@/components/Home/Reviews";
+import Reviews from "@/_components/Home/Reviews";
 
 function ImagePlaceholder({ className = "" }: { className?: string }) {
   return (
