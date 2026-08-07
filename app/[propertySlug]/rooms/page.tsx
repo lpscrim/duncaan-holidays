@@ -91,7 +91,7 @@ export default async function PropertyRoomsPage({ params }: Props) {
   const roomsIntro = config[`${propertySlug}_rooms_intro`] || `Explore all that ${property.name} has to offer.`;
 
   return (
-    <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-32">
+    <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-24">
       <div className="text-center max-w-4xl mx-auto space-y-4 pt-12 pb-8 border-b border-foreground/20">
         <div className="px-4">
           <h2 className="text-foreground/70 mb-4 md:mb-8 text-xl md:text-2xl lg:text-3xl font-medium tracking-wide">
