@@ -43,14 +43,14 @@ export default function SectionCard({ section }: SectionCardProps) {
       </div>
       <div className="p-4 flex items-center justify-between">
         <div>
-          <h3 className="font-semibold text-strong group-hover:text-secondary transition-colors">
+          <h3 className="font-semibold text-strong group-hover:text-foreground/90 transition-colors">
             {section.name}
           </h3>
           <p className="text-xs text-muted mt-0.5">
             {section.images.length} image{section.images.length !== 1 ? "s" : ""}
           </p>
         </div>
-        <span className="text-subtle group-hover:text-secondary transition-colors text-sm">
+        <span className="text-subtle group-hover:text-foreground/90 transition-colors text-sm">
           Edit →
         </span>
       </div>

@@ -20,7 +20,7 @@ export default async function Home() {
     getSiteConfig(),
   ]);
 
-  const siteName = config.site_name || "Skye House Retreats";
+  const siteName = config.site_name || "Skye Retreats";
   const tagline = config.site_tagline || "";
 
   return (
@@ -34,15 +34,15 @@ export default async function Home() {
         className="absolute inset-0 z-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 z-0 bg-overlay" />
-      <div className="relative z-10 mx-auto mb-26 w-full max-w-4xl text-center space-y-6">
-        <h1 className="text-6xl font-bold tracking-tight text-background">{siteName}</h1>
-        {tagline && <p className="text-xl text-background/80">{tagline}</p>}
+      <div className="relative z-10 mx-auto mb-24 xl:mb-64 w-full max-w-4xl text-center space-y-6">
+        <h1 className="text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-background">{siteName}</h1>
+        {tagline && <p className="text-xl sm:text-2xl xl:text-3xl text-background/80">{tagline}</p>}
       </div>
 
       {properties.length === 0 ? (
         <p className="relative z-10 text-sm text-subtle">No properties available at the moment.</p>
       ) : (
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-8 xl:gap-16">
           {properties.map((property) => (
             <Link
               key={property.id}

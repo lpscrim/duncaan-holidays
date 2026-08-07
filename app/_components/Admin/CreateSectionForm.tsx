@@ -24,7 +24,7 @@ export default function CreateSectionForm({ properties }: Props) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="bg-secondary text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-primary transition-colors"
+        className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-primary hover:text-foreground transition-colors"
       >
         + New Section
       </button>

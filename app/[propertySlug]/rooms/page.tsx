@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function HeroImage({ image, priority = false }: { image: { publicId: string; alt: string }; priority?: boolean }) {
   return (
     <div className="w-full lg:max-w-md xl:max-w-[496px]">
-      <div className="relative aspect-video lg:aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden">
+      <div className="relative aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden">
         <CldImage
           src={image.publicId}
           alt={image.alt || "Room photo"}
@@ -94,14 +94,14 @@ export default async function PropertyRoomsPage({ params }: Props) {
     <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-32">
       <div className="text-center max-w-4xl mx-auto space-y-4 pt-12 pb-8 border-b border-foreground/20">
         <div className="px-4">
-          <h2 className="text-foreground/70 mb-8 text-xl md:text-2xl lg:text-3xl font-medium tracking-wide">
+          <h2 className="text-foreground/70 mb-4 md:mb-8 text-xl md:text-2xl lg:text-3xl font-medium tracking-wide">
             {property.name}
           </h2>
-          <h1 className="text-foreground text-2xl font-bold tracking-tight md:text-5xl lg:text-6xl pb-8">
+          <h1 className="text-foreground text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl pb-4 md:pb-8">
              Rooms & Features
           </h1>
           
-          <p className="px-4 py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed mx-auto">
+          <p className="px-4 py-4 md:py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed mx-auto">
             {roomsIntro}
           </p>
         </div>
@@ -119,13 +119,13 @@ export default async function PropertyRoomsPage({ params }: Props) {
         return (
           <div key={section.id} className="space-y-4">
             <div className={`flex flex-col gap-y-8 ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} lg:items-start lg:justify-between`}>
-              <div className="px-8 lg:px-16 py-4 flex-1">
-                <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
+              <div className="px-8 lg:px-12 py-4 flex-1">
+                <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl xl:text-5xl">
                   {section.title || section.name}
                 </h2>
                 <div className="w-16 h-1 bg-accent my-4 rounded" />
                 {section.subtitle && (
-                  <p className="text-foreground/70 text-lg mb-2 italic">{section.subtitle}</p>
+                  <p className="text-foreground/70 text-xl mb-2 italic">{section.subtitle}</p>
                 )}
                 <p className="px-4 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed">
                   {section.description || "Description coming soon."}

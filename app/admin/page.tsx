@@ -33,27 +33,27 @@ export default async function AdminDashboard() {
         <div className="flex gap-2">
           <Link
             href="/admin/sections"
-            className="bg-button text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-secondary transition-colors"
+            className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
           >
             Sections
           </Link>
           <Link
             href="/admin/properties"
-            className="bg-button text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-secondary transition-colors"
+            className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
           >
             Properties
           </Link>
           {bookingEnabled && (
             <Link
               href="/admin/bookings"
-              className="bg-button text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-secondary transition-colors"
+              className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
             >
               Bookings
             </Link>
           )}
           <Link
             href="/admin/site-config"
-            className="bg-button text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-secondary transition-colors"
+            className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
           >
             Site Settings
           </Link>
@@ -88,18 +88,18 @@ export default async function AdminDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Link href="/admin/sections" className="bg-accent rounded-lg border border-soft p-6 hover:border-strong hover:shadow-sm transition-all group">
           <div className="text-2xl mb-2">🖼️</div>
-          <h3 className="font-semibold text-strong group-hover:text-secondary">Manage Sections</h3>
+          <h3 className="font-semibold text-strong group-hover:text-foreground/90">Manage Sections</h3>
           <p className="text-sm text-muted mt-1">Edit room content, images, and text for each property</p>
         </Link>
         <Link href="/admin/properties" className="bg-accent rounded-lg border border-soft p-6 hover:border-strong hover:shadow-sm transition-all group">
           <div className="text-2xl mb-2">🏡</div>
-          <h3 className="font-semibold text-strong group-hover:text-secondary">Properties</h3>
+          <h3 className="font-semibold text-strong group-hover:text-foreground/90">Properties</h3>
           <p className="text-sm text-muted mt-1">Manage properties, rates, and availability</p>
         </Link>
         {bookingEnabled && (
           <Link href="/admin/bookings" className="bg-accent rounded-lg border border-soft p-6 hover:border-strong hover:shadow-sm transition-all group">
             <div className="text-2xl mb-2">📅</div>
-            <h3 className="font-semibold text-strong group-hover:text-secondary">Bookings</h3>
+            <h3 className="font-semibold text-strong group-hover:text-foreground/90">Bookings</h3>
             <p className="text-sm text-muted mt-1">View and manage guest bookings</p>
           </Link>
         )}
