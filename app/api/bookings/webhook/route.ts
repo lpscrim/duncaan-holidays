@@ -2,10 +2,16 @@ import { prisma } from "@/lib/prisma";
 import Stripe from "stripe";
 import { NextRequest, NextResponse } from "next/server";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+export const runtime = "nodejs";
 
-// Stripe requires the raw body for webhook signature verification
-export const config = { api: { bodyParser: false } };
+function getStripeClient() {
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+  if (!secretKey) {
+    throw new Error("STRIPE_SECRET_KEY is not configured");
+  }
+
+  return new Stripe(secretKey);
+}
 
 export async function POST(req: NextRequest) {
   const body = await req.text();
@@ -13,6 +19,13 @@ export async function POST(req: NextRequest) {
 
   if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) {
     return NextResponse.json({ error: "Missing signature or secret" }, { status: 400 });
+  }
+
+  let stripe: Stripe;
+  try {
+    stripe = getStripeClient();
+  } catch {
+    return NextResponse.json({ error: "Stripe is not configured" }, { status: 500 });
   }
 
   let event: Stripe.Event;

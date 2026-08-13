@@ -67,11 +67,11 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
         {/* Centred title + tagline */}
         {displayTitle && (
           <div className="absolute -mt-16 inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center">
-            <h1 id="title" className="text-6xl md:text-8xl lg:text-9xl text-background drop-shadow-lg">
+            <h1 id="title" className="text-6xl md:text-8xl lg:text-9xl text-background drop-shadow-lg fade-in opacity-0">
               {displayTitle}
             </h1>
             {displayTagline && (
-              <h2 id="subtitle" className="mt-8 text-md md:text-lg text-background/80 uppercase drop-shadow-lg">
+              <h2 id="subtitle" className="mt-8 text-md md:text-lg text-background/80 uppercase drop-shadow-lg fade-in-2 opacity-0">
                 {displayTagline}
               </h2>
             )}

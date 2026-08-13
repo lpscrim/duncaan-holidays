@@ -195,7 +195,9 @@ H1, H2, H6, H3, H4, H5 {
 .fade-in {
   animation: fadeIn 2s linear forwards;
 }
-
+.fade-in-2 {
+  animation: fadeIn 4s linear forwards;
+}
 
 
 
