@@ -5,7 +5,11 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
-  return new PrismaClient();
+  return new PrismaClient({
+    datasourceUrl:
+      process.env.DATABASE_URL ??
+      "postgresql://postgres:postgres@localhost:5432/skye_house",
+  });
 }
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
