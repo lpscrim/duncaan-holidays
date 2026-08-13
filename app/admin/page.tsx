@@ -9,7 +9,7 @@ function formatMoney(pence: number) {
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const now = new Date();
+  const now = new Date();/* trigger deploy */
   const [sectionCount, imageCount, upcomingBookings, totalRevenue] = await Promise.all([
     prisma.section.count(),
     prisma.image.count(),
