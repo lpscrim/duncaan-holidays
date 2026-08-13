@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { bookingEnabled } from "@/lib/features";
@@ -21,12 +22,23 @@ function formatMoney(pence: number) {
   return `£${(pence / 100).toFixed(2)}`;
 }
 
+type BookingWithProperty = Prisma.BookingGetPayload<{
+  include: {
+    property: {
+      select: {
+        name: true;
+        slug: true;
+      };
+    };
+  };
+}>;
+
 export default async function BookingsPage() {
   if (!bookingEnabled) {
     redirect("/admin");
   }
 
-  const bookings = await prisma.booking.findMany({
+  const bookings: BookingWithProperty[] = await prisma.booking.findMany({
     orderBy: { checkIn: "asc" },
     include: { property: { select: { name: true, slug: true } } },
   });
