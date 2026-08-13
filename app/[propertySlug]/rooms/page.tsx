@@ -82,6 +82,8 @@ export default async function PropertyRoomsPage({ params }: Props) {
     getSiteConfig(),
   ]);
 
+  const typedRoomSections: Awaited<typeof roomSections> = roomSections;
+
   if (!property || !property.isActive) notFound();
 
   const aboutMetadata = (() => {
@@ -113,7 +115,7 @@ export default async function PropertyRoomsPage({ params }: Props) {
         </div>
       )}
 
-      {roomSections.map((section, index) => {
+      {typedRoomSections.map((section, index) => {
         const isEven = index % 2 === 0;
         const [hero, ...extras] = section.images;
         return (
