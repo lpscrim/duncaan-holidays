@@ -124,7 +124,8 @@ export const getPropertyRoomSections = cache(async (propertySlug: string) => {
       include: { images: { orderBy: { order: "asc" } } },
     });
     return sections.filter(
-      (s) => !EXCLUDED_SUFFIXES.some((suffix) => s.slug.endsWith(suffix))
+      (section: { slug: string }) =>
+        !EXCLUDED_SUFFIXES.some((suffix) => section.slug.endsWith(suffix))
     );
   } catch {
     return [];
