@@ -7,6 +7,8 @@ import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";
 
+type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
+
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   const siteName = config.site_name || "Your Property Name";
@@ -38,7 +40,7 @@ export default async function RootLayout({
 }>) {
   const pathname = (await headers()).get("x-pathname") ?? "";
   const isAdminRoute = pathname.startsWith("/admin");
-  const [config, properties] = await Promise.all([
+  const [config, properties]: [Record<string, string>, ActiveProperty[]] = await Promise.all([
     getSiteConfig(),
     getActiveProperties(),
   ]);
@@ -53,14 +55,14 @@ export default async function RootLayout({
           <Header
             siteName={config.site_name}
             contactPhone={config.contact_phone}
-            properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
+            properties={properties.map((p: ActiveProperty) => ({ slug: p.slug, name: p.name }))}
           />
         {children}
         <Footer
           siteName={config.site_name}
           contactEmail={config.contact_email}
           contactPhone={config.contact_phone}
-          properties={properties.map((p) => ({ slug: p.slug, name: p.name }))}
+          properties={properties.map((p: ActiveProperty) => ({ slug: p.slug, name: p.name }))}
         />
       </body>
     </html>
