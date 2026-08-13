@@ -9,6 +9,10 @@ const GENERAL_SLUGS = ["hero", "about", "location", "reviews"];
 
 type SectionAdminRow = Awaited<ReturnType<typeof getAllSectionsAdmin>>[number];
 type PropertyRow = Awaited<ReturnType<typeof getActiveProperties>>[number];
+type SectionImage = {
+  publicId: string;
+  alt: string;
+};
 
 export default async function AdminSectionsPage() {
   const [allSections, properties]: [SectionAdminRow[], PropertyRow[]] = await Promise.all([
@@ -43,10 +47,16 @@ export default async function AdminSectionsPage() {
           General
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {generalSections.map((section) => (
+          {generalSections.map((section: SectionAdminRow) => (
             <SectionCard
               key={section.id}
-              section={{ ...section, images: section.images.map((img) => ({ publicId: img.publicId, alt: img.alt })) }}
+              section={{
+                ...section,
+                images: section.images.map((img: SectionAdminRow["images"][number]): SectionImage => ({
+                  publicId: img.publicId,
+                  alt: img.alt,
+                })),
+              }}
             />
           ))}
           {generalSections.length === 0 && (
@@ -63,10 +73,16 @@ export default async function AdminSectionsPage() {
             <span className="ml-2 text-sm font-normal text-subtle">/{property.slug}-*</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sections.map((section) => (
+            {sections.map((section: SectionAdminRow) => (
               <SectionCard
                 key={section.id}
-                section={{ ...section, images: section.images.map((img) => ({ publicId: img.publicId, alt: img.alt })) }}
+                section={{
+                  ...section,
+                  images: section.images.map((img: SectionAdminRow["images"][number]): SectionImage => ({
+                    publicId: img.publicId,
+                    alt: img.alt,
+                  })),
+                }}
               />
             ))}
             {sections.length === 0 && (
@@ -85,10 +101,16 @@ export default async function AdminSectionsPage() {
             Other
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {uncategorised.map((section) => (
+            {uncategorised.map((section: SectionAdminRow) => (
               <SectionCard
                 key={section.id}
-                section={{ ...section, images: section.images.map((img) => ({ publicId: img.publicId, alt: img.alt })) }}
+                section={{
+                  ...section,
+                  images: section.images.map((img: SectionAdminRow["images"][number]): SectionImage => ({
+                    publicId: img.publicId,
+                    alt: img.alt,
+                  })),
+                }}
               />
             ))}
           </div>
