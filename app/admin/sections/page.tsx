@@ -7,21 +7,24 @@ export const dynamic = "force-dynamic";
 
 const GENERAL_SLUGS = ["hero", "about", "location", "reviews"];
 
+type SectionAdminRow = Awaited<ReturnType<typeof getAllSectionsAdmin>>[number];
+type PropertyRow = Awaited<ReturnType<typeof getActiveProperties>>[number];
+
 export default async function AdminSectionsPage() {
-  const [allSections, properties] = await Promise.all([
+  const [allSections, properties]: [SectionAdminRow[], PropertyRow[]] = await Promise.all([
     getAllSectionsAdmin(),
     getActiveProperties(),
   ]);
 
-  const generalSections = allSections.filter((s) => GENERAL_SLUGS.includes(s.slug));
-  const propertySections = properties.map((property) => ({
+  const generalSections = allSections.filter((s: SectionAdminRow) => GENERAL_SLUGS.includes(s.slug));
+  const propertySections = properties.map((property: PropertyRow) => ({
     property,
-    sections: allSections.filter((s) => s.slug.startsWith(`${property.slug}-`)),
+    sections: allSections.filter((s: SectionAdminRow) => s.slug.startsWith(`${property.slug}-`)),
   }));
   const uncategorised = allSections.filter(
-    (s) =>
+    (s: SectionAdminRow) =>
       !GENERAL_SLUGS.includes(s.slug) &&
-      !properties.some((p) => s.slug.startsWith(`${p.slug}-`))
+      !properties.some((p: PropertyRow) => s.slug.startsWith(`${p.slug}-`))
   );
 
   return (
