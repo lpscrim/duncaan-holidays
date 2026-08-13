@@ -34,7 +34,7 @@ export const getAllSections = cache(async ({ allImages = false }: { allImages?: 
 export const getSiteConfig = cache(async () => {
   try {
     const configs = await prisma.siteConfig.findMany();
-    return Object.fromEntries(configs.map((c) => [c.key, c.value])) as Record<
+    return Object.fromEntries(configs.map((config: { key: string; value: string }) => [config.key, config.value])) as Record<
       string,
       string
     >;
