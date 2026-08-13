@@ -1,16 +1,13 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaLibSql } from "@prisma/adapter-libsql";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
 function createPrismaClient() {
-  const adapter = new PrismaLibSql({
-    url: process.env.DATABASE_URL ?? "file:./prisma/dev.db",
-    authToken: process.env.TURSO_AUTH_TOKEN || undefined,
+  return new PrismaClient({
+    datasourceUrl: process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/skye_house",
   });
-  return new PrismaClient({ adapter });
 }
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();

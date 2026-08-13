@@ -1,23 +1,44 @@
 import type { MetadataRoute } from "next";
 
+import { getActiveProperties } from "@/lib/data";
 import { getSiteUrl } from "./lib/siteUrl";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
-  const lastModified = new Date();
+  const properties = await getActiveProperties();
 
-  return [
+  const items: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified,
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${baseUrl}/rooms`,
-      lastModified,
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
   ];
+
+  for (const property of properties) {
+    items.push({
+      url: `${baseUrl}/${property.slug}`,
+      lastModified: property.updatedAt ?? new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+
+    if (property.type === "group") {
+      items.push({
+        url: `${baseUrl}/${property.slug}/rooms`,
+        lastModified: property.updatedAt ?? new Date(),
+        changeFrequency: "weekly",
+        priority: 0.7,
+      });
+    }
+  }
+
+  return items;
 }
