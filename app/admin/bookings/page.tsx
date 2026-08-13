@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { bookingEnabled } from "@/lib/features";
@@ -22,16 +21,14 @@ function formatMoney(pence: number) {
   return `£${(pence / 100).toFixed(2)}`;
 }
 
-type BookingWithProperty = Prisma.BookingGetPayload<{
-  include: {
-    property: {
-      select: {
-        name: true;
-        slug: true;
-      };
-    };
-  };
-}>;
+type BookingWithProperty = Awaited<
+  ReturnType<typeof prisma.booking.findMany>
+>[number] & {
+  property?: {
+    name: string;
+    slug: string;
+  } | null;
+};
 
 export default async function BookingsPage() {
   if (!bookingEnabled) {

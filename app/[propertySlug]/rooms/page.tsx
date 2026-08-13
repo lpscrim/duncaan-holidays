@@ -124,7 +124,7 @@ export default async function PropertyRoomsPage({ params }: Props) {
         </div>
       )}
 
-      {typedRoomSections.map((section, index) => {
+      {typedRoomSections.map((section: RoomSectionItem, index) => {
         const isEven = index % 2 === 0;
         const [hero, ...extras] = section.images;
         return (
