@@ -82,7 +82,16 @@ export default async function PropertyRoomsPage({ params }: Props) {
     getSiteConfig(),
   ]);
 
-  const typedRoomSections: Awaited<typeof roomSections> = roomSections;
+  type RoomSectionItem = {
+    id: string;
+    name: string;
+    title: string | null;
+    subtitle: string | null;
+    description: string | null;
+    images: Array<{ publicId: string; alt: string }>;
+  };
+
+  const typedRoomSections: RoomSectionItem[] = roomSections as RoomSectionItem[];
 
   if (!property || !property.isActive) notFound();
 
