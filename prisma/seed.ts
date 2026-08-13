@@ -5,9 +5,7 @@ dotenvConfig({ path: ".env" });
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient({
-  datasourceUrl: process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/skye_house",
-});
+const prisma = new PrismaClient();
 
 async function main() {
   console.log("Seeding database…");
