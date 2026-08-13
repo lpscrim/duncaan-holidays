@@ -5,6 +5,8 @@ import {bookingEnabled} from "@/lib/features";
 import Image from "next/image";
 import storrImage from "./storr.jpg";
 
+type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
+
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   const siteName = config.site_name || "Skye House Retreats";
@@ -43,7 +45,7 @@ export default async function Home() {
         <p className="relative z-10 text-sm text-subtle">No properties available at the moment.</p>
       ) : (
         <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-8 xl:gap-16">
-          {properties.map((property) => (
+          {properties.map((property: ActiveProperty) => (
             <Link
               key={property.id}
               href={`/${property.slug}`}
