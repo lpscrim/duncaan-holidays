@@ -3,6 +3,8 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
+type PropertyAdminRow = Awaited<ReturnType<typeof getAllPropertiesAdmin>>[number];
+
 const TYPE_LABELS: Record<string, string> = {
   property: "Property",
   group: "Group (B&B)",
@@ -10,9 +12,9 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 export default async function PropertiesAdminPage() {
-  const properties = await getAllPropertiesAdmin();
-  const topLevel = properties.filter((p) => !p.parentId);
-  const rooms = properties.filter((p) => p.parentId);
+  const properties: PropertyAdminRow[] = await getAllPropertiesAdmin();
+  const topLevel = properties.filter((p: PropertyAdminRow) => !p.parentId);
+  const rooms = properties.filter((p: PropertyAdminRow) => p.parentId);
 
   return (
     <div className="space-y-8">
