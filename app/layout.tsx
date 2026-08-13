@@ -45,6 +45,10 @@ export default async function RootLayout({
     getActiveProperties(),
   ]);
 
+  const propertyLinks: Array<{ slug: string; name: string }> = properties.map(
+    (p: ActiveProperty) => ({ slug: p.slug, name: p.name }),
+  );
+
   return (
     <html
       lang="en"
@@ -55,14 +59,14 @@ export default async function RootLayout({
           <Header
             siteName={config.site_name}
             contactPhone={config.contact_phone}
-            properties={properties.map((p: ActiveProperty) => ({ slug: p.slug, name: p.name }))}
+            properties={propertyLinks}
           />
         {children}
         <Footer
           siteName={config.site_name}
           contactEmail={config.contact_email}
           contactPhone={config.contact_phone}
-          properties={properties.map((p: ActiveProperty) => ({ slug: p.slug, name: p.name }))}
+          properties={propertyLinks}
         />
       </body>
     </html>
