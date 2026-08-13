@@ -6,6 +6,11 @@ html {
 }
 
 :root {
+  --font-karla: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-jost: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-jakarta: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-lora: Georgia, "Times New Roman", serif;
+
   /* Six core colors */
   --colour-background: #fcf6f1;
   --colour-foreground: #0d1013;
