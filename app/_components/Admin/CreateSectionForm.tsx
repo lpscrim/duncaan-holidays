@@ -88,7 +88,7 @@ export default function CreateSectionForm({ properties }: Props) {
         <div className="flex gap-2 pt-1">
           <button
             type="submit"
-            className="bg-secondary text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-primary transition-colors"
+            className="bg-text-muted text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-text-strong transition-colors"
           >
             Create & Edit
           </button>
