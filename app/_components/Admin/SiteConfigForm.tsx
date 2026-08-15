@@ -64,7 +64,7 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
                 onChange={(e) => set(key, e.target.value)}
                 rows={3}
                 placeholder={placeholder}
-                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             ) : (
               <input
@@ -72,7 +72,7 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
                 value={values[key] ?? ""}
                 onChange={(e) => set(key, e.target.value)}
                 placeholder={placeholder}
-                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             )}
           </div>
@@ -97,7 +97,7 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
             value={values.nightly_rate ?? ""}
             onChange={(e) => set("nightly_rate", e.target.value)}
             placeholder="100"
-            className="w-40 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-40 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
       </div>

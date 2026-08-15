@@ -104,7 +104,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
         <div>
@@ -135,7 +135,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
                 value={nightlyRatePounds}
                 onChange={(e) => setNightlyRatePounds(e.target.value)}
                 placeholder="e.g. 150"
-                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <p className="text-xs text-subtle mt-1">Leave blank to use global default.</p>
             </div>
@@ -148,7 +148,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
                 min="1"
                 value={minNights}
                 onChange={(e) => setMinNights(e.target.value)}
-                className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
             value={reviewsWidgetId}
             onChange={(e) => setReviewsWidgetId(e.target.value)}
             placeholder="e.g. 1234567890"
-            className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
           <p className="text-xs text-subtle mt-1">Leave blank to hide reviews for this property.</p>
         </div>
@@ -207,7 +207,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
                 value={url}
                 onChange={(e) => handleUrlChange(i, e.target.value)}
                 placeholder="https://www.airbnb.co.uk/calendar/ical/..."
-                className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <button
                 type="button"

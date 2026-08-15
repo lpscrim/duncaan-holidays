@@ -127,7 +127,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Section title..."
             />
           </div>
@@ -139,7 +139,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               type="text"
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
-              className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Subtitle or tagline..."
             />
           </div>
@@ -151,7 +151,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={6}
-              className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Section description..."
             />
           </div>
@@ -200,7 +200,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                     )
                   }
                   placeholder="Label (e.g. Bedrooms)"
-                  className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <input
                   type="text"
@@ -213,7 +213,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                     )
                   }
                   placeholder="Value (e.g. 3)"
-                  className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <button
                   onClick={() =>
@@ -266,7 +266,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
                     )
                   }
                   placeholder="e.g. Free WiFi"
-                  className="flex-1 rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <button
                   onClick={() =>

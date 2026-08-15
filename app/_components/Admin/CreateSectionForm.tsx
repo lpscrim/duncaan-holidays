@@ -50,7 +50,7 @@ export default function CreateSectionForm({ properties }: Props) {
           <select
             value={selectedProperty}
             onChange={(e) => { setSelectedProperty(e.target.value); setCustomSlug(""); }}
-            className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <option value="general">General (hero, about, etc.)</option>
             {properties.map((p) => (
@@ -67,7 +67,7 @@ export default function CreateSectionForm({ properties }: Props) {
             onChange={(e) => { setName(e.target.value); setCustomSlug(""); }}
             required
             placeholder="e.g. Master Bedroom"
-            className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
 
@@ -81,7 +81,7 @@ export default function CreateSectionForm({ properties }: Props) {
             onChange={(e) => setCustomSlug(e.target.value)}
             required
             placeholder="e.g. cottage-bedroom-1"
-            className="w-full rounded-md border border-strong px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
 
