@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPropertyBySlug, getPropertyRooms, getSiteConfig } from "@/lib/data";
-import Hero from "@/_components/Home/Hero";
-import About from "@/_components/Home/About";
+import Hero from "@/app/_components/Home/Hero";
+import About from "@/app/_components/Home/About";
 import BnbRoomList from "@/_components/Property/BnbRoomList";
 
 interface Props {

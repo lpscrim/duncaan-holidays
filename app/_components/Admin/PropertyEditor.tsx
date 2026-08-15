@@ -69,7 +69,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
           <div>
             <p className="text-sm font-medium text-strong">
               {isGroup ? "B&B section" : "Property"} is{" "}
-              <span className={isActive ? "text-primary" : "text-subtle"}>
+              <span className={isActive ? "text-text-strong" : "text-text-subtle"}>
                 {isActive ? "active" : "inactive"}
               </span>
             </p>
