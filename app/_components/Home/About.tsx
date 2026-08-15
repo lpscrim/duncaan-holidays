@@ -14,7 +14,15 @@ function ImagePlaceholder({ className = "" }: { className?: string }) {
   );
 }
 
-export default async function About({ propertySlug, propertyName }: { propertySlug?: string; propertyName?: string }) {
+export default async function About({
+  propertySlug,
+  propertyName,
+  reviewsWidgetId,
+}: {
+  propertySlug?: string;
+  propertyName?: string;
+  reviewsWidgetId?: string;
+}) {
   const prefix = propertySlug ? `${propertySlug}-` : "";
   const [aboutSection, locationSection, config] = await Promise.all([
     getSection(`${prefix}about`),
@@ -231,7 +239,7 @@ export default async function About({ propertySlug, propertyName }: { propertySl
 
       </section>
 
-      <Reviews />
+      {propertyName && <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />}
 
       <section id="book" className="container mx-auto px-4 sm:px-2">
         <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 lg:my-32">

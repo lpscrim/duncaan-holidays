@@ -12,6 +12,7 @@ interface Property {
   icalUrls: string;
   nightlyRate: number;
   minNights: number;
+  reviewsWidgetId: string;
 }
 
 export default function PropertyEditor({ property }: { property: Property }) {
@@ -29,6 +30,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
     property.nightlyRate > 0 ? String(Math.round(property.nightlyRate / 100)) : ""
   );
   const [minNights, setMinNights] = useState(String(property.minNights));
+  const [reviewsWidgetId, setReviewsWidgetId] = useState(property.reviewsWidgetId);
   const [saved, setSaved] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -51,6 +53,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
           ? Math.round(parseFloat(nightlyRatePounds) * 100)
           : 0,
         minNights: parseInt(minNights) || 1,
+        reviewsWidgetId: reviewsWidgetId.trim(),
       });
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
@@ -151,6 +154,29 @@ export default function PropertyEditor({ property }: { property: Property }) {
           </div>
         </div>
       )}
+
+      {/* Reviews */}
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+        <div>
+          <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Reviews</h2>
+          <p className="text-xs text-muted mt-1">
+            Add this property&apos;s Featurable widget ID to display its Google reviews.
+          </p>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-muted mb-1">
+            Featurable Widget ID
+          </label>
+          <input
+            type="text"
+            value={reviewsWidgetId}
+            onChange={(e) => setReviewsWidgetId(e.target.value)}
+            placeholder="e.g. 1234567890"
+            className="w-full rounded-md border border-strong px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <p className="text-xs text-subtle mt-1">Leave blank to hide reviews for this property.</p>
+        </div>
+      </div>
 
       {/* iCal feeds */}
       {!isGroup && (

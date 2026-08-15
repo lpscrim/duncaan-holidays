@@ -12,6 +12,7 @@ export async function updateProperty(
     icalUrls?: string[];
     nightlyRate?: number;
     minNights?: number;
+    reviewsWidgetId?: string;
   }
 ) {
   const session = await auth();
@@ -25,6 +26,7 @@ export async function updateProperty(
       ...(data.icalUrls !== undefined && { icalUrls: JSON.stringify(data.icalUrls) }),
       ...(data.nightlyRate !== undefined && { nightlyRate: data.nightlyRate }),
       ...(data.minNights !== undefined && { minNights: data.minNights }),
+      ...(data.reviewsWidgetId !== undefined && { reviewsWidgetId: data.reviewsWidgetId }),
     },
   });
 

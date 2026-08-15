@@ -44,7 +44,11 @@ export default async function PropertyPage({ params }: Props) {
       <div className="flex w-lvw font-sans">
         <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
           <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
-          <About propertySlug={propertySlug} propertyName={property.name} />
+          <About
+            propertySlug={propertySlug}
+            propertyName={property.name}
+            reviewsWidgetId={property.reviewsWidgetId}
+          />
           <BnbRoomList rooms={rooms} contactPhone={config.contact_phone} />
         </main>
       </div>
@@ -55,7 +59,11 @@ export default async function PropertyPage({ params }: Props) {
     <div className="flex w-lvw font-sans">
       <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
         <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
-        <About propertySlug={propertySlug} propertyName={property.name} />
+        <About
+          propertySlug={propertySlug}
+          propertyName={property.name}
+          reviewsWidgetId={property.reviewsWidgetId}
+        />
       </main>
     </div>
   );

@@ -3,9 +3,14 @@
 import { ReactGoogleReviews } from "react-google-reviews";
 import "react-google-reviews/dist/index.css";
 
-const FEATURABLE_WIDGET_ID = process.env.NEXT_PUBLIC_FEATURABLE_WIDGET_ID!;
+interface ReviewsProps {
+  propertyName: string;
+  widgetId: string;
+}
 
-export default function Reviews() {
+export default function Reviews({ propertyName, widgetId }: ReviewsProps) {
+  if (!widgetId) return null;
+
   return (
     <section className="container mx-auto mt-8 px-0 sm:px-2 py-16 lg:py-24 border bg-surface rounded-md">
       <div className="mx-auto mb-16 text-center">
@@ -16,15 +21,15 @@ export default function Reviews() {
       </div>
       <ReactGoogleReviews
         layout="carousel"
-        featurableId={FEATURABLE_WIDGET_ID}
+        featurableId={widgetId}
         theme="light"
         nameDisplay="firstNamesOnly"
         reviewVariant="card"
         hideEmptyReviews
         structuredData
-        brandName="Hillside House"
-        productName="Hillside House Holiday Rental"
-        productDescription="Spacious holiday home in Elgol, Isle of Skye with stunning Cuillin views."
+        brandName={propertyName}
+        productName={`${propertyName} Holiday Rental`}
+        productDescription={`Guest reviews for ${propertyName}.`}
         carouselAutoplay
         carouselSpeed={5000}
         maxCharacters={200}
