@@ -227,11 +227,11 @@ export default function PropertyEditor({ property }: { property: Property }) {
           type="button"
           onClick={handleSave}
           disabled={isPending}
-          className="bg-button text-accent text-sm font-medium px-5 py-2 rounded-md hover:bg-secondary disabled:opacity-60 transition-colors cursor-pointer"
+          className="bg-button text-text-muted text-sm font-medium px-5 py-2 rounded-md hover:bg-secondary disabled:opacity-60 transition-colors cursor-pointer"
         >
           {isPending ? "Saving…" : "Save changes"}
         </button>
-        {saved && <span className="text-sm text-primary">Saved ✓</span>}
+        {saved && <span className="text-sm text-text-strong">Saved ✓</span>}
       </div>
     </div>
   );
