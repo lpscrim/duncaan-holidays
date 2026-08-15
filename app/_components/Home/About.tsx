@@ -4,7 +4,7 @@ import  Button from "@/_components/UI/Button";
 import ContactButton from "@/_components/Contact/ContactButton";
 import { getSection, getSiteConfig, type ImageData } from "@/lib/data";
 import { bookingEnabled } from "@/lib/features";
-import Reviews from "@/app/_components/Admin/Home/Reviews";
+import Reviews from "@/app/_components/Home/Reviews";
 
 function ImagePlaceholder({ className = "" }: { className?: string }) {
   return (
