@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 
 interface SectionCardProps {
@@ -16,7 +15,7 @@ export default function SectionCard({ section }: SectionCardProps) {
   const coverImage = section.images[0];
 
   return (
-    <Link
+    <a
       href={`/admin/sections/${section.slug}`}
       className="group block bg-accent rounded-lg shadow hover:shadow-md transition-shadow overflow-hidden border border-soft"
     >
@@ -54,6 +53,6 @@ export default function SectionCard({ section }: SectionCardProps) {
           Edit →
         </span>
       </div>
-    </Link>
+    </a>
   );
 }
