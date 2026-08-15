@@ -20,7 +20,7 @@ export default async function AdminLayout({
   if (!session) redirect("/admin/login");
 
   return (
-    <div className="min-h-screen bg-surface-soft">
+    <div className="admin-controls min-h-screen bg-surface-soft">
       <AdminHeader />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {children}

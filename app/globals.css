@@ -120,6 +120,18 @@ body {
   font-family: var(--font-karla), Helvetica, sans-serif;
 }
 
+/* Shared command treatment for all admin actions. */
+.admin-controls button:not([role="switch"]) {
+  background-color: var(--color-foreground);
+  color: var(--color-accent);
+  transition: background-color var(--motion-base), color var(--motion-base);
+}
+
+.admin-controls button:not([role="switch"]):hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: var(--color-foreground);
+}
+
 /* react-day-picker theme overrides */
 .rdp-root {
   --rdp-accent-color: var(--color-primary);

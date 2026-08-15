@@ -81,6 +81,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
           </div>
           <button
             type="button"
+            role="switch"
             onClick={() => setIsActive((v) => !v)}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${
               isActive ? "bg-primary" : "bg-surface-muted"

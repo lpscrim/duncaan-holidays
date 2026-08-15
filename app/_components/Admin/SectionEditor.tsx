@@ -100,6 +100,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
           </p>
         </div>
         <button
+          role="switch"
           onClick={handleToggleVisibility}
           disabled={isTogglingVisibility}
           className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors disabled:opacity-60 cursor-pointer ${

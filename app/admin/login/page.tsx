@@ -33,7 +33,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-soft flex items-center justify-center px-4">
+    <div className="admin-controls min-h-screen bg-surface-soft flex items-center justify-center px-4">
       <div className="bg-accent w-full max-w-sm rounded-xl shadow-lg border border-soft p-8">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-bold text-strong">Admin Login</h1>
