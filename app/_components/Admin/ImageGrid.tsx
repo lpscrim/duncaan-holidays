@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CldImage } from "next-cloudinary";
+import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { useRouter } from "next/navigation";
 
 interface ImageItem {
