@@ -30,7 +30,7 @@ export default function AdminHeader() {
                   href={link.href}
                   className={`text-sm px-3 py-1.5 rounded transition-colors ${
                     pathname === link.href
-                      ? "bg-overlay text-accent"
+                      ? "bg-overlay text-primary underline"
                       : "text-subtle hover:text-accent hover:bg-overlay"
                   }`}
                 >
