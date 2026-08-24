@@ -23,7 +23,7 @@ async function main() {
 
   // ── Site config ─────────────────────────────────────────────────────────────
   const siteConfigs: { key: string; value: string }[] = [
-    { key: "site_name", value: "Skye House Retreats" },
+    { key: "site_name", value: "Dun Caan Holidays" },
     { key: "site_tagline", value: "Isle of Skye, Scotland" },
     { key: "contact_email", value: "" },
     { key: "contact_phone", value: "" },
@@ -45,7 +45,7 @@ async function main() {
     update: {},
     create: {
       slug: "cottage",
-      name: "The Cottage",
+      name: "Park House",
       type: "property",
       isActive: true,
       nightlyRate: 15000, // £150/night default
@@ -199,7 +199,7 @@ async function main() {
   }[] = [
     {
       sectionSlug: "cottage-hero",
-      images: [{ path: "miso/Hosting-49795691/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1920, height: 1080, alt: "The Cottage" }],
+      images: [{ path: "miso/Hosting-49795691/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1920, height: 1080, alt: "Park House" }],
     },
     {
       sectionSlug: "cottage-about",

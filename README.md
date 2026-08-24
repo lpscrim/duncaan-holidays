@@ -1,4 +1,4 @@
-# Skye House Retreats
+# Dun Caan Holidays
 
 A Next.js booking and property site for a Scottish retreat / accommodation business. It includes:
 

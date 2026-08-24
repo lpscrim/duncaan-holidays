@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getSiteConfig(),
   ]);
   if (!property) return {};
-  const siteName = config.site_name || "Skye House Retreats";
+  const siteName = config.site_name || "Dun Caan Holidays";
   return {
     title: `Book ${property.name} | ${siteName}`,
   };

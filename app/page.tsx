@@ -9,7 +9,7 @@ type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
-  const siteName = config.site_name || "Skye House Retreats";
+  const siteName = config.site_name || "Dun Caan Holidays";
   return {
     title: siteName,
     description: config.meta_description || "",
