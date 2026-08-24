@@ -3,9 +3,16 @@ dotenvConfig({ path: ".env.local" });
 dotenvConfig({ path: ".env" });
 
 import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient();
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error("DATABASE_URL is not configured.");
+}
+
+const adapter = new PrismaPg({ connectionString });
+const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log("Seeding database…");
@@ -32,7 +39,7 @@ async function main() {
   for (const cfg of siteConfigs) {
     await prisma.siteConfig.upsert({
       where: { key: cfg.key },
-      update: {},
+      update: { value: cfg.value },
       create: cfg,
     });
   }
@@ -42,7 +49,14 @@ async function main() {
   // Cottage
   const cottage = await prisma.property.upsert({
     where: { slug: "cottage" },
-    update: {},
+    update: {
+      name: "Park House",
+      type: "property",
+      isActive: true,
+      nightlyRate: 15000,
+      minNights: 2,
+      order: 0,
+    },
     create: {
       slug: "cottage",
       name: "Park House",
