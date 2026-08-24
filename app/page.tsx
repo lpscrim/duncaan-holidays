@@ -26,15 +26,8 @@ export default async function Home() {
   const tagline = config.site_tagline || "";
 
   return (
-    <main className="relative isolate flex min-h-svh w-full flex-col items-center justify-around px-4 py-48 font-sans">
-      <Image
-        src={storrImage}
-        alt="Storr landscape"
-        fill
-        priority
-        sizes="100vw"
-        className="absolute inset-0 z-0 h-full w-full object-cover"
-      />
+    <main className="relative isolate bg-[url('./storr.jpg')] bg-fixed bg-cover bg-center flex min-h-svh w-full flex-col items-center justify-around px-4 py-48 font-sans">
+  
       <div className="absolute inset-0 z-0 bg-overlay" />
       <div className="relative z-10 mx-auto mb-32 xl:mb-64 w-full max-w-4xl text-center space-y-6">
         <h1 className="text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-background">{siteName}</h1>
