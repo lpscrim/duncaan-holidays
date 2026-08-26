@@ -196,7 +196,7 @@ async function main() {
   console.log("  Sections seeded");
 
   // ── Placeholder images (dev-only, real photos from the Airbnb listing) ─────
-  // Photos pulled from https://www.airbnb.co.uk/rooms/49795691 ("The Rest").
+  // Photos pulled from https://www.airbnb.co.uk/rooms/23992558.
   // Replace with real uploads via admin as each property's own photos are ready.
   // Airbnb's image CDN only serves a fixed set of im_w presets (multiples of
   // 240) — any other width 404s — so we snap to the nearest valid preset.
@@ -213,25 +213,25 @@ async function main() {
   }[] = [
     {
       sectionSlug: "cottage-hero",
-      images: [{ path: "miso/Hosting-49795691/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1920, height: 1080, alt: "Park House" }],
+      images: [{ path: "miso/Hosting-23992558/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1920, height: 1080, alt: "Park House" }],
     },
     {
       sectionSlug: "cottage-about",
       images: [
-        { path: "miso/Hosting-49795691/original/90be4ce1-7567-49f0-b6ae-0036af0e0e67.jpeg", width: 1200, height: 800, alt: "Cottage living room" },
-        { path: "hosting/Hosting-49795691/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 800, height: 1067, alt: "Cottage bedroom" },
-        { path: "miso/Hosting-49795691/original/fe464e52-353f-4b20-b7f1-7c82346bfcab.jpeg", width: 1200, height: 800, alt: "Cottage kitchen" },
-        { path: "miso/Hosting-49795691/original/f3efc3cc-9617-4d61-84b9-2b2d839019ee.jpeg", width: 1200, height: 800, alt: "Cottage exterior" },
-        { path: "miso/Hosting-49795691/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Cottage dining area" },
-        { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 800, height: 1067, alt: "Cottage snug" },
+        { path: "miso/Hosting-23992558/original/90be4ce1-7567-49f0-b6ae-0036af0e0e67.jpeg", width: 1200, height: 800, alt: "Cottage living room" },
+        { path: "hosting/Hosting-23992558/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 800, height: 1067, alt: "Cottage bedroom" },
+        { path: "miso/Hosting-23992558/original/fe464e52-353f-4b20-b7f1-7c82346bfcab.jpeg", width: 1200, height: 800, alt: "Cottage kitchen" },
+        { path: "miso/Hosting-23992558/original/f3efc3cc-9617-4d61-84b9-2b2d839019ee.jpeg", width: 1200, height: 800, alt: "Cottage exterior" },
+        { path: "miso/Hosting-23992558/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Cottage dining area" },
+        { path: "miso/Hosting-23992558/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 800, height: 1067, alt: "Cottage snug" },
       ],
     },
     {
       sectionSlug: "cottage-location",
       images: [
-        { path: "miso/Hosting-49795691/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Scenic landscape" },
-        { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 1200, height: 800, alt: "Rolling countryside" },
-        { path: "hosting/Hosting-49795691/original/58fb3993-470c-4f42-b8b9-be87f58465e1.jpeg", width: 1200, height: 800, alt: "Nearby views" },
+        { path: "miso/Hosting-23992558/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Scenic landscape" },
+        { path: "miso/Hosting-23992558/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 1200, height: 800, alt: "Rolling countryside" },
+        { path: "hosting/Hosting-23992558/original/58fb3993-470c-4f42-b8b9-be87f58465e1.jpeg", width: 1200, height: 800, alt: "Nearby views" },
       ],
     },
     {
