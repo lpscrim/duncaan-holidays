@@ -241,59 +241,7 @@ export default async function About({
           </div>
         )}
 
-       
-
-      </section>
-
-      {propertyName && <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />}
-
-      <section id="book" className="container mx-auto px-4 sm:px-2">
-        <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 ">
-          <h2 className="text-foreground px-4 pb-2 text-lg font-semibold tracking-wide xl:text-xl">
-            BOOKING
-          </h2>
-          <p className="text-foreground px-6 text-lg font-medium leading-relaxed xl:text-xl">
-            {config.booking_description ||
-              "Contact us to check availability and make a booking. We look forward to welcoming you."}
-          </p>
-          <div className="mx-auto mt-12 mb-8 flex w-full justify-center">
-            {bookingEnabled ? (
-              <Button>
-                  <Link
-                  href={propertySlug ? `/${propertySlug}/book` : "/book"}
-                  aria-label="Book Now"
-                  className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
-                >
-                BOOK NOW
-                </Link>
-              </Button>
-            ) : (
-              <ContactButton
-                aria-label="Book Now"
-                className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
-                contactPhone={config.contact_phone}
-                propertyName={propertyName}
-              >
-                BOOK NOW
-              </ContactButton>
-            )}
-          </div>
-          {config.booking_url && (
-            <p className="text-foreground/60 px-6 text-center text-sm">
-              Or book directly at{" "}
-              <Link
-                href={config.booking_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline transition-colors hover:text-foreground"
-              >
-                {config.booking_platform || "our booking page"}
-              </Link>
-            </p>
-          )}
-        </div>
-      </section>
-       {(hostSection || hostImages.length > 0 || true) && (
+        {(hostSection || hostImages.length > 0 || true) && (
           <section className="container mx-auto px-4 py-8 lg:py-16">
             <div className="rounded-[28px] border border-border bg-white/5 p-4 md:p-8 lg:p-10">
               <div className="grid items-center gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-10">
@@ -340,6 +288,57 @@ export default async function About({
             </div>
           </section>
         )}
+
+      </section>
+
+      {propertyName && <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />}
+
+      <section id="book" className="container mx-auto px-4 sm:px-2">
+        <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 lg:my-32">
+          <h2 className="text-foreground px-4 pb-2 text-lg font-semibold tracking-wide xl:text-xl">
+            BOOKING
+          </h2>
+          <p className="text-foreground px-6 text-lg font-medium leading-relaxed xl:text-xl">
+            {config.booking_description ||
+              "Contact us to check availability and make a booking. We look forward to welcoming you."}
+          </p>
+          <div className="mx-auto mt-12 mb-8 flex w-full justify-center">
+            {bookingEnabled ? (
+              <Button>
+                  <Link
+                  href={propertySlug ? `/${propertySlug}/book` : "/book"}
+                  aria-label="Book Now"
+                  className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
+                >
+                BOOK NOW
+                </Link>
+              </Button>
+            ) : (
+              <ContactButton
+                aria-label="Book Now"
+                className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
+                contactPhone={config.contact_phone}
+                propertyName={propertyName}
+              >
+                BOOK NOW
+              </ContactButton>
+            )}
+          </div>
+          {config.booking_url && (
+            <p className="text-foreground/60 px-6 text-center text-sm">
+              Or book directly at{" "}
+              <Link
+                href={config.booking_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:text-foreground"
+              >
+                {config.booking_platform || "our booking page"}
+              </Link>
+            </p>
+          )}
+        </div>
+      </section>
     </>
   );
 }
