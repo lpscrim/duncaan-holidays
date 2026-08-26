@@ -46,9 +46,9 @@ async function main() {
   console.log("  Site config seeded");
 
   // ── Properties ──────────────────────────────────────────────────────────────
-  // Cottage
+  // Park House
   const cottage = await prisma.property.upsert({
-    where: { slug: "cottage" },
+    where: { slug: "park-house" },
     update: {
       name: "Park House",
       type: "property",
@@ -58,7 +58,7 @@ async function main() {
       order: 0,
     },
     create: {
-      slug: "cottage",
+      slug: "park-house",
       name: "Park House",
       type: "property",
       isActive: true,
@@ -69,12 +69,12 @@ async function main() {
   });
   console.log(`  Property: ${cottage.name}`);
 
-  // Annex
+  // The Rest
   const annex = await prisma.property.upsert({
-    where: { slug: "annex" },
+    where: { slug: "the-rest" },
     update: { name: "The Rest" },
     create: {
-      slug: "annex",
+      slug: "the-rest",
       name: "The Rest",
       type: "property",
       isActive: true,
@@ -124,10 +124,11 @@ async function main() {
   }
 
   // ── Placeholder sections for each property ─────────────────────────────────
-  const propertySlugs = ["cottage", "annex", "bnb"];
+  const propertySlugs = ["park-house", "the-rest", "bnb"];
   const sectionTypes = ["hero", "about", "location"];
 
   for (const prop of propertySlugs) {
+    const displayName = prop === "the-rest" ? "The Rest" : prop === "park-house" ? "Park House" : "Duncaan";
     for (let i = 0; i < sectionTypes.length; i++) {
       const type = sectionTypes[i];
       const slug = `${prop}-${type}`;
@@ -136,7 +137,7 @@ async function main() {
         await prisma.section.create({
           data: {
             slug,
-            name: `${prop.charAt(0).toUpperCase() + prop.slice(1)} – ${type.charAt(0).toUpperCase() + type.slice(1)}`,
+            name: `${displayName} – ${type.charAt(0).toUpperCase() + type.slice(1)}`,
             isVisible: true,
             order: i,
           },
@@ -145,7 +146,7 @@ async function main() {
     }
   }
 
-  // ── Room sections for cottage & annex ──────────────────────────────────────
+  // ── Room sections for Park House & The Rest ─────────────────────────────────
   const roomDefs = [
     {
       key: "master-bedroom",
@@ -172,10 +173,11 @@ async function main() {
       order: 2,
     },
   ];
-  for (const prop of ["cottage", "annex"]) {
+  for (const prop of ["park-house", "the-rest"]) {
+    const displayName = prop === "the-rest" ? "The Rest" : "Park House";
     for (const room of roomDefs) {
       const slug = `${prop}-${room.key}`;
-      const name = `${prop.charAt(0).toUpperCase() + prop.slice(1)} – ${room.name}`;
+      const name = `${displayName} – ${room.name}`;
       // Rooms appear after hero/about/location in the page flow, so offset their order.
       const order = 3 + room.order;
       await prisma.section.upsert({
@@ -212,22 +214,22 @@ async function main() {
     images: { path: string; width: number; height: number; alt: string }[];
   }[] = [
     {
-      sectionSlug: "cottage-hero",
+      sectionSlug: "park-house-hero",
       images: [{ path: "miso/Hosting-49795691/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1920, height: 1080, alt: "Park House" }],
     },
     {
-      sectionSlug: "cottage-about",
+      sectionSlug: "park-house-about",
       images: [
-        { path: "miso/Hosting-49795691/original/90be4ce1-7567-49f0-b6ae-0036af0e0e67.jpeg", width: 1200, height: 800, alt: "Cottage living room" },
-        { path: "hosting/Hosting-49795691/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 800, height: 1067, alt: "Cottage bedroom" },
-        { path: "miso/Hosting-49795691/original/fe464e52-353f-4b20-b7f1-7c82346bfcab.jpeg", width: 1200, height: 800, alt: "Cottage kitchen" },
-        { path: "miso/Hosting-49795691/original/f3efc3cc-9617-4d61-84b9-2b2d839019ee.jpeg", width: 1200, height: 800, alt: "Cottage exterior" },
-        { path: "miso/Hosting-49795691/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Cottage dining area" },
-        { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 800, height: 1067, alt: "Cottage snug" },
+        { path: "miso/Hosting-49795691/original/90be4ce1-7567-49f0-b6ae-0036af0e0e67.jpeg", width: 1200, height: 800, alt: "Park House living room" },
+        { path: "hosting/Hosting-49795691/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 800, height: 1067, alt: "Park House bedroom" },
+        { path: "miso/Hosting-49795691/original/fe464e52-353f-4b20-b7f1-7c82346bfcab.jpeg", width: 1200, height: 800, alt: "Park House kitchen" },
+        { path: "miso/Hosting-49795691/original/f3efc3cc-9617-4d61-84b9-2b2d839019ee.jpeg", width: 1200, height: 800, alt: "Park House exterior" },
+        { path: "miso/Hosting-49795691/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Park House dining area" },
+        { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 800, height: 1067, alt: "Park House snug" },
       ],
     },
     {
-      sectionSlug: "cottage-location",
+      sectionSlug: "park-house-location",
       images: [
         { path: "miso/Hosting-49795691/original/1ca50efd-1218-4505-8126-546c0a1f45de.jpeg", width: 1200, height: 800, alt: "Scenic landscape" },
         { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 1200, height: 800, alt: "Rolling countryside" },
@@ -235,22 +237,22 @@ async function main() {
       ],
     },
     {
-      sectionSlug: "annex-hero",
+      sectionSlug: "the-rest-hero",
       images: [{ path: "miso/Hosting-49795691/original/d06b6074-a512-4754-afae-c71d31916532.jpeg", width: 1920, height: 1080, alt: "The Rest" }],
     },
     {
-      sectionSlug: "annex-about",
+      sectionSlug: "the-rest-about",
       images: [
-        { path: "miso/Hosting-49795691/original/f794a4b2-92b9-437c-8200-2123219601a3.jpeg", width: 1200, height: 800, alt: "Annex living area" },
-        { path: "miso/Hosting-49795691/original/b4d993c8-beeb-460f-9727-902243c41d7c.jpeg", width: 800, height: 1067, alt: "Annex bedroom" },
-        { path: "miso/Hosting-49795691/original/6b4b918f-71bf-4289-b085-486a0c53648f.jpeg", width: 1200, height: 800, alt: "Annex kitchen" },
-        { path: "miso/Hosting-49795691/original/eeadaf65-d841-4574-ba84-084412120a38.jpeg", width: 1200, height: 800, alt: "Annex exterior" },
-        { path: "miso/Hosting-49795691/original/c1bf02b5-0a2b-48f5-81f2-9c83bcb22af2.jpeg", width: 1200, height: 800, alt: "Annex dining area" },
-        { path: "miso/Hosting-49795691/original/24093840-bde6-4dd6-88e6-a03838e403ab.jpeg", width: 800, height: 1067, alt: "Annex snug" },
+        { path: "miso/Hosting-49795691/original/f794a4b2-92b9-437c-8200-2123219601a3.jpeg", width: 1200, height: 800, alt: "The Rest living area" },
+        { path: "miso/Hosting-49795691/original/b4d993c8-beeb-460f-9727-902243c41d7c.jpeg", width: 800, height: 1067, alt: "The Rest bedroom" },
+        { path: "miso/Hosting-49795691/original/6b4b918f-71bf-4289-b085-486a0c53648f.jpeg", width: 1200, height: 800, alt: "The Rest kitchen" },
+        { path: "miso/Hosting-49795691/original/eeadaf65-d841-4574-ba84-084412120a38.jpeg", width: 1200, height: 800, alt: "The Rest exterior" },
+        { path: "miso/Hosting-49795691/original/c1bf02b5-0a2b-48f5-81f2-9c83bcb22af2.jpeg", width: 1200, height: 800, alt: "The Rest dining area" },
+        { path: "miso/Hosting-49795691/original/24093840-bde6-4dd6-88e6-a03838e403ab.jpeg", width: 800, height: 1067, alt: "The Rest snug" },
       ],
     },
     {
-      sectionSlug: "annex-location",
+      sectionSlug: "the-rest-location",
       images: [
         { path: "miso/Hosting-49795691/original/c1bf02b5-0a2b-48f5-81f2-9c83bcb22af2.jpeg", width: 1200, height: 800, alt: "Aerial countryside" },
         { path: "miso/Hosting-49795691/original/24093840-bde6-4dd6-88e6-a03838e403ab.jpeg", width: 1200, height: 800, alt: "Rural road" },
@@ -335,8 +337,9 @@ async function main() {
     for (let i = 0; i < images.length; i++) {
       const { path, width, height, alt } = images[i];
       const url = airbnb(path, width);
+      const uniquePublicId = `${sectionSlug}-${i}-${path}`;
       await prisma.image.create({
-        data: { publicId: url, url, alt, width, height, resourceType: "image", order: i, sectionId: section.id },
+        data: { publicId: uniquePublicId, url, alt, width, height, resourceType: "image", order: i, sectionId: section.id },
       });
     }
   }
