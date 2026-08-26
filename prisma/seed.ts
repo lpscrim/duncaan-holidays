@@ -267,25 +267,25 @@ async function main() {
     {
       sectionSlug: "cottage-master-bedroom",
       images: [
-        { path: "miso/Hosting-49795691/original/55fa23c4-340b-4397-8a18-4de75bdc7838.jpeg", width: 1200, height: 800, alt: "Master bedroom" },
-        { path: "miso/Hosting-49795691/original/963bdbfb-bf1e-4a0b-a7f5-6dd086cacea2.jpeg", width: 800, height: 1067, alt: "Bedroom detail" },
-        { path: "miso/Hosting-49795691/original/1a429eb3-e07a-4dbb-a049-35fc1c7feefa.jpeg", width: 1200, height: 800, alt: "Bedroom view" },
+        { path: "miso/Hosting-23992558/original/55fa23c4-340b-4397-8a18-4de75bdc7838.jpeg", width: 1200, height: 800, alt: "Master bedroom" },
+        { path: "miso/Hosting-23992558/original/963bdbfb-bf1e-4a0b-a7f5-6dd086cacea2.jpeg", width: 800, height: 1067, alt: "Bedroom detail" },
+        { path: "miso/Hosting-23992558/original/1a429eb3-e07a-4dbb-a049-35fc1c7feefa.jpeg", width: 1200, height: 800, alt: "Bedroom view" },
       ],
     },
     {
       sectionSlug: "cottage-bathroom",
       images: [
-        { path: "hosting/Hosting-49795691/original/58fb3993-470c-4f42-b8b9-be87f58465e1.jpeg", width: 1200, height: 800, alt: "Bathroom" },
-        { path: "hosting/Hosting-49795691/original/251b4106-022f-4e7a-930b-1c6cb482e5df.jpeg", width: 800, height: 1067, alt: "Bath" },
-        { path: "hosting/Hosting-49795691/original/3ba5963d-f3ca-454b-a203-77d62fb469a3.jpeg", width: 1200, height: 800, alt: "Bathroom detail" },
+        { path: "hosting/Hosting-23992558/original/58fb3993-470c-4f42-b8b9-be87f58465e1.jpeg", width: 1200, height: 800, alt: "Bathroom" },
+        { path: "hosting/Hosting-23992558/original/251b4106-022f-4e7a-930b-1c6cb482e5df.jpeg", width: 800, height: 1067, alt: "Bath" },
+        { path: "hosting/Hosting-23992558/original/3ba5963d-f3ca-454b-a203-77d62fb469a3.jpeg", width: 1200, height: 800, alt: "Bathroom detail" },
       ],
     },
     {
       sectionSlug: "cottage-kitchen",
       images: [
-        { path: "miso/Hosting-49795691/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1200, height: 800, alt: "Kitchen" },
-        { path: "miso/Hosting-49795691/original/90be4ce1-7567-49f0-b6ae-0036af0e0e67.jpeg", width: 800, height: 600, alt: "Kitchen worktop" },
-        { path: "hosting/Hosting-49795691/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 1200, height: 800, alt: "Kitchen island" },
+        { path: "miso/Hosting-23992558/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1200, height: 800, alt: "Kitchen" },
+        { path: "miso/Hosting-23992558/original/90be4ce1-7567-49f0-b6ae-0036af0e0e67.jpeg", width: 800, height: 600, alt: "Kitchen worktop" },
+        { path: "hosting/Hosting-23992558/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 1200, height: 800, alt: "Kitchen island" },
       ],
     },
     // Annex rooms — same photos, different dimensions to keep publicId unique
