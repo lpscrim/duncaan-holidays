@@ -1,10 +1,13 @@
 import { prisma } from "@/lib/prisma";
 import { cache } from "react";
 
+const hasDatabase = Boolean(process.env.DATABASE_URL);
+
 export type SectionWithImages = Awaited<ReturnType<typeof getSection>>;
 export type ImageData = NonNullable<SectionWithImages>["images"][number];
 
 export const getSection = cache(async (slug: string) => {
+  if (!hasDatabase) return null;
   try {
     return await prisma.section.findUnique({
       where: { slug, isVisible: true },
@@ -18,6 +21,7 @@ export const getSection = cache(async (slug: string) => {
 });
 
 export const getAllSections = cache(async ({ allImages = false }: { allImages?: boolean } = {}) => {
+  if (!hasDatabase) return [];
   try {
     return await prisma.section.findMany({
       where: { isVisible: true },
@@ -32,6 +36,7 @@ export const getAllSections = cache(async ({ allImages = false }: { allImages?: 
 });
 
 export const getSiteConfig = cache(async () => {
+  if (!hasDatabase) return {} as Record<string, string>;
   try {
     const configs = await prisma.siteConfig.findMany();
     return Object.fromEntries(configs.map((config: { key: string; value: string }) => [config.key, config.value])) as Record<
@@ -44,6 +49,7 @@ export const getSiteConfig = cache(async () => {
 });
 
 export const getAllSectionsAdmin = async () => {
+  if (!hasDatabase) return [];
   return prisma.section.findMany({
     orderBy: { order: "asc" },
     include: {
@@ -53,6 +59,7 @@ export const getAllSectionsAdmin = async () => {
 };
 
 export const getSectionAdmin = async (slug: string) => {
+  if (!hasDatabase) return null;
   return prisma.section.findUnique({
     where: { slug },
     include: {
@@ -67,6 +74,7 @@ export type PropertyData = Awaited<ReturnType<typeof getActiveProperties>>[numbe
 
 /** Top-level bookable properties and groups (no rooms). */
 export const getActiveProperties = cache(async () => {
+  if (!hasDatabase) return [];
   try {
     return await prisma.property.findMany({
       where: { isActive: true, parentId: null },
@@ -79,6 +87,7 @@ export const getActiveProperties = cache(async () => {
 
 /** All properties including inactive, for admin. */
 export const getAllPropertiesAdmin = async () => {
+  if (!hasDatabase) return [];
   return prisma.property.findMany({
     orderBy: [{ parentId: "asc" }, { order: "asc" }],
     include: {
@@ -88,6 +97,7 @@ export const getAllPropertiesAdmin = async () => {
 };
 
 export const getPropertyBySlug = cache(async (slug: string) => {
+  if (!hasDatabase) return null;
   try {
     return await prisma.property.findUnique({ where: { slug } });
   } catch {
@@ -97,6 +107,7 @@ export const getPropertyBySlug = cache(async (slug: string) => {
 
 /** Rooms belong to a group property (e.g., BnB rooms). */
 export const getPropertyRooms = cache(async (parentId: string) => {
+  if (!hasDatabase) return [];
   try {
     return await prisma.property.findMany({
       where: { parentId, isActive: true },
@@ -113,6 +124,7 @@ export const getPropertyRooms = cache(async (parentId: string) => {
  * Used to populate the per-property rooms page.
  */
 export const getPropertyRoomSections = cache(async (propertySlug: string) => {
+  if (!hasDatabase) return [];
   const EXCLUDED_SUFFIXES = ["-hero", "-about", "-location"];
   try {
     const sections = await prisma.section.findMany({
