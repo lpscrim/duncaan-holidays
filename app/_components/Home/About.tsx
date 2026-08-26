@@ -181,18 +181,18 @@ export default async function About({
         {(locationSection || locationImages.length > 0) && (
           <div className="space-y-4 py-0 xl:py-16">
             <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between">
-              <div className="w-full bg-foreground text-background mb-8 h-full rounded-md sm:mx-auto md:mb-12">
-                <h3 className="px-6 pt-11 pb-6 text-lg font-semibold tracking-wide sm:px-14 xl:text-xl">
+              <div className="w-full bg-foreground/90 text-background border border-accent/80 mb-8 h-full rounded-md sm:mx-auto md:mb-12">
+                <h3 className="px-6 pt-11 pb-6 text-lg  tracking-wide sm:px-14 xl:text-xl">
                   {locationSection?.title || "LOCATION"}
                 </h3>
-                <p className="px-8 pb-10 text-lg font-medium leading-relaxed sm:px-18 xl:text-xl">
+                <p className="px-8 pb-10 text-lg leading-relaxed sm:px-18 xl:text-xl ">
                   {locationSection?.description ||
                     "Add your location description in the admin panel."}
                 </p>
               
 
               <div className=" relative mx-auto px-4 py-2 md:px-16 md:py-8 overflow-hidden rounded-sm">
-                <div className="relative overflow-hidden rounded-sm aspect-video w-full">
+                <div className="relative overflow-hidden rounded-sm aspect-video w-full max-w-7xl mx-auto border-accent border">
                   <iframe
                     title={`${propertyName || "Property"} location map`}
                     src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
