@@ -203,7 +203,7 @@ export default async function About({
             <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between">
               <div className="w-full bg-foreground/90 text-background border border-accent/80 mb-8 h-full rounded-md sm:mx-auto md:mb-12">
                 <h3 className="px-6 pt-11 pb-6 text-lg  tracking-wide sm:px-14 xl:text-xl">
-                  {locationSection?.title || "LOCATION"}
+                  {locationSection?.title || "Where You'll be staying"}
                 </h3>
                 <p className="px-8 pb-10 text-lg leading-relaxed sm:px-18 xl:text-xl ">
                   {locationSection?.description ||
