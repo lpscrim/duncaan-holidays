@@ -15,6 +15,11 @@ const DEFAULT_HOST_FACTS = [
 
 const DEFAULT_HOST_DESCRIPTION = `Hi. Myself and husband Richard moved permanently to Skye after selling our business in York. We are very sociable, well travelled and love the outdoor life. We cycle and kayak together and do yoga and Richard loves to make home brew and cook. We are both vegan and enjoy the garden, and our dog Morris the lurcher.`;
 
+const DEFAULT_REVIEW_LINKS: Record<string, string> = {
+  "park-house": "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all",
+  "the-rest": "https://www.airbnb.co.uk/rooms/49795691/reviews?source_impression_id=p3_1787782783_P3-eCzwlGW_DGim7&review_page_entrypoint=show_all",
+};
+
 function ImagePlaceholder({ className = "" }: { className?: string }) {
   return (
     <div className={`bg-secondary/30 flex items-center justify-center ${className}`}>
@@ -57,6 +62,7 @@ export default async function About({
   const stats: { label: string; value: string }[] = metadata.stats ?? [];
   const hostFacts: string[] = hostMetadata.facts ?? DEFAULT_HOST_FACTS;
   const hostImage = hostImages[0];
+  const reviewLink = propertySlug ? DEFAULT_REVIEW_LINKS[propertySlug] ?? "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all" : "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all";
 
   return (
     <>
@@ -283,6 +289,28 @@ export default async function About({
                   <p className="text-lg leading-relaxed text-foreground/80">
                     {hostSection?.description || DEFAULT_HOST_DESCRIPTION}
                   </p>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <Button className="rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
+                      <Link
+                        href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
+                        className="text-foreground"
+                      >
+                        View rooms
+                      </Link>
+                    </Button>
+
+                    <Button className="rounded-sm border border-foreground/30 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
+                      <Link
+                        href={reviewLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground"
+                      >
+                        See our reviews on Airbnb
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
