@@ -6,6 +6,20 @@ import { getSection, getSiteConfig, type ImageData } from "@/lib/data";
 import { bookingEnabled } from "@/lib/features";
 import Reviews from "@/app/_components/Home/Reviews";
 
+const DEFAULT_HOST_FACTS = [
+  "Lives in Scotland, United Kingdom",
+  "Pets: Morris our lovely lurcher dog.",
+  "Business",
+  "Identity verified",
+];
+
+const DEFAULT_HOST_DESCRIPTION = `Hi. Myself and husband Richard moved permanently to Skye after selling our business in York. We are very sociable, well travelled and love the outdoor life. We cycle and kayak together and do yoga and Richard loves to make home brew and cook. We are both vegan and enjoy the garden, and our dog Morris the lurcher.`;
+
+const DEFAULT_REVIEW_LINKS: Record<string, string> = {
+  "park-house": "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all",
+  "the-rest": "https://www.airbnb.co.uk/rooms/49795691/reviews?source_impression_id=p3_1787782783_P3-eCzwlGW_DGim7&review_page_entrypoint=show_all",
+};
+
 function ImagePlaceholder({ className = "" }: { className?: string }) {
   return (
     <div className={`bg-secondary/30 flex items-center justify-center ${className}`}>
@@ -28,21 +42,27 @@ export default async function About({
   reviewsWidgetId?: string;
 }) {
   const prefix = propertySlug ? `${propertySlug}-` : "";
-  const [aboutSection, locationSection, config] = await Promise.all([
+  const [aboutSection, locationSection, hostSection, config] = await Promise.all([
     getSection(`${prefix}about`),
     getSection(`${prefix}location`),
+    getSection(`${prefix}host`),
     getSiteConfig(),
   ]);
 
   const aboutImages = aboutSection?.images ?? [];
   const locationImages = locationSection?.images ?? [];
+  const hostImages = hostSection?.images ?? [];
   const visibleLocationImages = locationImages.slice(0, 2);
   const mapLat = latitude ?? 57.5;
   const mapLng = longitude ?? -6.0;
   const mapQuery = `${mapLat},${mapLng}`;
 
   const metadata = (() => { try { return JSON.parse(aboutSection?.metadata ?? "{}"); } catch { return {}; } })();
+  const hostMetadata = (() => { try { return JSON.parse(hostSection?.metadata ?? "{}"); } catch { return {}; } })();
   const stats: { label: string; value: string }[] = metadata.stats ?? [];
+  const hostFacts: string[] = hostMetadata.facts ?? DEFAULT_HOST_FACTS;
+  const hostImage = hostImages[0];
+  const reviewLink = propertySlug ? DEFAULT_REVIEW_LINKS[propertySlug] ?? "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all" : "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all";
 
   return (
     <>
@@ -181,18 +201,18 @@ export default async function About({
         {(locationSection || locationImages.length > 0) && (
           <div className="space-y-4 py-0 xl:py-16">
             <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between">
-              <div className="w-full bg-foreground text-background mb-8 h-full rounded-md sm:mx-auto md:mb-12">
-                <h3 className="px-6 pt-11 pb-6 text-lg font-semibold tracking-wide sm:px-14 xl:text-xl">
+              <div className="w-full bg-foreground/90 text-background border border-accent/80 mb-8 h-full rounded-md sm:mx-auto md:mb-12">
+                <h3 className="px-6 pt-11 pb-6 text-lg  tracking-wide sm:px-14 xl:text-xl">
                   {locationSection?.title || "LOCATION"}
                 </h3>
-                <p className="px-8 pb-10 text-lg font-medium leading-relaxed sm:px-18 xl:text-xl">
+                <p className="px-8 pb-10 text-lg leading-relaxed sm:px-18 xl:text-xl ">
                   {locationSection?.description ||
                     "Add your location description in the admin panel."}
                 </p>
               
 
               <div className=" relative mx-auto px-4 py-2 md:px-16 md:py-8 overflow-hidden rounded-sm">
-                <div className="relative overflow-hidden rounded-sm aspect-video w-full">
+                <div className="relative overflow-hidden rounded-sm aspect-video w-full max-w-6xl mx-auto border-accent border">
                   <iframe
                     title={`${propertyName || "Property"} location map`}
                     src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
@@ -227,11 +247,81 @@ export default async function About({
           </div>
         )}
 
+        {(hostSection || hostImages.length > 0 || true) && (
+          <section className="container mx-auto px-4 py-8 lg:py-16">
+            <div className="rounded-[28px] border border-border bg-white/5 p-4 md:p-8 lg:p-10">
+              <div className="grid items-center gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-10">
+                <div className="bg-secondary/30 relative aspect-4/5 overflow-hidden rounded-2xl">
+                  {hostImage ? (
+                    <CldImage
+                      src={hostImage.publicId}
+                      alt={hostImage.alt || "Host portrait"}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 320px"
+                      className="h-full w-full object-cover"
+                      quality="auto"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-secondary/40 text-sm text-foreground/60">
+                      Host photo
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-5">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-foreground/70">
+                    Meet your host
+                  </p>
+                  <h3 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+                    {hostSection?.title || "About Fiona"}
+                  </h3>
+
+                  <ul className="grid gap-2 text-base text-foreground/90 md:grid-cols-2">
+                    {hostFacts.map((fact, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-foreground" />
+                        <span>{fact}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="text-lg leading-relaxed text-foreground/80">
+                    {hostSection?.description || DEFAULT_HOST_DESCRIPTION}
+                  </p>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <Button className="rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
+                      <Link
+                        href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
+                        className="text-foreground"
+                      >
+                        View rooms
+                      </Link>
+                    </Button>
+
+                    <Button className="rounded-sm border border-foreground/30 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
+                      <Link
+                        href={reviewLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground"
+                      >
+                        See our reviews on Airbnb
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
       </section>
 
       {propertyName && <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />}
 
-      <section id="book" className="container mx-auto px-4 sm:px-2">
+      <section id="book" className="container mx-auto px-4 sm:px-2 pb-16">
         <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 lg:my-32">
           <h2 className="text-foreground px-4 pb-2 text-lg font-semibold tracking-wide xl:text-xl">
             BOOKING
