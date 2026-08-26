@@ -195,11 +195,6 @@ async function main() {
   }
   console.log("  Sections seeded");
 
-  // ── Placeholder images (dev-only, real photos from the Airbnb listing) ─────
-  // Photos pulled from https://www.airbnb.co.uk/rooms/23992558.
-  // Replace with real uploads via admin as each property's own photos are ready.
-  // Airbnb's image CDN only serves a fixed set of im_w presets (multiples of
-  // 240) — any other width 404s — so we snap to the nearest valid preset.
   let airbnbUniqueCounter = 0;
   function airbnb(path: string, w: number) {
     const snapped = Math.max(240, Math.round(w / 240) * 240);
