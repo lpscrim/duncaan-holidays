@@ -173,7 +173,7 @@ export default async function About({
         {(locationSection || locationImages.length > 0) && (
           <div className="space-y-4 py-0 xl:py-16">
             <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between xl:grid-cols-2">
-              <div className="bg-foreground text-background mb-8 h-full max-w-4xl rounded-md sm:mx-auto md:mb-12">
+              <div className="bg-foreground text-background mb-8 h-full rounded-md sm:mx-auto md:mb-12">
                 <h3 className="px-6 pt-11 pb-6 text-lg font-semibold tracking-wide sm:px-14 xl:text-xl">
                   {locationSection?.title || "LOCATION"}
                 </h3>
