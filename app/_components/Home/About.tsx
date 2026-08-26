@@ -17,10 +17,14 @@ function ImagePlaceholder({ className = "" }: { className?: string }) {
 export default async function About({
   propertySlug,
   propertyName,
+  latitude,
+  longitude,
   reviewsWidgetId,
 }: {
   propertySlug?: string;
   propertyName?: string;
+  latitude?: number;
+  longitude?: number;
   reviewsWidgetId?: string;
 }) {
   const prefix = propertySlug ? `${propertySlug}-` : "";
@@ -32,6 +36,10 @@ export default async function About({
 
   const aboutImages = aboutSection?.images ?? [];
   const locationImages = locationSection?.images ?? [];
+  const visibleLocationImages = locationImages.slice(0, 2);
+  const mapLat = latitude ?? 57.5;
+  const mapLng = longitude ?? -6.0;
+  const mapQuery = `${mapLat},${mapLng}`;
 
   const metadata = (() => { try { return JSON.parse(aboutSection?.metadata ?? "{}"); } catch { return {}; } })();
   const stats: { label: string; value: string }[] = metadata.stats ?? [];
@@ -172,8 +180,8 @@ export default async function About({
         {/* Location section */}
         {(locationSection || locationImages.length > 0) && (
           <div className="space-y-4 py-0 xl:py-16">
-            <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between xl:grid-cols-2">
-              <div className="bg-foreground text-background mb-8 h-full max-w-5xl rounded-md sm:mx-auto md:mb-12">
+            <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between">
+              <div className="w-full bg-foreground text-background mb-8 h-full rounded-md sm:mx-auto md:mb-12">
                 <h3 className="px-6 pt-11 pb-6 text-lg font-semibold tracking-wide sm:px-14 xl:text-xl">
                   {locationSection?.title || "LOCATION"}
                 </h3>
@@ -181,57 +189,39 @@ export default async function About({
                   {locationSection?.description ||
                     "Add your location description in the admin panel."}
                 </p>
-              </div>
-              <div className="bg-secondary/30 relative mx-auto h-full w-full aspect-video justify-center overflow-hidden rounded-sm">
-                {locationImages[0] ? (
-                  <CldImage
-                    src={locationImages[0].publicId}
-                    alt={locationImages[0].alt || "Location photo"}
-                    fill
+              
+
+              <div className=" relative mx-auto px-16 py-8 overflow-hidden rounded-sm">
+                <div className="relative aspect-video w-full">
+                  <iframe
+                    title={`${propertyName || "Property"} location map`}
+                    src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
+                    className="h-full w-full border-0"
                     loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="h-full w-full object-cover"
-                    quality="auto"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
                   />
-                ) : <ImagePlaceholder className="h-full w-full absolute inset-0" />}
+                </div>
               </div>
             </div>
+            </div>
 
-            {/* Extra location images */}
-            {locationImages.length === 2 && (
-              <div className="space-y-4">
-                <div className="bg-secondary/30 relative aspect-video w-full overflow-hidden rounded-sm">
-                  <CldImage
-                    src={locationImages[1].publicId}
-                    alt={locationImages[1].alt || "Location photo"}
-                    fill
-                    loading="lazy"
-                    sizes="100vw"
-                    className="h-full w-full object-cover"
-                    quality="auto"
-                  />
-                  <div className="bg-background/5 absolute inset-0" />
-                </div>
-              </div>
-            )}
-            {locationImages.length >= 3 && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {locationImages.slice(1, 3).map((img: ImageData, i: number) => (
-                    <div key={i} className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm">
-                      <CldImage
-                        src={img.publicId}
-                        alt={img.alt || "Location photo"}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="h-full w-full object-cover"
-                        quality="auto"
-                      />
-                      <div className="bg-background/5 absolute inset-0" />
-                    </div>
-                  ))}
-                </div>
+            {visibleLocationImages.length > 0 && (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {visibleLocationImages.map((img: ImageData, i: number) => (
+                  <div key={i} className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm">
+                    <CldImage
+                      src={img.publicId}
+                      alt={img.alt || "Location photo"}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="h-full w-full object-cover"
+                      quality="auto"
+                    />
+                    <div className="bg-background/5 absolute inset-0" />
+                  </div>
+                ))}
               </div>
             )}
           </div>

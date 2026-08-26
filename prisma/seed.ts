@@ -76,6 +76,8 @@ async function main() {
       name: "Park House",
       type: "property",
       isActive: true,
+      latitude: 57.28014686143157,
+      longitude: -6.010487443914354,
       nightlyRate: 15000,
       minNights: 2,
       order: 0,
@@ -85,6 +87,8 @@ async function main() {
       name: "Park House",
       type: "property",
       isActive: true,
+      latitude: 57.28014686143157,
+      longitude: -6.010487443914354,
       nightlyRate: 15000, // £150/night default
       minNights: 2,
       order: 0,
@@ -95,12 +99,14 @@ async function main() {
   // The Rest
   const annex = await prisma.property.upsert({
     where: { slug: "the-rest" },
-    update: { name: "The Rest" },
+    update: { name: "The Rest", latitude: 57.313024448941064, longitude: -6.0993539066523 },
     create: {
       slug: "the-rest",
       name: "The Rest",
       type: "property",
       isActive: true,
+      latitude: 57.313024448941064,
+      longitude: -6.0993539066523,
       nightlyRate: 10000, // £100/night default
       minNights: 2,
       order: 1,
