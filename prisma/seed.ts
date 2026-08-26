@@ -34,7 +34,7 @@ async function main() {
     { key: "site_tagline", value: "Isle of Skye, Scotland" },
     { key: "contact_email", value: "" },
     { key: "contact_phone", value: "" },
-    { key: "meta_description", value: "Self-catering cottage, annex and B&B on the Isle of Skye." },
+    { key: "meta_description", value: "Rental properties on the Isle of Skye." },
   ];
   for (const cfg of siteConfigs) {
     await prisma.siteConfig.upsert({
