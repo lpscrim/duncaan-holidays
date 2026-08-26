@@ -1,5 +1,6 @@
 import { getSiteConfig } from "@/lib/data";
 import SiteConfigForm from "@/_components/Admin/SiteConfigForm";
+import PasswordChangeForm from "@/_components/Admin/PasswordChangeForm";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,7 @@ export default async function SiteConfigPage() {
       </p>
 
       <SiteConfigForm config={config} />
+      <PasswordChangeForm />
     </div>
   );
 }
