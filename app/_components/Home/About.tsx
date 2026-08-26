@@ -6,6 +6,15 @@ import { getSection, getSiteConfig, type ImageData } from "@/lib/data";
 import { bookingEnabled } from "@/lib/features";
 import Reviews from "@/app/_components/Home/Reviews";
 
+const DEFAULT_HOST_FACTS = [
+  "Lives in Scotland, United Kingdom",
+  "Pets: Morris our lovely lurcher dog.",
+  "Business",
+  "Identity verified",
+];
+
+const DEFAULT_HOST_DESCRIPTION = `Hi. Myself and husband Richard moved permanently to Skye after selling our business in York. We are very sociable, well travelled and love the outdoor life. We cycle and kayak together and do yoga and Richard loves to make home brew and cook. We are both vegan and enjoy the garden, and our dog Morris the lurcher.`;
+
 function ImagePlaceholder({ className = "" }: { className?: string }) {
   return (
     <div className={`bg-secondary/30 flex items-center justify-center ${className}`}>
@@ -28,21 +37,26 @@ export default async function About({
   reviewsWidgetId?: string;
 }) {
   const prefix = propertySlug ? `${propertySlug}-` : "";
-  const [aboutSection, locationSection, config] = await Promise.all([
+  const [aboutSection, locationSection, hostSection, config] = await Promise.all([
     getSection(`${prefix}about`),
     getSection(`${prefix}location`),
+    getSection(`${prefix}host`),
     getSiteConfig(),
   ]);
 
   const aboutImages = aboutSection?.images ?? [];
   const locationImages = locationSection?.images ?? [];
+  const hostImages = hostSection?.images ?? [];
   const visibleLocationImages = locationImages.slice(0, 2);
   const mapLat = latitude ?? 57.5;
   const mapLng = longitude ?? -6.0;
   const mapQuery = `${mapLat},${mapLng}`;
 
   const metadata = (() => { try { return JSON.parse(aboutSection?.metadata ?? "{}"); } catch { return {}; } })();
+  const hostMetadata = (() => { try { return JSON.parse(hostSection?.metadata ?? "{}"); } catch { return {}; } })();
   const stats: { label: string; value: string }[] = metadata.stats ?? [];
+  const hostFacts: string[] = hostMetadata.facts ?? DEFAULT_HOST_FACTS;
+  const hostImage = hostImages[0];
 
   return (
     <>
@@ -227,12 +241,14 @@ export default async function About({
           </div>
         )}
 
+       
+
       </section>
 
       {propertyName && <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />}
 
       <section id="book" className="container mx-auto px-4 sm:px-2">
-        <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 lg:my-32">
+        <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 ">
           <h2 className="text-foreground px-4 pb-2 text-lg font-semibold tracking-wide xl:text-xl">
             BOOKING
           </h2>
@@ -277,6 +293,53 @@ export default async function About({
           )}
         </div>
       </section>
+       {(hostSection || hostImages.length > 0 || true) && (
+          <section className="container mx-auto px-4 py-8 lg:py-16">
+            <div className="rounded-[28px] border border-border bg-white/5 p-4 md:p-8 lg:p-10">
+              <div className="grid items-center gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-10">
+                <div className="bg-secondary/30 relative aspect-4/5 overflow-hidden rounded-2xl">
+                  {hostImage ? (
+                    <CldImage
+                      src={hostImage.publicId}
+                      alt={hostImage.alt || "Host portrait"}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 320px"
+                      className="h-full w-full object-cover"
+                      quality="auto"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-secondary/40 text-sm text-foreground/60">
+                      Host photo
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-5">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-foreground/70">
+                    Meet your host
+                  </p>
+                  <h3 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+                    {hostSection?.title || "About Fiona"}
+                  </h3>
+
+                  <ul className="grid gap-2 text-base text-foreground/90 md:grid-cols-2">
+                    {hostFacts.map((fact, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-foreground" />
+                        <span>{fact}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="text-lg leading-relaxed text-foreground/80">
+                    {hostSection?.description || DEFAULT_HOST_DESCRIPTION}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
     </>
   );
 }

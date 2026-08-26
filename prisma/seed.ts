@@ -154,7 +154,7 @@ async function main() {
 
   // ── Placeholder sections for each property ─────────────────────────────────
   const propertySlugs = ["park-house", "the-rest", "bnb"];
-  const sectionTypes = ["hero", "about", "location"];
+  const sectionTypes = ["hero", "about", "location", "host"];
 
   for (const prop of propertySlugs) {
     const displayName = prop === "the-rest" ? "The Rest" : prop === "park-house" ? "Park House" : "Duncaan";
@@ -163,12 +163,28 @@ async function main() {
       const slug = `${prop}-${type}`;
       const existingSection = await prisma.section.findUnique({ where: { slug } });
       if (!existingSection) {
+        const title = type === "host" ? "About Fiona" : `${displayName} – ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+        const description = type === "host"
+          ? "Hi. Myself and husband Richard moved permanently to Skye after selling our business in York. We are very sociable, well travelled and love the outdoor life. We cycle and kayak together and do yoga and Richard loves to make home brew and cook. We are both vegan and enjoy the garden, and our dog Morris the lurcher."
+          : "";
         await prisma.section.create({
           data: {
             slug,
-            name: `${displayName} – ${type.charAt(0).toUpperCase() + type.slice(1)}`,
+            name: title,
+            title,
+            description,
             isVisible: true,
             order: i,
+            metadata: type === "host"
+              ? JSON.stringify({
+                  facts: [
+                    "Lives in Scotland, United Kingdom",
+                    "Pets: Morris our lovely lurcher dog.",
+                    "Business",
+                    "Identity verified",
+                  ],
+                })
+              : "{}",
           },
         });
       }
@@ -266,6 +282,10 @@ async function main() {
       ],
     },
     {
+      sectionSlug: "park-house-host",
+      images: [{ path: "miso/Hosting-49795691/original/8750aefc-7d5e-4bf1-a5de-50f80ca629aa.jpeg", width: 900, height: 1200, alt: "Fiona and Richard" }],
+    },
+    {
       sectionSlug: "the-rest-hero",
       images: [{ path: "miso/Hosting-49795691/original/d06b6074-a512-4754-afae-c71d31916532.jpeg", width: 1920, height: 1080, alt: "The Rest" }],
     },
@@ -287,6 +307,10 @@ async function main() {
         { path: "miso/Hosting-49795691/original/24093840-bde6-4dd6-88e6-a03838e403ab.jpeg", width: 1200, height: 800, alt: "Rural road" },
         { path: "hosting/Hosting-49795691/original/251b4106-022f-4e7a-930b-1c6cb482e5df.jpeg", width: 1200, height: 800, alt: "Nearby views" },
       ],
+    },
+    {
+      sectionSlug: "the-rest-host",
+      images: [{ path: "miso/Hosting-49795691/original/8750aefc-7d5e-4bf1-a5de-50f80ca629aa.jpeg", width: 900, height: 1200, alt: "Fiona and Richard" }],
     },
     {
       sectionSlug: "bnb-hero",
