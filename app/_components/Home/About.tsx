@@ -191,8 +191,8 @@ export default async function About({
                 </p>
               
 
-              <div className=" relative mx-auto px-16 py-8 overflow-hidden rounded-sm">
-                <div className="relative aspect-video w-full">
+              <div className=" relative mx-auto px-4 py-2 md:px-16 md:py-8 overflow-hidden rounded-sm">
+                <div className="relative overflow-hidden rounded-sm aspect-video w-full">
                   <iframe
                     title={`${propertyName || "Property"} location map`}
                     src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
