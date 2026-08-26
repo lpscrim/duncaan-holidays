@@ -360,9 +360,8 @@ async function main() {
     for (let i = 0; i < images.length; i++) {
       const { path, width, height, alt } = images[i];
       const url = airbnb(path, width);
-      const uniquePublicId = `${sectionSlug}-${i}-${path}-${width}x${height}`;
       await prisma.image.create({
-        data: { publicId: uniquePublicId, url, alt, width, height, resourceType: "image", order: i, sectionId: section.id },
+        data: { publicId: url, url, alt, width, height, resourceType: "image", order: i, sectionId: section.id },
       });
     }
   }
