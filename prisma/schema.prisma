@@ -33,6 +33,8 @@ model Property {
   isActive    Boolean   @default(true)
   /// JSON array of iCal URLs, e.g. ["https://airbnb.com/...ical", "https://booking.com/...ical"]
   icalUrls    String    @default("[]")
+  latitude    Float     @default(57.5)
+  longitude   Float     @default(-6.0)
   /// Nightly rate in pence (0 = use global default)
   nightlyRate Int       @default(0)
   /// Minimum nights (0 = use global default)

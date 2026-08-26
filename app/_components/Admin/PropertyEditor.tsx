@@ -10,6 +10,8 @@ interface Property {
   type: string;
   isActive: boolean;
   icalUrls: string;
+  latitude: number;
+  longitude: number;
   nightlyRate: number;
   minNights: number;
   reviewsWidgetId: string;
@@ -26,6 +28,8 @@ export default function PropertyEditor({ property }: { property: Property }) {
       return [];
     }
   });
+  const [latitude, setLatitude] = useState(String(property.latitude ?? 57.5));
+  const [longitude, setLongitude] = useState(String(property.longitude ?? -6.0));
   const [nightlyRatePounds, setNightlyRatePounds] = useState(
     property.nightlyRate > 0 ? String(Math.round(property.nightlyRate / 100)) : ""
   );
@@ -49,6 +53,8 @@ export default function PropertyEditor({ property }: { property: Property }) {
         name: name.trim(),
         isActive,
         icalUrls: validUrls,
+        latitude: parseFloat(latitude) || 57.5,
+        longitude: parseFloat(longitude) || -6.0,
         nightlyRate: nightlyRatePounds
           ? Math.round(parseFloat(nightlyRatePounds) * 100)
           : 0,
@@ -119,6 +125,35 @@ export default function PropertyEditor({ property }: { property: Property }) {
           <p className="text-xs text-subtle mt-1">Slug cannot be changed after creation.</p>
         </div>
       </div>
+
+      {/* Location */}
+      {!isGroup && (
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+          <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Location</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-muted mb-1">Latitude</label>
+              <input
+                type="number"
+                step="0.0001"
+                value={latitude}
+                onChange={(e) => setLatitude(e.target.value)}
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-muted mb-1">Longitude</label>
+              <input
+                type="number"
+                step="0.0001"
+                value={longitude}
+                onChange={(e) => setLongitude(e.target.value)}
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Pricing (only for bookable properties/rooms, not groups) */}
       {!isGroup && (
