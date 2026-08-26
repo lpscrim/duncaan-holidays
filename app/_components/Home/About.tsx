@@ -293,7 +293,7 @@ export default async function About({
 
       {propertyName && <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />}
 
-      <section id="book" className="container mx-auto px-4 sm:px-2">
+      <section id="book" className="container mx-auto px-4 sm:px-2 pb-16">
         <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-10 lg:my-32">
           <h2 className="text-foreground px-4 pb-2 text-lg font-semibold tracking-wide xl:text-xl">
             BOOKING
