@@ -17,6 +17,29 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("Seeding database…");
 
+  // Remove legacy content before reseeding to avoid stale cottage/annex records lingering.
+  await prisma.image.deleteMany({
+    where: {
+      section: {
+        is: {
+          slug: { startsWith: "cottage-" },
+        },
+      },
+    },
+  });
+  await prisma.image.deleteMany({
+    where: {
+      section: {
+        is: {
+          slug: { startsWith: "annex-" },
+        },
+      },
+    },
+  });
+  await prisma.section.deleteMany({ where: { slug: { startsWith: "cottage-" } } });
+  await prisma.section.deleteMany({ where: { slug: { startsWith: "annex-" } } });
+  await prisma.property.deleteMany({ where: { slug: { in: ["cottage", "annex"] } } });
+
   // ── Admin user ──────────────────────────────────────────────────────────────
   const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@example.com";
   const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "changeme";
@@ -327,7 +350,7 @@ async function main() {
     const section = await prisma.section.findUnique({ where: { slug: sectionSlug } });
     if (!section) continue;
     await prisma.image.deleteMany({
-      where: { sectionId: section.id, publicId: { startsWith: "https://" } },
+      where: { sectionId: section.id },
     });
   }
 
@@ -337,7 +360,7 @@ async function main() {
     for (let i = 0; i < images.length; i++) {
       const { path, width, height, alt } = images[i];
       const url = airbnb(path, width);
-      const uniquePublicId = `${sectionSlug}-${i}-${path}`;
+      const uniquePublicId = `${sectionSlug}-${i}-${path}-${width}x${height}`;
       await prisma.image.create({
         data: { publicId: uniquePublicId, url, alt, width, height, resourceType: "image", order: i, sectionId: section.id },
       });
