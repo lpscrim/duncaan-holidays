@@ -361,7 +361,7 @@ export default async function About({
         <div className="relative isolate overflow-hidden rounded-sm border border-border bg-secondary/30 shadow-[0_25px_80px_rgba(15,23,42,0.12)]">
           <div className="absolute inset-0">
             <Image
-              src={"/Sconser1.webp"}
+              src={"/sconser.webp"}
               alt={"Sconser view image"}
               fill
               loading="lazy"
