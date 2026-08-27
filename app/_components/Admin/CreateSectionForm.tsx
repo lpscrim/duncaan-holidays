@@ -80,7 +80,7 @@ export default function CreateSectionForm({ properties }: Props) {
             value={customSlug || autoSlug}
             onChange={(e) => setCustomSlug(e.target.value)}
             required
-            placeholder="e.g. cottage-bedroom-1"
+            placeholder="e.g. park-house-bedroom-1"
             className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
