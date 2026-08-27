@@ -122,7 +122,7 @@ export default async function About({
         {aboutImages.length > 0 && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm md:col-span-2 md:aspect-auto">
+              <div className="bg-secondary/30 relative aspect-3/2 overflow-hidden rounded-sm md:col-span-2 md:aspect-auto">
                 {aboutImages[0] ? (
                   <CldImage
                     src={aboutImages[0].publicId}
@@ -171,7 +171,7 @@ export default async function About({
                   </div>
                 )}
                 {aboutImages[3] && (
-                  <div className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm md:col-span-2 md:aspect-auto">
+                  <div className="bg-secondary/30 relative aspect-3/2 overflow-hidden rounded-sm md:col-span-2 md:aspect-auto">
                     <CldImage
                       src={aboutImages[3].publicId}
                       alt={aboutImages[3].alt || "Property photo"}
@@ -190,7 +190,7 @@ export default async function About({
             {aboutImages.length > 4 && (
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {aboutImages[4] && (
-                  <div className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm md:col-span-2 md:aspect-auto">
+                  <div className="bg-secondary/30 relative aspect-3/2 overflow-hidden rounded-sm md:col-span-2 md:aspect-auto">
                     <CldImage
                       src={aboutImages[4].publicId}
                       alt={aboutImages[4].alt || "Property photo"}

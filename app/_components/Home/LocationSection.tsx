@@ -44,7 +44,7 @@ export default function LocationSection({
             </div>
 
             <div className="relative mx-auto px-4 py-2 md:px-16 md:py-8 lg:p-0 overflow-hidden rounded-sm ">
-              <div className="relative overflow-hidden rounded-sm aspect-4/3 lg:aspect-video w-full max-w-6xl min-h-60 xl:min-h-95 mx-auto">
+              <div className="relative overflow-hidden rounded-sm aspect-4/3 lg:aspect-3/2 w-full max-w-6xl min-h-60 xl:min-h-95 mx-auto">
                 <iframe
                   title={`${propertyName || "Property"} location map`}
                   src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
@@ -64,7 +64,7 @@ export default function LocationSection({
           {visibleLocationImages.map((img: ImageData, i: number) => (
             <div
               key={i}
-              className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm"
+              className="bg-secondary/30 relative aspect-3/2 overflow-hidden rounded-sm"
             >
               <CldImage
                 src={img.publicId}

@@ -53,7 +53,7 @@ function ExtraImagesGrid({ images, wideFirst }: { images: { publicId: string; al
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {a && (
-        <div className={`relative aspect-video bg-secondary/30 rounded-sm overflow-hidden ${wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
+        <div className={`relative aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden ${wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
           <CldImage src={a.publicId} alt={a.alt || "Room photo"} fill loading="lazy"
             sizes={wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
             className="object-cover" quality="auto" />
@@ -61,7 +61,7 @@ function ExtraImagesGrid({ images, wideFirst }: { images: { publicId: string; al
         </div>
       )}
       {b && (
-        <div className={`relative aspect-video bg-secondary/30 rounded-sm overflow-hidden ${!wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
+        <div className={`relative aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden ${!wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
           <CldImage src={b.publicId} alt={b.alt || "Room photo"} fill loading="lazy"
             sizes={!wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
             className="object-cover" quality="auto" />
