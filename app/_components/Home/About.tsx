@@ -383,7 +383,7 @@ export default async function About({
             </div>
 
             <div className="lg:justify-self-end mx-8 sm:mx-0">
-              <div className="w-full max-w-md rounded-sm border border-white/20 bg-surface/95 p-5 shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm md:p-6">
+              <div className="hidden w-full max-w-xl rounded-sm border border-white/20 bg-surface/95 p-5 shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm md:p-6 lg:block">
                 <div className="mb-5 flex items-baseline justify-between gap-3">
                   <div>
                     <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-foreground/60">
@@ -395,75 +395,142 @@ export default async function About({
                   </div>
                 </div>
 
-                <div className="space-y-3">
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-foreground/60">
-                      Check in
-                    </span>
-                    <input
-                      type="date"
-                      className="w-full rounded-xl border border-border bg-secondary/40 px-3 py-3 text-sm text-foreground outline-none transition focus:border-foreground/30"
-                    />
-                  </label>
+                <form className="space-y-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="block text-sm text-foreground/80">
+                      <span className="mb-2 block font-medium">First name</span>
+                      <input
+                        type="text"
+                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        placeholder="First name"
+                      />
+                    </label>
 
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-foreground/60">
-                      Check out
-                    </span>
-                    <input
-                      type="date"
-                      className="w-full rounded-xl border border-border bg-secondary/40 px-3 py-3 text-sm text-foreground outline-none transition focus:border-foreground/30"
-                    />
-                  </label>
+                    <label className="block text-sm text-foreground/80">
+                      <span className="mb-2 block font-medium">Last name</span>
+                      <input
+                        type="text"
+                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        placeholder="Last name"
+                      />
+                    </label>
+                  </div>
 
-                  <label className="block">
-                    <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-foreground/60">
-                      Guests
-                    </span>
-                    <select className="w-full rounded-xl border border-border bg-secondary/40 px-3 py-3 text-sm text-foreground outline-none transition focus:border-foreground/30">
-                      <option>2 guests</option>
-                      <option>3 guests</option>
-                      <option>4 guests</option>
-                      <option>5 guests</option>
-                    </select>
+                  <div className="rounded-md border border-border bg-secondary/20 p-3">
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+ 
+                      <label className="block text-sm text-foreground/80">
+                        <span className="mb-2 block font-medium">Check-in</span>
+                        <input
+                          type="date"
+                          className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        />
+                      </label>
+
+                      <label className="block text-sm text-foreground/80">
+                        <span className="mb-2 block font-medium">Check-out</span>
+                        <input
+                          type="date"
+                          className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        />
+                      </label>
+
+                      <label className="block text-sm text-foreground/80 sm:col-span-2">
+                        <span className="mb-2 block font-medium">Guests</span>
+                          {propertyName === 'The Rest' ? 
+                          <select className="w-full rounded-md border border-border bg-secondary/40 px-2 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30">
+
+                            <option>1 guest</option>
+                            <option>2 guests</option>
+                          </select>
+                          :  
+                          <select className="w-full rounded-md border border-border bg-secondary/40 px-2 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30">
+                            <option>1 guest</option>
+                            <option>2 guests</option>
+                            <option>3 guests</option>
+                            <option>4 guests</option>
+                            <option>5 guests</option>
+                            <option>6 guests</option>
+                          </select> 
+                        } 
+                          
+                        
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="block text-sm text-foreground/80">
+                      <span className="mb-2 block font-medium">Email</span>
+                      <input
+                        type="email"
+                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        placeholder="Email"
+                      />
+                    </label>
+
+                    <label className="block text-sm text-foreground/80">
+                      <span className="mb-2 block font-medium">Phone number</span>
+                      <input
+                        type="tel"
+                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        placeholder="UK"
+                      />
+                    </label>
+                  </div>
+
+                  <label className="block text-sm text-foreground/80">
+                    <span className="mb-2 block font-medium">Message</span>
+                    <textarea
+                      rows={4}
+                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                      placeholder="Message"
+                    />
                   </label>
 
                   <div className="pt-2">
-                    {bookingEnabled ? (
-                      <Button className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
-                        <Link
-                          href={propertySlug ? `/${propertySlug}/book` : "/book"}
-                          aria-label="Book Now"
-                          className="block w-full text-center text-foreground"
-                        >
-                          Check availability
-                        </Link>
-                      </Button>
-                    ) : (
-                      <ContactButton
-                        aria-label="Book Now"
-                        className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground"
-                        contactPhone={config.contact_phone}
-                        propertyName={propertyName}
-                      >
-                        Check availability
-                      </ContactButton>
-                    )}
+                    <button
+                      type="submit"
+                      className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+                    >
+                      Send
+                    </button>
                   </div>
+                </form>
+              </div>
+
+              <div className="w-full max-w-sm  lg:max-w-md rounded-sm mx-auto lg:mx-0 lg:border border-white/20 lg:bg-surface/95 p-5 shadow-[0_30px_80px_rgba(15,23,42,0.25)] lg:backdrop-blur-sm lg:p-6 lg:hidden">
+                <div className="mb-4 hidden lg:block ">
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-foreground/60">
+                    {propertyName || "Property"}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+                    Book your stay
+                  </h3>
                 </div>
 
-                {config.booking_url && (
-                  <p className="mt-5 border-t border-border pt-4 text-center text-sm text-foreground/70">
-                    Or book directly at{" "}
+                {bookingEnabled ? (
+                  <div className="flex justify-center">
                     <Link
-                      href={config.booking_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-foreground underline-offset-4 hover:underline"
+                      href={propertySlug ? `/${propertySlug}/book` : "/book"}
+                      aria-label="Book Now"
+                      className="block w-full max-w-sm rounded-sm bg-primary px-5 py-3 text-center text-sm font-semibold uppercase tracking-wide text-foreground"
                     >
-                      {config.booking_platform || "our booking page"}
+                      Book now
                     </Link>
-                  </p>
+                  </div>
+                ) : (
+                  <div className="flex justify-center">
+                    <ContactButton
+                      aria-label="Book Now"
+                      className="w-full max-w-sm rounded-sm bg-primary px-8 text-center py-4 text-sm font-semibold uppercase tracking-wide text-foreground"
+                      contactPhone={config.contact_phone}
+                      propertyName={propertyName}
+                    >
+                      Book now
+                    </ContactButton>
+                  </div>
                 )}
               </div>
             </div>
