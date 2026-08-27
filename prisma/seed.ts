@@ -178,10 +178,9 @@ async function main() {
             metadata: type === "host"
               ? JSON.stringify({
                   facts: [
-                    "Lives in Scotland, United Kingdom",
-                    "Pets: Morris our lovely lurcher dog.",
-                    "Business",
-                    "Identity verified",
+                    "Lives in Sconser, Isle of Skye",
+  "Pets: Morris our lovely lurcher dog.",
+  "Hosting for 10 years",
                   ],
                 })
               : "{}",
