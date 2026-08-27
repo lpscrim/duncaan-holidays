@@ -8,10 +8,9 @@ import Reviews from "@/app/_components/Home/Reviews";
 import Image from "next/image";
 
 const DEFAULT_HOST_FACTS = [
-  "Lives in Scotland, United Kingdom",
+  "Lives in Sconser, Isle of Skye",
   "Pets: Morris our lovely lurcher dog.",
-  "Business",
-  "Identity verified",
+  "Hosting for 10 years",
 ];
 
 const DEFAULT_HOST_DESCRIPTION = `Hi. Myself and husband Richard moved permanently to Skye after selling our business in York. We are very sociable, well travelled and love the outdoor life. We cycle and kayak together and do yoga and Richard loves to make home brew and cook. We are both vegan and enjoy the garden, and our dog Morris the lurcher.`;
