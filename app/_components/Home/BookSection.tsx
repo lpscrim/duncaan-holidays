@@ -184,7 +184,7 @@ export default function BookSection({
                   <ContactButton
                     aria-label="Book Now"
                     className="w-full max-w-sm rounded-sm bg-primary px-8 text-center py-4 text-md font-semibold shadow-sm uppercase tracking-wide text-foreground"
-                    contactPhone={contactPhone}
+                    contactPhone={contactPhone ?? undefined}
                     propertyName={propertyName}
                   >
                     Book now
