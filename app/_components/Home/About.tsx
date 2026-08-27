@@ -357,7 +357,7 @@ export default async function About({
         <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />
       )}
 
-      <section id="book" className="container mx-auto px-4 py-8 xl:py-16">
+      <section id="book" className="container mx-auto py-8 xl:py-16">
         <div className="relative isolate overflow-hidden rounded-sm border border-border bg-secondary/30 shadow-[0_25px_80px_rgba(15,23,42,0.12)]">
           <div className="absolute inset-0">
             <Image
@@ -503,7 +503,7 @@ export default async function About({
                 </form>
               </div>
 
-              <div className="w-full max-w-sm  lg:max-w-md rounded-sm mx-auto lg:mx-0 lg:border border-white/20 lg:bg-surface/95 p-5 shadow-[0_30px_80px_rgba(15,23,42,0.25)] lg:backdrop-blur-sm lg:p-6 lg:hidden">
+              <div className="w-full max-w-sm  lg:max-w-md rounded-sm mx-auto lg:mx-0 lg:border border-white/20 lg:bg-surface/95 p-5 lg:shadow-[0_30px_80px_rgba(15,23,42,0.25)] lg:backdrop-blur-sm lg:p-6 lg:hidden">
                 <div className="mb-4 hidden lg:block ">
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-foreground/60">
                     {propertyName || "Property"}
@@ -514,7 +514,7 @@ export default async function About({
                 </div>
 
                 {bookingEnabled ? (
-                  <div className="flex justify-center">
+                  <div className="flex justify-center ">
                     <Link
                       href={propertySlug ? `/${propertySlug}/book` : "/book"}
                       aria-label="Book Now"
@@ -527,7 +527,7 @@ export default async function About({
                   <div className="flex justify-center">
                     <ContactButton
                       aria-label="Book Now"
-                      className="w-full max-w-sm rounded-sm bg-primary px-8 text-center py-4 text-sm font-semibold uppercase tracking-wide text-foreground"
+                      className="w-full max-w-sm rounded-sm bg-primary px-8 text-center py-4 text-md font-semibold shadow-sm uppercase tracking-wide text-foreground"
                       contactPhone={config.contact_phone}
                       propertyName={propertyName}
                     >
