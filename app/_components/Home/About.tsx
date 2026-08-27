@@ -232,25 +232,29 @@ export default async function About({
       {(locationSection || locationImages.length > 0) && (
         <section id="location" className="container mx-auto space-y-4 py-8 xl:py-16">
             <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between">
-              <div className="w-full bg-foreground/90 text-background border border-accent/80 mb-8 h-full rounded-sm sm:mx-auto md:mb-12">
-                <h3 className="px-6 pt-11 pb-6 text-lg  tracking-wide sm:px-14 xl:text-xl">
-                  {locationSection?.title || "Where You'll be staying"}
-                </h3>
-                <p className="px-8 pb-10 text-lg leading-relaxed sm:px-18 xl:text-xl ">
-                  {locationSection?.description ||
-                    "Add your location description in the admin panel."}
-                </p>
+              <div className="w-full bg-foreground/95 text-background h-full rounded-sm sm:mx-auto ">
+                <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-10 ">
+                  <div>
+                    <h3 className="px-6 pt-11 pb-6 text-lg tracking-wide sm:px-14 lg:px-0 lg:pt-0 xl:text-xl">
+                      {locationSection?.title || "Where You'll be staying"}
+                    </h3>
+                    <p className="px-8 pb-10 text-lg leading-relaxed sm:px-18 lg:px-0 lg:pb-0 xl:text-xl">
+                      {locationSection?.description ||
+                        "Add your location description in the admin panel."}
+                    </p>
+                  </div>
 
-                <div className=" relative mx-auto px-4 py-2 md:px-16 md:py-8 overflow-hidden rounded-sm">
-                  <div className="relative overflow-hidden rounded-sm aspect-video w-full max-w-6xl mx-auto border-accent border">
-                    <iframe
-                      title={`${propertyName || "Property"} location map`}
-                      src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
-                      className="h-full w-full border-0"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      allowFullScreen
-                    />
+                  <div className="relative mx-auto px-4 py-2 md:px-16 md:py-8 lg:p-0 overflow-hidden rounded-sm ">
+                    <div className="relative overflow-hidden rounded-sm aspect-video w-full max-w-6xl min-h-95 mx-auto">
+                      <iframe
+                        title={`${propertyName || "Property"} location map`}
+                        src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
+                        className="h-full w-full border-0"
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -368,7 +372,7 @@ export default async function About({
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/60 to-foreground/30" />
 
-          <div className="relative z-10 grid min-h-[75svh] items-center gap-8 px-5 py-8 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-12">
+          <div className="relative z-10 grid min-h-[75svh] items-center gap-8 px-5 py-8 lg:py-16 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-12">
             <div className="max-w-xl text-background">
               <p className="mb-4 inline-flex  px-3 py-1 text-xs font-semibold uppercase tracking-[0.5em] text-background/80 backdrop-blur-sm">
                 Booking
