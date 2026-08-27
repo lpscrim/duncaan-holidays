@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-const GENERAL_SLUGS = ["hero", "about", "location", "reviews"];
+const HOMEPAGE_SUFFIXES = ["-hero", "-about", "-location", "-host"];
 
 type SectionAdminRow = Awaited<ReturnType<typeof getAllSectionsAdmin>>[number];
 type PropertyRow = Awaited<ReturnType<typeof getActiveProperties>>[number];
@@ -20,15 +20,20 @@ export default async function AdminSectionsPage() {
     getActiveProperties(),
   ]);
 
-  const generalSections = allSections.filter((s: SectionAdminRow) => GENERAL_SLUGS.includes(s.slug));
-  const propertySections = properties.map((property: PropertyRow) => ({
-    property,
-    sections: allSections.filter((s: SectionAdminRow) => s.slug.startsWith(`${property.slug}-`)),
-  }));
+  const propertySections = properties.map((property: PropertyRow) => {
+    const sections = allSections.filter((s: SectionAdminRow) => s.slug.startsWith(`${property.slug}-`));
+    return {
+      property,
+      homepageSections: sections.filter((s: SectionAdminRow) =>
+        HOMEPAGE_SUFFIXES.some((suffix) => s.slug.endsWith(suffix))
+      ),
+      roomSections: sections.filter(
+        (s: SectionAdminRow) => !HOMEPAGE_SUFFIXES.some((suffix) => s.slug.endsWith(suffix))
+      ),
+    };
+  });
   const uncategorised = allSections.filter(
-    (s: SectionAdminRow) =>
-      !GENERAL_SLUGS.includes(s.slug) &&
-      !properties.some((p: PropertyRow) => s.slug.startsWith(`${p.slug}-`))
+    (s: SectionAdminRow) => !properties.some((p: PropertyRow) => s.slug.startsWith(`${p.slug}-`))
   );
 
   return (
@@ -41,39 +46,17 @@ export default async function AdminSectionsPage() {
         <CreateSectionForm properties={properties.map((p) => ({ slug: p.slug, name: p.name }))} />
       </div>
 
-      {/* General sections */}
-      <div>
-        <h2 className="text-lg font-semibold text-strong mb-4 pb-2 border-b border-soft">
-          General
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {generalSections.map((section: SectionAdminRow) => (
-            <SectionCard
-              key={section.id}
-              section={{
-                ...section,
-                images: section.images.map((img: SectionAdminRow["images"][number]): SectionImage => ({
-                  publicId: img.publicId,
-                  alt: img.alt,
-                })),
-              }}
-            />
-          ))}
-          {generalSections.length === 0 && (
-            <p className="text-sm text-subtle italic col-span-3">No general sections yet.</p>
-          )}
-        </div>
-      </div>
-
       {/* Per-property sections */}
-      {propertySections.map(({ property, sections }) => (
+      {propertySections.map(({ property, homepageSections, roomSections }) => (
         <div key={property.id}>
           <h2 className="text-lg font-semibold text-strong mb-4 pb-2 border-b border-soft">
             {property.name}
             <span className="ml-2 text-sm font-normal text-subtle">/{property.slug}-*</span>
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sections.map((section: SectionAdminRow) => (
+
+          <h3 className="text-sm font-semibold text-muted mb-3">Homepage</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+            {homepageSections.map((section: SectionAdminRow) => (
               <SectionCard
                 key={section.id}
                 section={{
@@ -85,7 +68,26 @@ export default async function AdminSectionsPage() {
                 }}
               />
             ))}
-            {sections.length === 0 && (
+            {homepageSections.length === 0 && (
+              <p className="text-sm text-subtle italic col-span-3">No homepage sections yet.</p>
+            )}
+          </div>
+
+          <h3 className="text-sm font-semibold text-muted mb-3">Rooms</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {roomSections.map((section: SectionAdminRow) => (
+              <SectionCard
+                key={section.id}
+                section={{
+                  ...section,
+                  images: section.images.map((img: SectionAdminRow["images"][number]): SectionImage => ({
+                    publicId: img.publicId,
+                    alt: img.alt,
+                  })),
+                }}
+              />
+            ))}
+            {roomSections.length === 0 && (
               <p className="text-sm text-subtle italic">
                 No sections yet. Create one with slug <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-bedroom-1</code>, <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-kitchen</code>, etc.
               </p>
