@@ -9,14 +9,11 @@ interface Props {
 
 export default function CreateSectionForm({ properties }: Props) {
   const [open, setOpen] = useState(false);
-  const [selectedProperty, setSelectedProperty] = useState<string>("general");
+  const [selectedProperty, setSelectedProperty] = useState<string>(properties[0]?.slug ?? "");
   const [name, setName] = useState("");
   const [customSlug, setCustomSlug] = useState("");
 
-  const autoSlug =
-    selectedProperty === "general"
-      ? name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")
-      : `${selectedProperty}-${name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}`;
+  const autoSlug = `${selectedProperty}-${name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}`;
 
   const slug = customSlug || autoSlug;
 
@@ -41,7 +38,7 @@ export default function CreateSectionForm({ properties }: Props) {
           setOpen(false);
           setName("");
           setCustomSlug("");
-          setSelectedProperty("general");
+          setSelectedProperty(properties[0]?.slug ?? "");
         }}
         className="space-y-3"
       >
@@ -52,7 +49,6 @@ export default function CreateSectionForm({ properties }: Props) {
             onChange={(e) => { setSelectedProperty(e.target.value); setCustomSlug(""); }}
             className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           >
-            <option value="general">General (hero, about, etc.)</option>
             {properties.map((p) => (
               <option key={p.slug} value={p.slug}>{p.name}</option>
             ))}
@@ -80,7 +76,7 @@ export default function CreateSectionForm({ properties }: Props) {
             value={customSlug || autoSlug}
             onChange={(e) => setCustomSlug(e.target.value)}
             required
-            placeholder="e.g. cottage-bedroom-1"
+            placeholder="e.g. park-house-bedroom-1"
             className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>

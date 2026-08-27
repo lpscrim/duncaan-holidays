@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 const PENDING_TTL_MINUTES = 30;
 
 /**
- * GET /api/bookings/blocked-dates?property=cottage
+ * GET /api/bookings/blocked-dates?property=park-house
  *
  * Legacy endpoint kept for backward compatibility.
  * Prefer /api/bookings/[propertySlug]/blocked-dates for new code.

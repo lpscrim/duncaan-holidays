@@ -70,7 +70,7 @@ async function main() {
 
   // ── Properties ──────────────────────────────────────────────────────────────
   // Park House
-  const cottage = await prisma.property.upsert({
+  const parkHouse = await prisma.property.upsert({
     where: { slug: "park-house" },
     update: {
       name: "Park House",
@@ -94,10 +94,10 @@ async function main() {
       order: 0,
     },
   });
-  console.log(`  Property: ${cottage.name}`);
+  console.log(`  Property: ${parkHouse.name}`);
 
   // The Rest
-  const annex = await prisma.property.upsert({
+  const theRest = await prisma.property.upsert({
     where: { slug: "the-rest" },
     update: { name: "The Rest", latitude: 57.313024448941064, longitude: -6.0993539066523 },
     create: {
@@ -112,7 +112,7 @@ async function main() {
       order: 1,
     },
   });
-  console.log(`  Property: ${annex.name}`);
+  console.log(`  Property: ${theRest.name}`);
 
   // BnB group (toggled off until they're ready)
   const bnb = await prisma.property.upsert({
@@ -178,10 +178,9 @@ async function main() {
             metadata: type === "host"
               ? JSON.stringify({
                   facts: [
-                    "Lives in Scotland, United Kingdom",
-                    "Pets: Morris our lovely lurcher dog.",
-                    "Business",
-                    "Identity verified",
+                    "Lives in Sconser, Isle of Skye",
+  "Pets: Morris our lovely lurcher dog.",
+  "Hosting for 10 years",
                   ],
                 })
               : "{}",
@@ -223,8 +222,8 @@ async function main() {
     for (const room of roomDefs) {
       const slug = `${prop}-${room.key}`;
       const name = `${displayName} – ${room.name}`;
-      // Rooms appear after hero/about/location in the page flow, so offset their order.
-      const order = 3 + room.order;
+      // Rooms appear after hero/about/location/host in the page flow, so offset their order.
+      const order = 4 + room.order;
       await prisma.section.upsert({
         where: { slug },
         update: { name, order },
@@ -323,9 +322,9 @@ async function main() {
         { path: "miso/Hosting-49795691/original/67f76a5d-4c82-4d56-85a7-bea5410c2437.jpeg", width: 800, height: 1067, alt: "B&B guest room" },
       ],
     },
-    // Cottage rooms
+    // Park House rooms
     {
-      sectionSlug: "cottage-master-bedroom",
+      sectionSlug: "park-house-master-bedroom",
       images: [
         { path: "miso/Hosting-49795691/original/55fa23c4-340b-4397-8a18-4de75bdc7838.jpeg", width: 1200, height: 800, alt: "Master bedroom" },
         { path: "miso/Hosting-49795691/original/963bdbfb-bf1e-4a0b-a7f5-6dd086cacea2.jpeg", width: 800, height: 1067, alt: "Bedroom detail" },
@@ -333,7 +332,7 @@ async function main() {
       ],
     },
     {
-      sectionSlug: "cottage-bathroom",
+      sectionSlug: "park-house-bathroom",
       images: [
         { path: "hosting/Hosting-49795691/original/58fb3993-470c-4f42-b8b9-be87f58465e1.jpeg", width: 1200, height: 800, alt: "Bathroom" },
         { path: "hosting/Hosting-49795691/original/251b4106-022f-4e7a-930b-1c6cb482e5df.jpeg", width: 800, height: 1067, alt: "Bath" },
@@ -341,16 +340,16 @@ async function main() {
       ],
     },
     {
-      sectionSlug: "cottage-kitchen",
+      sectionSlug: "park-house-kitchen",
       images: [
         { path: "miso/Hosting-49795691/original/5e2bd51e-530f-4ed2-9f50-00348920c549.jpeg", width: 1200, height: 800, alt: "Kitchen" },
         { path: "miso/Hosting-49795691/original/90be4ce1-7567-49f0-b6ae-0036af0e0e67.jpeg", width: 800, height: 600, alt: "Kitchen worktop" },
         { path: "hosting/Hosting-49795691/original/0fdb8f87-372d-4887-85df-77572e1ca3bc.jpeg", width: 1200, height: 800, alt: "Kitchen island" },
       ],
     },
-    // Annex rooms — same photos, different dimensions to keep publicId unique
+    // The Rest rooms — same photos, different dimensions to keep publicId unique
     {
-      sectionSlug: "annex-master-bedroom",
+      sectionSlug: "the-rest-master-bedroom",
       images: [
         { path: "miso/Hosting-49795691/original/fe464e52-353f-4b20-b7f1-7c82346bfcab.jpeg", width: 1100, height: 734, alt: "Master bedroom" },
         { path: "miso/Hosting-49795691/original/f3efc3cc-9617-4d61-84b9-2b2d839019ee.jpeg", width: 750, height: 1000, alt: "Bedroom detail" },
@@ -358,7 +357,7 @@ async function main() {
       ],
     },
     {
-      sectionSlug: "annex-bathroom",
+      sectionSlug: "the-rest-bathroom",
       images: [
         { path: "miso/Hosting-49795691/original/927ef3e3-7eca-4cd8-88b5-eb76e5b852a8.jpeg", width: 1100, height: 734, alt: "Bathroom" },
         { path: "miso/Hosting-49795691/original/d06b6074-a512-4754-afae-c71d31916532.jpeg", width: 750, height: 1000, alt: "Bath" },
@@ -366,7 +365,7 @@ async function main() {
       ],
     },
     {
-      sectionSlug: "annex-kitchen",
+      sectionSlug: "the-rest-kitchen",
       images: [
         { path: "miso/Hosting-49795691/original/b4d993c8-beeb-460f-9727-902243c41d7c.jpeg", width: 1100, height: 734, alt: "Kitchen" },
         { path: "miso/Hosting-49795691/original/6b4b918f-71bf-4289-b085-486a0c53648f.jpeg", width: 750, height: 560, alt: "Kitchen worktop" },
