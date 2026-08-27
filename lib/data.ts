@@ -120,12 +120,12 @@ export const getPropertyRooms = cache(async (parentId: string) => {
 
 /**
  * Returns all visible sections whose slug starts with `{propertySlug}-`
- * but are not the hero/about/location sections (those are homepage sections).
+ * but are not the hero/about/location/host sections (those are homepage sections).
  * Used to populate the per-property rooms page.
  */
 export const getPropertyRoomSections = cache(async (propertySlug: string) => {
   if (!hasDatabase) return [];
-  const EXCLUDED_SUFFIXES = ["-hero", "-about", "-location"];
+  const EXCLUDED_SUFFIXES = ["-hero", "-about", "-location", "-host"];
   try {
     const sections = await prisma.section.findMany({
       where: {
