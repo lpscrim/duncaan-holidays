@@ -232,7 +232,7 @@ export default async function About({
       {(locationSection || locationImages.length > 0) && (
         <section id="location" className="container mx-auto space-y-4 py-8 xl:py-16">
             <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between">
-              <div className="w-full bg-foreground/90 text-background border border-accent/80 mb-8 h-full rounded-md sm:mx-auto md:mb-12">
+              <div className="w-full bg-foreground/90 text-background border border-accent/80 mb-8 h-full rounded-sm sm:mx-auto md:mb-12">
                 <h3 className="px-6 pt-11 pb-6 text-lg  tracking-wide sm:px-14 xl:text-xl">
                   {locationSection?.title || "Where You'll be staying"}
                 </h3>
@@ -354,60 +354,120 @@ export default async function About({
         <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />
       )}
 
-      <section id="book" className="container mx-auto py-8 xl:py-16">
-        <div className="bg-secondary/30 relative aspect-video overflow-hidden rounded-sm ">
-          <Image
-            src={"/Sconser.webp"}
-            alt={"Sconser view image"}
-            fill
-            loading="lazy"
-            sizes="(max-width: 1024px) 100vw, 320px"
-            className="h-auto w-full object-cover"
-          />
-        </div>
-        <div className="mx-auto my-16 max-w-3xl space-y-4 rounded-md border bg-surface px-4 py-12 lg:my-32">
-          <h2 className="text-foreground px-4 py-4 text-lg font-semibold tracking-wide xl:text-xl">
-            BOOKING
-          </h2>
-          <p className="text-foreground px-6 text-lg font-medium leading-relaxed xl:text-xl">
-            {config.booking_description ||
-              "Contact us to check availability and make a booking. We look forward to welcoming you."}
-          </p>
-          <div className="mx-auto mt-12 mb-8 flex w-full justify-center">
-            {bookingEnabled ? (
-              <Button>
-                <Link
-                  href={propertySlug ? `/${propertySlug}/book` : "/book"}
-                  aria-label="Book Now"
-                  className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
-                >
-                  BOOK NOW
-                </Link>
-              </Button>
-            ) : (
-              <ContactButton
-                aria-label="Book Now"
-                className="text-foreground bg-primary rounded-sm px-6 py-3 font-semibold transition-all duration-500"
-                contactPhone={config.contact_phone}
-                propertyName={propertyName}
-              >
-                BOOK NOW
-              </ContactButton>
-            )}
+      <section id="book" className="container mx-auto px-4 py-8 xl:py-16">
+        <div className="relative isolate overflow-hidden rounded-sm border border-border bg-secondary/30 shadow-[0_25px_80px_rgba(15,23,42,0.12)]">
+          <div className="absolute inset-0">
+            <Image
+              src={"/Sconser.webp"}
+              alt={"Sconser view image"}
+              fill
+              loading="lazy"
+              sizes="(max-width: 1024px) 100vw, 1200px"
+              className="h-full w-full object-cover"
+            />
           </div>
-          {config.booking_url && (
-            <p className="text-foreground/60 px-6 text-center text-sm">
-              Or book directly at{" "}
-              <Link
-                href={config.booking_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline transition-colors hover:text-foreground"
-              >
-                {config.booking_platform || "our booking page"}
-              </Link>
-            </p>
-          )}
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/60 to-foreground/30" />
+
+          <div className="relative z-10 grid min-h-[75svh] items-center gap-8 px-5 py-8 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-12">
+            <div className="max-w-xl text-background">
+              <p className="mb-4 inline-flex  px-3 py-1 text-xs font-semibold uppercase tracking-[0.5em] text-background/80 backdrop-blur-sm">
+                Booking
+              </p>
+              <h2 className="text-4xl font-bold tracking-tight md:text-5xl xl:text-6xl">
+                {propertyName || "Stay with us"}
+              </h2>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-background/80 md:text-lg">
+                {config.booking_description ||
+                  "Contact us to check availability and make a booking. We look forward to welcoming you."}
+              </p>
+            </div>
+
+            <div className="lg:justify-self-end mx-8 sm:mx-0">
+              <div className="w-full max-w-md rounded-sm border border-white/20 bg-surface/95 p-5 shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm md:p-6">
+                <div className="mb-5 flex items-baseline justify-between gap-3">
+                  <div>
+                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-foreground/60">
+                      {propertyName || "Property"}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+                      Book your stay
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-foreground/60">
+                      Check in
+                    </span>
+                    <input
+                      type="date"
+                      className="w-full rounded-xl border border-border bg-secondary/40 px-3 py-3 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-foreground/60">
+                      Check out
+                    </span>
+                    <input
+                      type="date"
+                      className="w-full rounded-xl border border-border bg-secondary/40 px-3 py-3 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-medium uppercase tracking-[0.2em] text-foreground/60">
+                      Guests
+                    </span>
+                    <select className="w-full rounded-xl border border-border bg-secondary/40 px-3 py-3 text-sm text-foreground outline-none transition focus:border-foreground/30">
+                      <option>2 guests</option>
+                      <option>3 guests</option>
+                      <option>4 guests</option>
+                      <option>5 guests</option>
+                    </select>
+                  </label>
+
+                  <div className="pt-2">
+                    {bookingEnabled ? (
+                      <Button className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
+                        <Link
+                          href={propertySlug ? `/${propertySlug}/book` : "/book"}
+                          aria-label="Book Now"
+                          className="block w-full text-center text-foreground"
+                        >
+                          Check availability
+                        </Link>
+                      </Button>
+                    ) : (
+                      <ContactButton
+                        aria-label="Book Now"
+                        className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground"
+                        contactPhone={config.contact_phone}
+                        propertyName={propertyName}
+                      >
+                        Check availability
+                      </ContactButton>
+                    )}
+                  </div>
+                </div>
+
+                {config.booking_url && (
+                  <p className="mt-5 border-t border-border pt-4 text-center text-sm text-foreground/70">
+                    Or book directly at{" "}
+                    <Link
+                      href={config.booking_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-foreground underline-offset-4 hover:underline"
+                    >
+                      {config.booking_platform || "our booking page"}
+                    </Link>
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </>
