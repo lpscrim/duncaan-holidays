@@ -303,36 +303,38 @@ export default function Contact({
     <Dialog open={open} onClose={setOpen} className="relative z-9999">
       <DialogBackdrop
         transition
-        className="fixed inset-0 bg-foreground/85 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
+        className="fixed inset-0 bg-foreground/70 backdrop-blur-sm transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
       />
 
       <div className="fixed inset-0 z-10 w-lvw overflow-y-auto">
         <div style={{ overflowY: 'auto' }} className="flex mx-2 sm:mx-4 my-6 sm:my-2 min-h-svh items-start justify-center text-center sm:items-center ">
           <DialogPanel
             transition
-            className="isolate relative bg-background transform overflow-hidden rounded-sm px-8 py-6 lg:py-12 text-left shadow-xl transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 sm:w-full sm:max-w-3xl sm:p-6 data-closed:sm:translate-y-0 data-closed:sm:scale-95"
+            className="isolate relative w-full max-w-3xl overflow-hidden rounded-[28px] border border-white/20 bg-[rgba(255,255,255,0.96)] p-4 text-left shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 sm:p-6 md:p-8 data-closed:sm:translate-y-0 data-closed:sm:scale-95"
           >
-            <div className="relative text-center">
-              <DialogTitle className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-                {propertyName ? `Book ${propertyName}` : "Message us"}
-              </DialogTitle>
-              <div className="absolute right-1 top-1/2 -translate-y-1/2">
+            <div className="relative mb-6 flex items-center justify-between gap-4 text-center">
+              <div className="flex-1">
+                <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-foreground/60">
+                  {propertyName ? "Booking enquiry" : "Contact"}
+                </p>
+                <DialogTitle className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  {propertyName ? `Book ${propertyName}` : "Message us"}
+                </DialogTitle>
+              </div>
+              <div>
                 <Button onClick={handleClose}>
-                  <p className="rounded-sm  py-0.75 px-2.5 bg-primary/90 hover:bg-primary text-foreground cursor-pointer transition-all">
-                    X
+                  <p className="rounded-full border border-border bg-secondary/40 px-2.5 py-1 text-sm font-medium text-foreground transition hover:bg-secondary/70">
+                    ✕
                   </p>
                 </Button>
               </div>
             </div>
 
             {!propertyName && (
-              <div className="mx-auto max-w-2xl min-w-[80lvw] sm:min-w-0 text-center">
-                <p className="block sm:hidden mt-6 text-base/8 sm:text-lg/8 text-foreground">
-                  {contactPhone ? <>Or call us on <u>{contactPhone}</u></> : null}
-                </p>
-                <p className="hidden sm:block mt-6 text-base/8 sm:text-lg/8 text-foreground">
+              <div className="mx-auto max-w-2xl text-center">
+                <p className="mt-2 text-base leading-relaxed text-foreground/75 sm:text-lg">
                   Please send us an email with any questions you have!
-                  {contactPhone && <><br />Or call us on <u>{contactPhone}</u></>}
+                  {contactPhone && <><br />Or call us on <span className="font-medium underline decoration-foreground/40 underline-offset-4">{contactPhone}</span></>}
                 </p>
               </div>
             )}
@@ -361,7 +363,7 @@ export default function Contact({
               <input type="hidden" name="form-type" value={propertyName ? "Booking enquiry" : "Contact"} />
               <input type="hidden" name="bot-field" />
 
-              <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="first-name"
@@ -377,7 +379,7 @@ export default function Contact({
                       required
                       autoComplete="given-name"
                       disabled={isSubmitting}
-                      className="block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -397,7 +399,7 @@ export default function Contact({
                       required
                       autoComplete="family-name"
                       disabled={isSubmitting}
-                      className="block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -421,7 +423,7 @@ export default function Contact({
                           type="text"
                           defaultValue={propertyName}
                           disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                         />
                       </div>
                       <div>
@@ -436,7 +438,7 @@ export default function Contact({
                           name="check-in"
                           type="date"
                           disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                         />
                       </div>
                       <div>
@@ -451,7 +453,7 @@ export default function Contact({
                           name="check-out"
                           type="date"
                           disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                         />
                       </div>
                       <div>
@@ -469,7 +471,7 @@ export default function Contact({
                           step={1}
                           inputMode="numeric"
                           disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                         />
                       </div>
                     </div>
@@ -492,7 +494,7 @@ export default function Contact({
                       required
                       autoComplete="email"
                       disabled={isSubmitting}
-                      className="block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -505,7 +507,7 @@ export default function Contact({
                     Phone number
                   </label>
                   <div className="mt-2.5">
-                    <div className="flex rounded-md bg-background outline-1 -outline-offset-1 outline-foreground/60 has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-accent">
+                    <div className="flex rounded-md border border-border bg-secondary/40 outline-none transition focus-within:border-foreground/30">
                       <div className="grid shrink-0 grid-cols-1 focus-within:relative">
                         <select
                           id="country"
@@ -513,7 +515,7 @@ export default function Contact({
                           autoComplete="country"
                           aria-label="Country"
                           disabled={isSubmitting}
-                          className="col-start-1 row-start-1 w-full appearance-none rounded-md py-2 pr-7 pl-3.5 text-base text-muted placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent sm:text-sm/6 disabled:opacity-50"
+                          className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-transparent py-2 pr-7 pl-3.5 text-base text-muted placeholder:text-foreground/50 focus:outline-none sm:text-sm/6 disabled:opacity-50"
                           defaultValue="UK"
                         >
                           {countryOptions.map((country) => (
@@ -531,7 +533,7 @@ export default function Contact({
                         type="text"
                         placeholder="07123456789"
                         disabled={isSubmitting}
-                        className="block min-w-0 grow py-1.5 pr-3 pl-1 text-base text-foreground placeholder:text-foreground/50 focus:outline-none sm:text-sm/6 disabled:opacity-50"
+                        className="block min-w-0 grow border-0 bg-transparent py-2.5 pr-3 pl-2 text-base text-foreground placeholder:text-foreground/50 focus:outline-none sm:text-sm/6 disabled:opacity-50"
                       />
                     </div>
                   </div>
@@ -551,17 +553,17 @@ export default function Contact({
                       rows={3}
                       required
                       disabled={isSubmitting}
-                      className="block w-full rounded-md bg-background px-3.5 py-2 text-base text-foreground outline-1 -outline-offset-1 outline-foreground/60 placeholder:text-foreground/50 focus:outline-2 focus:-outline-offset-2 focus:outline-accent disabled:opacity-50"
+                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="mt-10 items-center">
+              <div className="mt-10 flex items-center justify-center sm:justify-start w-full">
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-30 sm:w-50 rounded-sm bg-primary/90 hover:bg-primary px-3.5 py-2.5 text-center justify-center text-sm font-semibold text-foreground ${
+                  className={`mx-auto rounded-sm bg-primary px-12 py-3 text-center text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110 sm:w-auto ${
                     isSubmitting
                       ? "opacity-50 cursor-not-allowed"
                       : "hover:brightness-110"
