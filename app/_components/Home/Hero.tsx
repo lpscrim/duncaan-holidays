@@ -62,7 +62,7 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
         )}
 
         {/* Gradient overlays — darken top and bottom edges */}
-        <div className="absolute inset-0 bg-linear-to-b from-foreground/50 via-transparent to-foreground/70 pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-b from-foreground/50 via-foreground/5 to-foreground/70 pointer-events-none" />
 
         {/* Centred title + tagline */}
         {displayTitle && (
