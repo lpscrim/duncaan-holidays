@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   images: {
     // Cloudinary handles optimization; disable Next.js image optimization
     unoptimized: true,
+    qualities: [70, 75],
     remotePatterns: [
       {
         protocol: "https",
