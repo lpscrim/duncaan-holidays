@@ -26,7 +26,7 @@ export default async function Home() {
   return (
     <main className="relative isolate flex min-h-svh w-full flex-col items-center justify-around px-4 py-48 font-sans">
       <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
+        className="absolute inset-0 z-0 bg-cover bg-center bg-fixed h-lvh"
         style={{
           backgroundImage: "url('/storr.webp')",
         }}
