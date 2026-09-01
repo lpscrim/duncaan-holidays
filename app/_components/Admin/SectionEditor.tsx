@@ -59,6 +59,14 @@ export default function SectionEditor({ section }: SectionEditorProps) {
     }
   })();
   const [features, setFeatures] = useState(initialFeatures);
+  const initialFacts: string[] = (() => {
+    try {
+      return JSON.parse(section.metadata ?? "{}").facts ?? [];
+    } catch {
+      return [];
+    }
+  })();
+  const [facts, setFacts] = useState(initialFacts);
   const handleToggleVisibility = async () => {
     setIsTogglingVisibility(true);
     const next = !isVisible;
@@ -70,11 +78,15 @@ export default function SectionEditor({ section }: SectionEditorProps) {
   const handleSave = () => {
     startTransition(async () => {
       const metadata =
-        section.slug === "about"
+        section.slug === "about" || section.slug.endsWith("-about") || section.slug === "host" || section.slug.endsWith("-host")
           ? JSON.stringify({
               ...JSON.parse(section.metadata || "{}"),
-              stats,
-              features,
+              ...(section.slug === "about" || section.slug.endsWith("-about")
+                ? { stats, features }
+                : {}),
+              ...(section.slug === "host" || section.slug.endsWith("-host")
+                ? { facts }
+                : {}),
             })
           : undefined;
       await updateSectionText(section.slug, {
@@ -242,7 +254,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
       )}
 
       {/* Features list — about section only */}
-      {section.slug === "about" && (
+      {(section.slug === "about" || section.slug.endsWith("-about")) && (
         <div className="bg-accent rounded-lg shadow p-6 border border-soft">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-strong">
@@ -290,6 +302,57 @@ export default function SectionEditor({ section }: SectionEditorProps) {
           </div>
           <p className="text-xs text-subtle mt-3">
             Saved along with the text content above.
+          </p>
+        </div>
+      )}
+
+      {/* Host facts list — host section only */}
+      {(section.slug === "host" || section.slug.endsWith("-host")) && (
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-strong">
+              Host facts
+            </h2>
+            <button
+              onClick={() => setFacts((prev) => [...prev, ""])}
+              className="text-sm text-secondary hover:text-primary font-medium cursor-pointer"
+            >
+              + Add fact
+            </button>
+          </div>
+          <div className="space-y-2">
+            {facts.map((fact, i) => (
+              <div key={i} className="flex gap-2 items-center">
+                <input
+                  type="text"
+                  value={fact}
+                  onChange={(e) =>
+                    setFacts((prev) =>
+                      prev.map((value, index) =>
+                        index === i ? e.target.value : value,
+                      ),
+                    )
+                  }
+                  placeholder="e.g. Lives in Sconser, Isle of Skye"
+                  className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+                <button
+                  onClick={() => setFacts((prev) => prev.filter((_, index) => index !== i))}
+                  className="text-subtle hover:text-button transition-colors text-lg leading-none cursor-pointer"
+                  title="Remove"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            {facts.length === 0 && (
+              <p className="text-sm text-subtle italic">
+                No host facts yet. Click &ldquo;+ Add fact&rdquo; to add one.
+              </p>
+            )}
+          </div>
+          <p className="text-xs text-subtle mt-3">
+            These appear in the host section on the public page.
           </p>
         </div>
       )}
