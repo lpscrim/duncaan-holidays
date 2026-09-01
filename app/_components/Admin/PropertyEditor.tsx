@@ -15,7 +15,14 @@ interface Property {
   nightlyRate: number;
   minNights: number;
   reviewsWidgetId: string;
+  thingsToKnow: string;
 }
+
+const DEFAULT_THINGS_TO_KNOW = {
+  cancellationPolicy: `Free cancellation up to 7 days before check-in. Cancellations within 7 days are charged at 50% of the booking total unless otherwise agreed.`,
+  houseRules: `Check-in from 3pm and check-out by 10am. We kindly ask guests to keep noise to a minimum after 10pm and to respect the home as if it were their own.`,
+  safety: `The property has smoke and carbon monoxide alarms, a fire extinguisher, and clear emergency instructions on arrival. Please follow the provided guidance and do not leave candles or open flames unattended.`,
+};
 
 export default function PropertyEditor({ property }: { property: Property }) {
   const [name, setName] = useState(property.name);
@@ -35,6 +42,18 @@ export default function PropertyEditor({ property }: { property: Property }) {
   );
   const [minNights, setMinNights] = useState(String(property.minNights));
   const [reviewsWidgetId, setReviewsWidgetId] = useState(property.reviewsWidgetId);
+  const [thingsToKnow, setThingsToKnow] = useState<Record<string, string>>(() => {
+    try {
+      const parsed = JSON.parse(property.thingsToKnow || "{}") as Record<string, string>;
+      return {
+        cancellationPolicy: parsed.cancellationPolicy || DEFAULT_THINGS_TO_KNOW.cancellationPolicy,
+        houseRules: parsed.houseRules || DEFAULT_THINGS_TO_KNOW.houseRules,
+        safety: parsed.safety || DEFAULT_THINGS_TO_KNOW.safety,
+      };
+    } catch {
+      return DEFAULT_THINGS_TO_KNOW;
+    }
+  });
   const [saved, setSaved] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -60,6 +79,11 @@ export default function PropertyEditor({ property }: { property: Property }) {
           : 0,
         minNights: parseInt(minNights) || 1,
         reviewsWidgetId: reviewsWidgetId.trim(),
+        thingsToKnow: {
+          cancellationPolicy: thingsToKnow.cancellationPolicy.trim() || DEFAULT_THINGS_TO_KNOW.cancellationPolicy,
+          houseRules: thingsToKnow.houseRules.trim() || DEFAULT_THINGS_TO_KNOW.houseRules,
+          safety: thingsToKnow.safety.trim() || DEFAULT_THINGS_TO_KNOW.safety,
+        },
       });
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
@@ -211,6 +235,63 @@ export default function PropertyEditor({ property }: { property: Property }) {
             className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
           <p className="text-xs text-subtle mt-1">Leave blank to hide reviews for this property.</p>
+        </div>
+      </div>
+
+      {/* Things to know */}
+      <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+        <div>
+          <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Things to know</h2>
+          <p className="text-xs text-muted mt-1">
+            These three sections appear below the booking block and are editable per property.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-muted mb-1">Cancellation policy</label>
+            <textarea
+              value={thingsToKnow.cancellationPolicy}
+              onChange={(e) =>
+                setThingsToKnow((prev) => ({
+                  ...prev,
+                  cancellationPolicy: e.target.value,
+                }))
+              }
+              rows={4}
+              className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-muted mb-1">House rules</label>
+            <textarea
+              value={thingsToKnow.houseRules}
+              onChange={(e) =>
+                setThingsToKnow((prev) => ({
+                  ...prev,
+                  houseRules: e.target.value,
+                }))
+              }
+              rows={4}
+              className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-muted mb-1">Safety</label>
+            <textarea
+              value={thingsToKnow.safety}
+              onChange={(e) =>
+                setThingsToKnow((prev) => ({
+                  ...prev,
+                  safety: e.target.value,
+                }))
+              }
+              rows={4}
+              className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
         </div>
       </div>
 

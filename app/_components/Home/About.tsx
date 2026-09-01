@@ -81,6 +81,7 @@ export default async function About({
       "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all")
     : "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all";
 
+
   return (
     <>
       <section

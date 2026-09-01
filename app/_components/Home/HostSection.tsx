@@ -72,7 +72,7 @@ export default function HostSection({
               }}
             />
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Button className="rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
                 <Link
                   href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
@@ -93,6 +93,14 @@ export default function HostSection({
                 </Link>
               </Button>
             </div>
+
+            <Link
+              href={propertySlug ? `/${propertySlug}/rooms#things-to-know` : "/rooms#things-to-know"}
+              className="inline-flex items-center gap-1 text-sm font-medium text-foreground/70 transition hover:text-foreground"
+            >
+              Things to know
+              <span aria-hidden="true">›</span>
+            </Link>
           </div>
         </div>
       </div>

@@ -41,6 +41,7 @@ model Property {
   minNights   Int       @default(1)
   /// Featurable widget ID for this property's Google reviews.
   reviewsWidgetId String @default("")
+  thingsToKnow String    @default("{}")
   order       Int       @default(0)
   bookings    Booking[]
   createdAt   DateTime  @default(now())

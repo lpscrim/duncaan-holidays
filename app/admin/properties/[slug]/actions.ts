@@ -15,6 +15,7 @@ export async function updateProperty(
     nightlyRate?: number;
     minNights?: number;
     reviewsWidgetId?: string;
+    thingsToKnow?: Record<string, string>;
   }
 ) {
   const session = await auth();
@@ -31,6 +32,7 @@ export async function updateProperty(
       ...(data.nightlyRate !== undefined && { nightlyRate: data.nightlyRate }),
       ...(data.minNights !== undefined && { minNights: data.minNights }),
       ...(data.reviewsWidgetId !== undefined && { reviewsWidgetId: data.reviewsWidgetId }),
+      ...(data.thingsToKnow !== undefined && { thingsToKnow: JSON.stringify(data.thingsToKnow) }),
     },
   });
 
