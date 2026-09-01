@@ -1,5 +1,6 @@
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { ImageData } from "@/lib/data";
+import { formatRichText } from "@/lib/formatText";
 
 type LocationSectionProps = {
   propertyName?: string;
@@ -37,10 +38,14 @@ export default function LocationSection({
               <h3 className="px-6 pt-11 pb-6 text-lg font-bold tracking-wide sm:px-14 lg:px-0 lg:pt-0 xl:text-xl">
                 {locationSection?.title || "Where You'll be staying"}
               </h3>
-              <p className="px-8 pb-10 text-lg leading-relaxed sm:px-18 lg:px-0 lg:pb-0 xl:text-xl">
-                {locationSection?.description ||
-                  "Add your location description in the admin panel."}
-              </p>
+              <div
+                className="px-8 pb-10 text-lg leading-relaxed sm:px-18 lg:px-0 lg:pb-0 xl:text-xl"
+                dangerouslySetInnerHTML={{
+                  __html: formatRichText(
+                    locationSection?.description || "Add your location description in the admin panel."
+                  ),
+                }}
+              />
             </div>
 
             <div className="relative mx-auto px-4 py-2 md:px-16 md:py-8 lg:p-0 overflow-hidden rounded-sm ">

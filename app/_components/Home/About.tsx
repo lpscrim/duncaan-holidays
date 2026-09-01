@@ -6,6 +6,7 @@ import Reviews from "@/app/_components/Home/Reviews";
 import LocationSection from "@/_components/Home/LocationSection";
 import HostSection from "@/_components/Home/HostSection";
 import BookSection from "@/_components/Home/BookSection";
+import { formatRichText } from "@/lib/formatText";
 
 const DEFAULT_HOST_FACTS = [
   "Lives in Sconser, Isle of Skye",
@@ -92,10 +93,15 @@ export default async function About({
               <h2 className="text-foreground text-4xl font-bold tracking-tight md:text-5xl xl:text-6xl">
                 {aboutSection?.title || "Welcome to Your Property"}
               </h2>
-              <p className="text-foreground mt-8 mx-auto max-w-4xl text-lg leading-relaxed xl:mt-14 xl:text-xl">
-                {aboutSection?.description ||
-                  "Add your property description in the admin panel."}
-              </p>
+              <div
+                className="text-foreground mt-8 mx-auto max-w-4xl text-lg leading-relaxed xl:mt-14 xl:text-xl"
+                dangerouslySetInnerHTML={{
+                  __html:
+                    formatRichText(
+                      aboutSection?.description || "Add your property description in the admin panel."
+                    ),
+                }}
+              />
             </div>
 
             {stats.length > 0 && (

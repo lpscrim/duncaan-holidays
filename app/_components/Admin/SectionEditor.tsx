@@ -7,6 +7,9 @@ import {
 } from "@/app/admin/sections/[slug]/actions";
 import ImageUploader from "./ImageUploader";
 import ImageGrid from "./ImageGrid";
+import RichTextEditor from "./RichTextEditor";
+
+const DESCRIPTION_HINT = "Use the toolbar to format text, add lists, and create paragraphs visually.";
 
 interface SectionEditorProps {
   section: {
@@ -148,13 +151,12 @@ export default function SectionEditor({ section }: SectionEditorProps) {
             <label className="block text-sm font-medium text-muted mb-1">
               Description
             </label>
-            <textarea
+            <RichTextEditor
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={6}
-              className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              onChange={setDescription}
               placeholder="Section description..."
             />
+            <p className="mt-1 text-[11px] text-subtle">{DESCRIPTION_HINT}</p>
           </div>
           <div className="flex items-center gap-3">
             <button

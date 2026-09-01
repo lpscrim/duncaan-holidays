@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { getPropertyBySlug, getPropertyRoomSections, getSection, getSiteConfig } from "@/lib/data";
+import { formatRichText } from "@/lib/formatText";
 
 interface Props {
   params: Promise<{ propertySlug: string }>;
@@ -138,9 +139,12 @@ export default async function PropertyRoomsPage({ params }: Props) {
                 {section.subtitle && (
                   <p className="text-foreground/70 text-xl mb-2 italic">{section.subtitle}</p>
                 )}
-                <p className="px-4 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed">
-                  {section.description || "Description coming soon."}
-                </p>
+                <div
+                  className="px-4 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed"
+                  dangerouslySetInnerHTML={{
+                    __html: formatRichText(section.description || "Description coming soon."),
+                  }}
+                />
               </div>
               {hero && <HeroImage image={hero} priority={index === 0} />}
             </div>

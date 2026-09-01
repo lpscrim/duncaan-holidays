@@ -2,6 +2,7 @@ import Link from "next/link";
 import Button from "@/_components/UI/Button";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { ImageData } from "@/lib/data";
+import { formatRichText } from "@/lib/formatText";
 
 type HostSectionProps = {
   propertySlug?: string;
@@ -64,9 +65,12 @@ export default function HostSection({
               ))}
             </ul>
 
-            <p className="text-lg leading-relaxed text-foreground/80">
-              {hostSection?.description || hostDescription}
-            </p>
+            <div
+              className="text-lg leading-relaxed text-foreground/80"
+              dangerouslySetInnerHTML={{
+                __html: formatRichText(hostSection?.description || hostDescription),
+              }}
+            />
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Button className="rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
