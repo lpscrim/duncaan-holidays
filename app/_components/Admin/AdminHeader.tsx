@@ -11,7 +11,6 @@ export default function AdminHeader() {
   const navLinks = [
     { href: "/admin", label: "Dashboard" },
     ...(bookingEnabled ? [{ href: "/admin/bookings", label: "Bookings" }] : []),
-    { href: "/admin/site-config", label: "Site Settings" },
     { href: "/", label: "Website" },
   ];
 
@@ -23,7 +22,7 @@ export default function AdminHeader() {
             <span className="font-bold text-lg tracking-wide">
               BnB Admin
             </span>
-            <nav className="hidden sm:flex gap-4">
+            <nav className="flex gap-2 sm:gap-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
