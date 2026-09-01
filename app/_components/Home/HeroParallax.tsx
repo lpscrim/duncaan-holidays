@@ -11,9 +11,8 @@ export default function HeroParallax({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.innerWidth < 768;
 
-    if (reduceMotion || isMobile) return;
+    if (reduceMotion) return;
 
     const el = ref.current;
     if (!el) return;
