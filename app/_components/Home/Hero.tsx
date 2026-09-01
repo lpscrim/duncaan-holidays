@@ -50,7 +50,7 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
                 priority
                 fetchPriority="high"
                 sizes="100vw"
-                className="h-full w-full object-cover object-[70%_center] brightness-105 sm:object-[60%_center]"
+                className="h-full w-full object-cover object-[45%_center] brightness-105 sm:object-[60%_center]"
                 quality="auto"
               />
             )}
