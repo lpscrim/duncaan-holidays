@@ -49,9 +49,11 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
                 fill
                 priority
                 fetchPriority="high"
+                crop="fill"
+                gravity="auto"
                 sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1600px"
                 className="h-full w-full object-cover object-[45%_center] brightness-105 sm:object-[60%_center]"
-                quality={`auto`}
+                quality={70}
               />
             )}
           </HeroParallax>
