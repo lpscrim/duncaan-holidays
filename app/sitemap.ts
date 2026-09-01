@@ -20,6 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/book`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
   ];
 
   for (const property of properties) {
@@ -27,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/${property.slug}`,
       lastModified: property.updatedAt ?? new Date(),
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.9,
     });
 
     if (property.type === "group") {
@@ -35,7 +41,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${baseUrl}/${property.slug}/rooms`,
         lastModified: property.updatedAt ?? new Date(),
         changeFrequency: "weekly",
-        priority: 0.7,
+        priority: 0.8,
+      });
+    } else {
+      items.push({
+        url: `${baseUrl}/${property.slug}/book`,
+        lastModified: property.updatedAt ?? new Date(),
+        changeFrequency: "weekly",
+        priority: 0.8,
       });
     }
   }

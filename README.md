@@ -1,23 +1,27 @@
 # Dun Caan Holidays
 
-A Next.js booking and property site for a Scottish retreat / accommodation business. It includes:
+A modern Next.js booking and property-content site for a Scottish accommodation business. The app supports:
 
 - property landing pages
-- room listings for BnB/group properties
-- admin login and content management
-- Cloudinary image management
-- Stripe payment intent flow
-- Prisma-based booking records
+- grouped property / room listings
+- booking flows with Stripe payment intents
+- admin login and CMS-style editing
+- Cloudinary image uploads and ordering
+- rich-text content sections for about, host, and room copy
+- Prisma-backed booking records and site content
 
 ## Stack
 
 - Next.js 16
 - React 19
+- TypeScript
+- Tailwind CSS v4
 - Prisma ORM
-- SQLite for local development
-- Stripe for payments
-- Cloudinary for media
-- Vercel for hosting
+- PostgreSQL
+- NextAuth
+- Stripe
+- Cloudinary
+- Vercel-ready deployment
 
 ## Local setup
 
@@ -27,23 +31,47 @@ A Next.js booking and property site for a Scottish retreat / accommodation busin
 npm install
 ```
 
-2. Copy the local env file:
+2. Create a local environment file:
 
 ```bash
-cp .env.local.example .env.local
+copy .env.example .env.local
 ```
 
-3. Update the values in `.env.local` with your local configuration.
+If you do not have an `.env.example`, create `.env.local` manually with the required values.
 
-4. Run Prisma generate and database setup:
+3. Add your local env variables, including at minimum:
+
+```bash
+DATABASE_URL="postgresql://..."
+AUTH_SECRET="your-secret"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_API_KEY="your-key"
+CLOUDINARY_API_SECRET="your-secret"
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="pk_test_..."
+STRIPE_SECRET_KEY="sk_test_..."
+STRIPE_WEBHOOK_SECRET="whsec_..."
+BEDS24_WEBHOOK_SECRET="your-webhook-secret"
+NEXT_PUBLIC_BOOKING_ENABLED="true"
+SEED_ADMIN_EMAIL="admin@example.com"
+SEED_ADMIN_PASSWORD="your-password"
+```
+
+4. Generate the Prisma client and sync the database:
 
 ```bash
 npm run db:generate
 npm run db:push
+```
+
+5. Seed the app if needed:
+
+```bash
 npm run db:seed
 ```
 
-5. Start the app:
+6. Start the app:
 
 ```bash
 npm run dev
@@ -51,80 +79,46 @@ npm run dev
 
 Then open http://localhost:3000
 
-## Production deployment on Vercel
+## Admin
 
-This app is designed to deploy to Vercel, but production hosting still needs a real persistent database.
+The admin area is under `/admin` and includes:
 
-### Required Vercel project settings
+- property configuration
+- section editing
+- image upload and ordering
+- booking dashboard
+- site config management
 
-Add these environment variables in the Vercel dashboard under Project > Settings > Environment Variables:
+Default login credentials are usually supplied by the seed script or local env values.
+
+## Production deployment
+
+This project is designed for Vercel and a managed PostgreSQL database.
+
+### Required environment variables
+
+Set these in Vercel under Project > Settings > Environment Variables:
 
 - `DATABASE_URL`
-- `TURSO_AUTH_TOKEN`
 - `AUTH_SECRET`
-- `STRIPE_SECRET_KEY`
-- `STRIPE_WEBHOOK_SECRET`
-- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
-- `STRIPE_CONNECTED_ACCOUNT_ID`
+- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`
 - `CLOUDINARY_CLOUD_NAME`
 - `CLOUDINARY_API_KEY`
 - `CLOUDINARY_API_SECRET`
-- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`
-- `NEXT_PUBLIC_CLOUDINARY_API_KEY`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_WEBHOOK_SECRET`
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
 - `BEDS24_WEBHOOK_SECRET`
-- `NEXT_PUBLIC_SITE_URL`
 - `NEXT_PUBLIC_BOOKING_ENABLED`
 - `SEED_ADMIN_EMAIL`
 - `SEED_ADMIN_PASSWORD`
 
-Then deploy the repo to Vercel and trigger a production deploy.
+Then deploy the repo and run:
 
-## Database hosting: what you need to do
-
-Important: SQLite is fine for local development, but it is not the right production database for a Vercel serverless app.
-
-For production, use a managed Postgres database such as:
-
-- Vercel Postgres
-- Neon
-- Supabase Postgres
-- Railway Postgres
-
-### Recommended approach
-
-Use Vercel Postgres or Neon and switch the Prisma datasource from SQLite to PostgreSQL.
-
-You will need to update:
-
-- `prisma/schema.prisma`
-- `lib/prisma.ts`
-- `prisma.config.ts`
-- `prisma/seed.ts`
-
-The main change is:
-
-```prisma
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
+```bash
+npx prisma db push
 ```
-
-And in Prisma client setup, use the standard `new PrismaClient()` pattern instead of the libSQL/SQLite adapter for production.
-
-### Why this matters
-
-- Vercel serverless functions do not keep local SQLite files reliable across cold starts
-- SQLite is not a multi-instance production database
-- booking and admin data must persist across deployments and requests
-
-### Minimal production plan
-
-1. Create a Postgres database in Vercel Postgres or Neon
-2. Copy the connection string to `DATABASE_URL`
-3. Run Prisma migrations or `prisma db push`
-4. Redeploy the app
-5. Test admin login and booking creation again
 
 ## Useful commands
 
@@ -135,10 +129,12 @@ npm run lint
 npm run db:generate
 npm run db:push
 npm run db:seed
+npm run db:studio
 ```
 
 ## Notes
 
-- `app/sitemap.ts` generates the live sitemap from active property records
-- `app/robots.ts` blocks indexing in non-production environments
-- Stripe, Cloudinary, and admin auth all require the production environment variables to be configured in Vercel
+- `app/sitemap.ts` generates the live sitemap from active property records.
+- `app/robots.ts` blocks indexing in non-production environments.
+- The public property pages are dynamically generated from the property and section records in Prisma.
+- Content such as hero media, about copy, host facts, room sections, and price config are editable from the admin UI.
