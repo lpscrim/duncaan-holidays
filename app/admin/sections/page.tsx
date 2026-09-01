@@ -1,6 +1,7 @@
 import { getAllSectionsAdmin, getActiveProperties } from "@/lib/data";
 import SectionCard from "@/_components/Admin/SectionCard";
 import CreateSectionForm from "@/_components/Admin/CreateSectionForm";
+import SectionReorderList from "@/_components/Admin/SectionReorderList";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -74,25 +75,13 @@ export default async function AdminSectionsPage() {
           </div>
 
           <h3 className="text-sm font-semibold text-muted mb-3">Rooms</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {roomSections.map((section: SectionAdminRow) => (
-              <SectionCard
-                key={section.id}
-                section={{
-                  ...section,
-                  images: section.images.map((img: SectionAdminRow["images"][number]): SectionImage => ({
-                    publicId: img.publicId,
-                    alt: img.alt,
-                  })),
-                }}
-              />
-            ))}
-            {roomSections.length === 0 && (
-              <p className="text-sm text-subtle italic">
-                No sections yet. Create one with slug <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-bedroom-1</code>, <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-kitchen</code>, etc.
-              </p>
-            )}
-          </div>
+          {roomSections.length === 0 ? (
+            <p className="text-sm text-subtle italic">
+              No sections yet. Create one with slug <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-bedroom-1</code>, <code className="bg-surface-muted px-1 rounded text-xs">{property.slug}-kitchen</code>, etc.
+            </p>
+          ) : (
+            <SectionReorderList initialSections={roomSections as SectionImage[] & SectionAdminRow[]} />
+          )}
         </div>
       ))}
 
