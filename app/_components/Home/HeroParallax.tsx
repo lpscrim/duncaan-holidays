@@ -10,14 +10,16 @@ export default function HeroParallax({ children }: { children: React.ReactNode }
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Respect user motion preference
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.innerWidth < 768;
+
+    if (reduceMotion || isMobile) return;
 
     const el = ref.current;
     if (!el) return;
 
     let rafId: number;
-    const SPEED = 0.35; // image scrolls at 35 % of page scroll speed
+    const SPEED = 0.2;
 
     const update = () => {
       if (el) el.style.transform = `translateY(${window.scrollY * SPEED}px)`;
@@ -28,7 +30,7 @@ export default function HeroParallax({ children }: { children: React.ReactNode }
       rafId = requestAnimationFrame(update);
     };
 
-    update(); // set initial position
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
@@ -41,8 +43,6 @@ export default function HeroParallax({ children }: { children: React.ReactNode }
     <div
       ref={ref}
       className="absolute w-full will-change-transform"
-      // Extra height so translation never reveals a gap above or below.
-      // top: -15 % offsets the upward overshoot; 130 % height fills the rest.
       style={{ top: "-15%", height: "130%" }}
     >
       {children}
