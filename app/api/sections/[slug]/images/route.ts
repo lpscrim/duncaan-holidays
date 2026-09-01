@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 // GET /api/sections/[slug]/images - list images for a section
@@ -51,6 +52,10 @@ export async function POST(
       sectionId: section.id,
     },
   });
+
+  revalidatePath("/admin/sections");
+  revalidatePath(`/admin/sections/${slug}`);
+  revalidatePath("/");
 
   return NextResponse.json(image, { status: 201 });
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { useRouter } from "next/navigation";
 
@@ -26,6 +26,10 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
   const [editingId, setEditingId] = useState<string | null>(null);
   const [altDrafts, setAltDrafts] = useState<Record<string, string>>({});
   const router = useRouter();
+
+  useEffect(() => {
+    setImages(initialImages);
+  }, [initialImages]);
 
   const handleDelete = async (imageId: string) => {
     if (!confirm("Delete this image? This cannot be undone.")) return;
