@@ -25,11 +25,48 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [altDrafts, setAltDrafts] = useState<Record<string, string>>({});
+  const [draggedId, setDraggedId] = useState<string | null>(null);
   const router = useRouter();
 
   useEffect(() => {
     setImages(initialImages);
   }, [initialImages]);
+
+  const persistOrder = async (nextImages: ImageItem[]) => {
+    await Promise.all(
+      nextImages.map((image, index) =>
+        fetch(`/api/sections/${sectionSlug}/images/${image.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ order: index }),
+        })
+      )
+    );
+    router.refresh();
+  };
+
+  const handleDropOnItem = async (targetId: string) => {
+    if (!draggedId || draggedId === targetId) {
+      setDraggedId(null);
+      return;
+    }
+
+    const draggedIndex = images.findIndex((img) => img.id === draggedId);
+    const targetIndex = images.findIndex((img) => img.id === targetId);
+
+    if (draggedIndex === -1 || targetIndex === -1) {
+      setDraggedId(null);
+      return;
+    }
+
+    const nextImages = [...images];
+    const [movedImage] = nextImages.splice(draggedIndex, 1);
+    nextImages.splice(targetIndex, 0, movedImage);
+
+    setImages(nextImages);
+    setDraggedId(null);
+    await persistOrder(nextImages);
+  };
 
   const handleDelete = async (imageId: string) => {
     if (!confirm("Delete this image? This cannot be undone.")) return;
@@ -71,7 +108,17 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
       {images.map((image, index) => (
         <div
           key={image.id}
-          className="group relative rounded-md overflow-hidden border border-soft bg-surface-soft"
+          draggable
+          onDragStart={(event) => {
+            event.dataTransfer.effectAllowed = "move";
+            setDraggedId(image.id);
+          }}
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) => {
+            event.preventDefault();
+            void handleDropOnItem(image.id);
+          }}
+          className="group relative rounded-md overflow-hidden border border-soft bg-surface-soft cursor-grab active:cursor-grabbing"
         >
           <div className="relative aspect-video">
             {image.resourceType === "video" ? (
