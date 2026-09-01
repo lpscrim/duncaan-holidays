@@ -29,7 +29,7 @@ export default function RichTextEditor({
     editorProps: {
       attributes: {
         class: [
-          "min-h-[150px] w-full rounded-md border border-strong bg-background px-3 py-2 text-sm text-strong focus:outline-none focus:ring-2 focus:ring-primary",
+          "min-h-[150px] w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500",
           className,
         ].join(" "),
       },
@@ -52,45 +52,45 @@ export default function RichTextEditor({
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-2 rounded-md border border-strong bg-surface-muted p-2">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          className={`rounded border border-strong px-2 py-1 text-xs font-semibold transition-colors ${editor.isActive("bold") ? "bg-primary text-foreground" : "bg-background text-strong hover:bg-secondary"}`}
+          className={`rounded border px-2 py-1 text-xs font-medium ${editor.isActive("bold") ? "bg-slate-200" : "bg-white"}`}
         >
           Bold
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          className={`rounded border border-strong px-2 py-1 text-xs font-semibold transition-colors ${editor.isActive("italic") ? "bg-primary text-foreground" : "bg-background text-strong hover:bg-secondary"}`}
+          className={`rounded border px-2 py-1 text-xs font-medium ${editor.isActive("italic") ? "bg-slate-200" : "bg-white"}`}
         >
           Italic
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          className={`rounded border border-strong px-2 py-1 text-xs font-semibold transition-colors ${editor.isActive("bulletList") ? "bg-primary text-foreground" : "bg-background text-strong hover:bg-secondary"}`}
+          className={`rounded border px-2 py-1 text-xs font-medium ${editor.isActive("bulletList") ? "bg-slate-200" : "bg-white"}`}
         >
           Bullets
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          className={`rounded border border-strong px-2 py-1 text-xs font-semibold transition-colors ${editor.isActive("orderedList") ? "bg-primary text-foreground" : "bg-background text-strong hover:bg-secondary"}`}
+          className={`rounded border px-2 py-1 text-xs font-medium ${editor.isActive("orderedList") ? "bg-slate-200" : "bg-white"}`}
         >
           Numbered
         </button>
         <button
           type="button"
           onClick={() => editor.chain().focus().setParagraph().run()}
-          className="rounded border border-strong bg-background px-2 py-1 text-xs font-semibold text-strong transition-colors hover:bg-secondary"
+          className="rounded border bg-white px-2 py-1 text-xs font-medium"
         >
           Paragraph
         </button>
       </div>
 
-      <div className="rounded-md border border-strong bg-background p-1">
+      <div className="rounded-md border border-slate-300 bg-white p-1">
         <EditorContent editor={editor} />
       </div>
     </div>
