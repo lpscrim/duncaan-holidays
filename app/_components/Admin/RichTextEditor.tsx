@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Placeholder from "@tiptap/extension-placeholder";
+import { useEffect } from "react";
 
 interface RichTextEditorProps {
   value: string;
@@ -15,92 +18,79 @@ export default function RichTextEditor({
   placeholder = "Write something...",
   className = "",
 }: RichTextEditorProps) {
-  const editorRef = useRef<HTMLDivElement | null>(null);
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      Placeholder.configure({
+        placeholder,
+      }),
+    ],
+    content: value || "",
+    editorProps: {
+      attributes: {
+        class: [
+          "min-h-[150px] w-full rounded-md border border-strong bg-background px-3 py-2 text-sm text-strong focus:outline-none focus:ring-2 focus:ring-primary",
+          className,
+        ].join(" "),
+      },
+    },
+    onUpdate: ({ editor }) => {
+      onChange(editor.getHTML());
+    },
+  });
 
   useEffect(() => {
-    if (!editorRef.current) return;
+    if (!editor) return;
 
-    if (editorRef.current.innerHTML !== value) {
-      editorRef.current.innerHTML = value || "";
+    const next = value || "";
+    if (editor.getHTML() !== next) {
+      editor.commands.setContent(next, { emitUpdate: false });
     }
-  }, [value]);
+  }, [editor, value]);
 
-  const emitChange = () => {
-    onChange(editorRef.current?.innerHTML ?? "");
-  };
-
-  const execCommand = (command: string, arg?: string) => {
-    if (!editorRef.current) return;
-
-    editorRef.current.focus();
-    document.execCommand(command, false, arg);
-    emitChange();
-  };
+  if (!editor) return null;
 
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap gap-2 rounded-md border border-strong bg-background p-2">
         <button
           type="button"
-          onClick={() => execCommand("bold")}
-          className="rounded border border-strong bg-accent px-2 py-1 text-xs font-semibold text-strong hover:bg-secondary"
+          onClick={() => editor.chain().focus().toggleBold().run()}
+          className={`rounded border border-strong px-2 py-1 text-xs font-semibold ${editor.isActive("bold") ? "bg-primary text-foreground" : "bg-accent text-strong"}`}
         >
           Bold
         </button>
         <button
           type="button"
-          onClick={() => execCommand("italic")}
-          className="rounded border border-strong bg-accent px-2 py-1 text-xs font-semibold text-strong hover:bg-secondary"
+          onClick={() => editor.chain().focus().toggleItalic().run()}
+          className={`rounded border border-strong px-2 py-1 text-xs font-semibold ${editor.isActive("italic") ? "bg-primary text-foreground" : "bg-accent text-strong"}`}
         >
           Italic
         </button>
         <button
           type="button"
-          onClick={() => execCommand("underline")}
-          className="rounded border border-strong bg-accent px-2 py-1 text-xs font-semibold text-strong hover:bg-secondary"
-        >
-          Underline
-        </button>
-        <button
-          type="button"
-          onClick={() => execCommand("insertUnorderedList")}
-          className="rounded border border-strong bg-accent px-2 py-1 text-xs font-semibold text-strong hover:bg-secondary"
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+          className={`rounded border border-strong px-2 py-1 text-xs font-semibold ${editor.isActive("bulletList") ? "bg-primary text-foreground" : "bg-accent text-strong"}`}
         >
           Bullets
         </button>
         <button
           type="button"
-          onClick={() => execCommand("insertOrderedList")}
-          className="rounded border border-strong bg-accent px-2 py-1 text-xs font-semibold text-strong hover:bg-secondary"
+          onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          className={`rounded border border-strong px-2 py-1 text-xs font-semibold ${editor.isActive("orderedList") ? "bg-primary text-foreground" : "bg-accent text-strong"}`}
         >
           Numbered
         </button>
         <button
           type="button"
-          onClick={() => {
-            execCommand("formatBlock", "p");
-          }}
+          onClick={() => editor.chain().focus().setParagraph().run()}
           className="rounded border border-strong bg-accent px-2 py-1 text-xs font-semibold text-strong hover:bg-secondary"
         >
           Paragraph
         </button>
       </div>
 
-      <div
-        ref={editorRef}
-        contentEditable
-        suppressContentEditableWarning
-        onInput={emitChange}
-        onBlur={emitChange}
-        data-placeholder={placeholder}
-        className={[
-          "min-h-[150px] w-full rounded-md border border-strong bg-background px-3 py-2 text-sm text-strong focus:outline-none focus:ring-2 focus:ring-primary",
-          className,
-        ].join(" ")}
-        style={{
-          whiteSpace: "pre-wrap",
-        }}
-      />
+      <EditorContent editor={editor} />
     </div>
   );
 }
