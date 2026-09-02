@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPropertyBySlug, getPropertyRooms, getSiteConfig } from "@/lib/data";
+import { getPropertyBySlug, getPropertyRooms, getSection, getSiteConfig } from "@/lib/data";
 import Hero from "@/app/_components/Home/Hero";
 import About from "@/app/_components/Home/About";
 import BnbRoomList from "@/_components/Property/BnbRoomList";
+import { getSiteUrl } from "@/app/lib/siteUrl";
 
 interface Props {
   params: Promise<{ propertySlug: string }>;
@@ -11,18 +12,45 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { propertySlug } = await params;
-  const [property, config] = await Promise.all([
+  const [property, config, heroSection] = await Promise.all([
     getPropertyBySlug(propertySlug),
     getSiteConfig(),
+    getSection(`${propertySlug}-hero`),
   ]);
   if (!property) return {};
   const siteName = config.site_name || "Dun Caan Holidays";
+  const title = `${property.name} | ${siteName}`;
+  const description = config[`${propertySlug}_meta_description`] || `Book ${property.name} on the Isle of Skye.`;
+  const url = `${getSiteUrl()}/${propertySlug}`;
+
+  const heroImage = heroSection?.images?.[0];
+  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+  const ogImage =
+    heroImage && cloudName
+      ? `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/${heroImage.publicId}`
+      : undefined;
+
   return {
-    title: `${property.name} | ${siteName}`,
-    description: config.meta_description || `Book ${property.name} on the Isle of Skye.`,
+    title,
+    description,
     alternates: { canonical: `/${propertySlug}` },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName,
+      type: "website",
+      ...(ogImage && { images: [{ url: ogImage, width: 1200, height: 630, alt: property.name }] }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(ogImage && { images: [ogImage] }),
+    },
   };
 }
+
 
 export default async function PropertyPage({ params }: Props) {
   const { propertySlug } = await params;
