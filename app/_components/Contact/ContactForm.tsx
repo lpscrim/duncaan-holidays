@@ -320,7 +320,7 @@ export default function Contact({
               <div>
                 <Button
                   onClick={handleClose}
-                  className="!min-h-[44px] !min-w-[44px] !gap-0 h-11 w-11 rounded-sm border border-border bg-secondary/40 text-lg font-medium text-foreground shadow-none transition hover:bg-secondary/70 hover:shadow-none hover:-translate-y-0 active:translate-y-0 active:scale-100"
+                  className="h-9 w-9 rounded-sm border border-border bg-secondary/40 text-md font-medium text-foreground shadow-none transition hover:bg-secondary/70 hover:shadow-none hover:-translate-y-0 active:translate-y-0 active:scale-100"
                   aria-label="Close contact form"
                 >
                   ✕
@@ -357,7 +357,7 @@ export default function Contact({
               <input type="hidden" name="form-type" value={propertyName ? "Booking enquiry" : "Contact"} />
               <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-              <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:gap-y-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="first-name"
