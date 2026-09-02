@@ -42,6 +42,8 @@ function HeroImage({ image, priority = false }: { image: { publicId: string; alt
           sizes="(max-width: 1024px) 100vw, 496px"
           className="object-cover"
           quality="auto"
+          format="auto"
+          dpr="auto"
         />
         <div className="bg-background/0 absolute inset-0" />
       </div>
@@ -58,7 +60,7 @@ function ExtraImagesGrid({ images, wideFirst }: { images: { publicId: string; al
         <div className={`relative aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden ${wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
           <CldImage src={a.publicId} alt={a.alt || "Room photo"} fill loading="lazy"
             sizes={wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
-            className="object-cover" quality="auto" />
+            className="object-cover" quality="auto" format="auto" dpr="auto" />
           <div className="bg-background/5 absolute inset-0" />
         </div>
       )}
@@ -66,7 +68,7 @@ function ExtraImagesGrid({ images, wideFirst }: { images: { publicId: string; al
         <div className={`relative aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden ${!wideFirst ? "md:col-span-2" : "md:aspect-auto"}`}>
           <CldImage src={b.publicId} alt={b.alt || "Room photo"} fill loading="lazy"
             sizes={!wideFirst ? "(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"}
-            className="object-cover" quality="auto" />
+            className="object-cover" quality="auto" format="auto" dpr="auto" />
           <div className="bg-background/5 absolute inset-0" />
         </div>
       )}

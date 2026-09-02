@@ -139,6 +139,8 @@ export default async function About({
                     sizes="(max-width: 768px) 100vw, 66vw"
                     className="h-full w-full object-cover"
                     quality="auto"
+                    format="auto"
+                    dpr="auto"
                   />
                 ) : (
                   <ImagePlaceholder className="h-full w-full" />
@@ -152,9 +154,11 @@ export default async function About({
                     alt={aboutImages[1].alt || "Property photo"}
                     fill
                     loading="lazy"
-                    sizes="33vw"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="h-full w-full object-cover"
                     quality="auto"
+                    format="auto"
+                    dpr="auto"
                   />
                   <div className="bg-background/5 absolute inset-0" />
                 </div>
@@ -170,9 +174,11 @@ export default async function About({
                       alt={aboutImages[2].alt || "Property photo"}
                       fill
                       loading="lazy"
-                      sizes="33vw"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="h-full w-full object-cover"
                       quality="auto"
+                      format="auto"
+                      dpr="auto"
                     />
                     <div className="bg-background/5 absolute inset-0" />
                   </div>
@@ -187,6 +193,8 @@ export default async function About({
                       sizes="(max-width: 768px) 100vw, 66vw"
                       className="h-full w-full object-cover"
                       quality="auto"
+                      format="auto"
+                      dpr="auto"
                     />
                     <div className="bg-background/5 absolute inset-0" />
                   </div>
@@ -206,6 +214,8 @@ export default async function About({
                       sizes="(max-width: 768px) 100vw, 66vw"
                       className="h-full w-full object-cover"
                       quality="auto"
+                      format="auto"
+                      dpr="auto"
                     />
                     <div className="bg-background/5 absolute inset-0" />
                   </div>
@@ -217,9 +227,11 @@ export default async function About({
                       alt={aboutImages[5].alt || "Property photo"}
                       fill
                       loading="lazy"
-                      sizes="33vw"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="h-full w-full object-cover"
                       quality="auto"
+                      format="auto"
+                      dpr="auto"
                     />
                     <div className="bg-background/5 absolute inset-0" />
                   </div>
