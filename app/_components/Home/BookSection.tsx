@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ContactButton from "@/_components/Contact/ContactButton";
@@ -17,6 +19,40 @@ export default function BookSection({
   bookingEnabled,
   contactPhone,
 }: BookSectionProps) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const payload: Record<string, string> = {};
+      formData.forEach((value, key) => {
+        if (typeof value === "string") payload[key] = value;
+      });
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error("Form submission failed");
+
+      setSubmitMessage("Thank you! Your message has been sent.");
+      form.reset();
+    } catch (error) {
+      console.error(error);
+      setSubmitMessage("Sorry, there was an error sending your message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section id="book" className="container mx-auto py-8 xl:py-16">
       <div className="relative isolate overflow-hidden rounded-sm border border-border bg-secondary/30 shadow-[0_25px_80px_rgba(15,23,42,0.12)]">
@@ -59,13 +95,20 @@ export default function BookSection({
                 </div>
               </div>
 
-              <form className="space-y-4">
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                <input type="hidden" name="form-type" value="Booking enquiry" />
+                <input type="hidden" name="property" value={propertyName ?? ""} />
+                <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label className="block text-sm text-foreground/80">
                     <span className="mb-2 block font-medium">First name</span>
                     <input
                       type="text"
-                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                      name="first-name"
+                      required
+                      disabled={isSubmitting}
+                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
                       placeholder="First name"
                     />
                   </label>
@@ -74,7 +117,10 @@ export default function BookSection({
                     <span className="mb-2 block font-medium">Last name</span>
                     <input
                       type="text"
-                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                      name="last-name"
+                      required
+                      disabled={isSubmitting}
+                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
                       placeholder="Last name"
                     />
                   </label>
@@ -86,7 +132,9 @@ export default function BookSection({
                       <span className="mb-2 block font-medium">Check-in</span>
                       <input
                         type="date"
-                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        name="check-in"
+                        disabled={isSubmitting}
+                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
                       />
                     </label>
 
@@ -94,19 +142,29 @@ export default function BookSection({
                       <span className="mb-2 block font-medium">Check-out</span>
                       <input
                         type="date"
-                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                        name="check-out"
+                        disabled={isSubmitting}
+                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
                       />
                     </label>
 
                     <label className="block text-sm text-foreground/80 sm:col-span-2">
                       <span className="mb-2 block font-medium">Guests</span>
                       {propertyName === "The Rest" ? (
-                        <select className="w-full rounded-md border border-border bg-secondary/40 px-2 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30">
+                        <select
+                          name="party-size"
+                          disabled={isSubmitting}
+                          className="w-full rounded-md border border-border bg-secondary/40 px-2 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
+                        >
                           <option>1 guest</option>
                           <option>2 guests</option>
                         </select>
                       ) : (
-                        <select className="w-full rounded-md border border-border bg-secondary/40 px-2 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30">
+                        <select
+                          name="party-size"
+                          disabled={isSubmitting}
+                          className="w-full rounded-md border border-border bg-secondary/40 px-2 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
+                        >
                           <option>1 guest</option>
                           <option>2 guests</option>
                           <option>3 guests</option>
@@ -124,7 +182,10 @@ export default function BookSection({
                     <span className="mb-2 block font-medium">Email</span>
                     <input
                       type="email"
-                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                      name="email"
+                      required
+                      disabled={isSubmitting}
+                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
                       placeholder="Email"
                     />
                   </label>
@@ -133,7 +194,9 @@ export default function BookSection({
                     <span className="mb-2 block font-medium">Phone number</span>
                     <input
                       type="tel"
-                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                      name="phone-number"
+                      disabled={isSubmitting}
+                      className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
                       placeholder="UK"
                     />
                   </label>
@@ -142,18 +205,26 @@ export default function BookSection({
                 <label className="block text-sm text-foreground/80">
                   <span className="mb-2 block font-medium">Message</span>
                   <textarea
+                    name="message"
                     rows={4}
-                    className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30"
+                    required
+                    disabled={isSubmitting}
+                    className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
                     placeholder="Message"
                   />
                 </label>
 
+                {submitMessage && (
+                  <p className="text-sm text-foreground/80">{submitMessage}</p>
+                )}
+
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+                    disabled={isSubmitting}
+                    className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110 disabled:opacity-50"
                   >
-                    Send
+                    {isSubmitting ? "Sending..." : "Send"}
                   </button>
                 </div>
               </form>

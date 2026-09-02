@@ -265,19 +265,15 @@ export default function Contact({
     const formData = new FormData(form);
 
     try {
-      const formParams = new URLSearchParams();
+      const payload: Record<string, string> = {};
       formData.forEach((value, key) => {
-        if (typeof value === "string") {
-          formParams.append(key, value);
-        } else if (value instanceof File) {
-          formParams.append(key, value.name);
-        }
+        payload[key] = typeof value === "string" ? value : value.name;
       });
 
-      const response = await fetch("/contact.html", {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formParams.toString(),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
 
       if (response.ok) {
@@ -353,15 +349,11 @@ export default function Contact({
 
             <form
               name="contact-1"
-              method="POST"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
               className="mx-auto mt-8 max-w-6xl sm:mt-16"
             >
-              <input type="hidden" name="form-name" value="contact-2" />
               <input type="hidden" name="form-type" value={propertyName ? "Booking enquiry" : "Contact"} />
-              <input type="hidden" name="bot-field" />
+              <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
               <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
                 <div>

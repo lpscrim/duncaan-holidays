@@ -56,6 +56,9 @@ BEDS24_WEBHOOK_SECRET="your-webhook-secret"
 NEXT_PUBLIC_BOOKING_ENABLED="true"
 SEED_ADMIN_EMAIL="admin@example.com"
 SEED_ADMIN_PASSWORD="your-password"
+RESEND_API_KEY="re_..."
+CONTACT_TO_EMAIL="you@yourdomain.com"
+CONTACT_FROM_EMAIL="Website <noreply@yourdomain.com>"
 ```
 
 4. Generate the Prisma client and sync the database:
@@ -113,6 +116,9 @@ Set these in Vercel under Project > Settings > Environment Variables:
 - `NEXT_PUBLIC_BOOKING_ENABLED`
 - `SEED_ADMIN_EMAIL`
 - `SEED_ADMIN_PASSWORD`
+- `RESEND_API_KEY`
+- `CONTACT_TO_EMAIL`
+- `CONTACT_FROM_EMAIL`
 
 Then deploy the repo and run:
 
