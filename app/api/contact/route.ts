@@ -39,6 +39,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Email is not configured." }, { status: 500 });
   }
 
+  // Supports multiple recipients via a comma-separated CONTACT_TO_EMAIL value.
+  const toEmails = toEmail.split(",").map((address) => address.trim()).filter(Boolean);
+
   const formType = String(body["form-type"] ?? "Contact");
   const phone = String(body["phone-number"] ?? "").trim();
   const country = String(body["country"] ?? "").trim();
@@ -73,7 +76,7 @@ export async function POST(request: NextRequest) {
   try {
     const { error } = await resend.emails.send({
       from: process.env.CONTACT_FROM_EMAIL ?? "Website <onboarding@resend.dev>",
-      to: toEmail,
+      to: toEmails,
       replyTo: email,
       subject: `${formType} from ${firstName} ${lastName}`,
       html,
