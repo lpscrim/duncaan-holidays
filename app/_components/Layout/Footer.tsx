@@ -28,7 +28,7 @@ export default function Footer({
   const currentProperty = properties.find((p) => p.slug === firstSegment) ?? null;
 
   return (
-    <footer className="w-full bg-foreground text-background pb-6 pt-10 px-4 sm:px-8">
+    <footer className="relative z-10 w-full bg-foreground text-background pb-6 pt-10 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col gap-6 items-center">
 
         {/* Property switcher */}
