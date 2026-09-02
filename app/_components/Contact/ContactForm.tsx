@@ -318,17 +318,19 @@ export default function Contact({
                 </DialogTitle>
               </div>
               <div>
-                <Button onClick={handleClose}>
-                  <p className="rounded-sm border border-border bg-secondary/40 px-2.5 py-1 text-sm font-medium text-foreground transition hover:bg-secondary/70">
-                    ✕
-                  </p>
+                <Button
+                  onClick={handleClose}
+                  className="!min-h-[44px] !min-w-[44px] !gap-0 h-11 w-11 rounded-sm border border-border bg-secondary/40 text-lg font-medium text-foreground shadow-none transition hover:bg-secondary/70 hover:shadow-none hover:-translate-y-0 active:translate-y-0 active:scale-100"
+                  aria-label="Close contact form"
+                >
+                  ✕
                 </Button>
               </div>
             </div>
 
             {!propertyName && (
               <div className="mx-auto max-w-2xl text-center">
-                <p className="mt-2 text-base leading-relaxed text-foreground/75 sm:text-lg">
+                <p className="hidden sm:block mt-2 text-base leading-relaxed text-foreground/75 sm:text-lg">
                   Please send us an email with any questions you have!
                   {contactPhone && <><br />Or call us on <span className="font-medium underline decoration-foreground/40 underline-offset-4">{contactPhone}</span></>}
                 </p>
@@ -402,7 +404,7 @@ export default function Contact({
                       Property &amp; dates
                     </p>
                     <div className="mt-2.5 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                      <div className="col-span-2 sm:col-span-1">
+                      <div className="col-span-2 sm:col-span-1 hidden sm:block">
                         <label
                           htmlFor="property"
                           className="block text-xs font-medium text-foreground/70"
