@@ -120,6 +120,17 @@ body {
   font-family: var(--font-karla), Helvetica, sans-serif;
 }
 
+/* Default visible keyboard focus indicator; components with their own focus styles override this. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--colour-primary);
+  outline-offset: 2px;
+}
+
 /* Shared command treatment for all admin actions. */
 .admin-controls button:not([role="switch"]) {
   background-color: var(--color-foreground);

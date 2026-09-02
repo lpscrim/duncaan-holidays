@@ -147,6 +147,7 @@ export default async function PropertyRoomsPage({ params }: Props) {
   })();
 
   return (
+    <main id="main-content">
     <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-24">
       <div className="text-center max-w-4xl mx-auto space-y-4 pt-12 pb-8 border-b border-foreground/20">
         <div className="px-4">
@@ -217,5 +218,6 @@ export default async function PropertyRoomsPage({ params }: Props) {
 
       <ThingsToKnowAccordion items={propertyThingsToKnow} />
     </section>
+    </main>
   );
 }

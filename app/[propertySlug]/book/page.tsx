@@ -56,7 +56,7 @@ export default async function PropertyBookPage({ params }: Props) {
   const minNights = property.minNights ?? 1;
 
   return (
-    <main className="min-h-screen bg-[--color-accent]/30 py-32 px-4">
+    <main id="main-content" className="min-h-screen bg-[--color-accent]/30 py-32 px-4">
       <div className="max-w-4xl mx-auto">
         <Link
           href={`/${propertySlug}`}

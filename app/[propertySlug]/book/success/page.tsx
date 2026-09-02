@@ -46,7 +46,7 @@ export default async function PropertyBookSuccessPage({
   const propertyName = booking?.property?.name ?? propertySlug;
 
   return (
-    <main className="min-h-screen bg-[--color-accent]/30 flex items-center justify-center px-4">
+    <main id="main-content" className="min-h-screen bg-[--color-accent]/30 flex items-center justify-center px-4">
       <div className="bg-accent rounded-2xl shadow-lg p-10 max-w-md w-full text-center">
         <div
           className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 ${

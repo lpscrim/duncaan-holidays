@@ -55,6 +55,12 @@ export default async function RootLayout({
       className="bg-foreground"
     >
       <body className="bg-foreground min-h-lvh overflow-x-hidden antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-500 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         {!isAdminRoute && <LenisScroll />}
           <Header
             siteName={config.site_name}

@@ -33,7 +33,7 @@ export default function Footer({
 
         {/* Property switcher */}
         {properties.length > 1 && (
-          <div className="flex flex-col items-center gap-2">
+          <nav aria-label="Switch property" className="flex flex-col items-center gap-2">
             <div className="flex flex-wrap justify-center gap-3">
               {properties.map((p) => {
                 const isCurrent = p.slug === currentProperty?.slug;
@@ -41,6 +41,7 @@ export default function Footer({
                   <Link
                     key={p.slug}
                     href={`/${p.slug}`}
+                    aria-current={isCurrent ? "page" : undefined}
                     className={`text-sm px-4 py-1.5 rounded-full border transition-colors ${
                       isCurrent
                         ? "border-accent/60 text-accent bg-accent/10 pointer-events-none"
@@ -53,7 +54,7 @@ export default function Footer({
               })}
             </div>
           
-          </div>
+          </nav>
         )}
 
         {/* Contact */}

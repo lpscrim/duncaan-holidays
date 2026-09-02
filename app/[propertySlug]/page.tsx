@@ -42,7 +42,7 @@ export default async function PropertyPage({ params }: Props) {
     const rooms = await getPropertyRooms(property.id);
     return (
       <div className="flex w-lvw font-sans">
-        <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
+        <main id="main-content" className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
           <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
           <About
             propertySlug={propertySlug}
@@ -59,7 +59,7 @@ export default async function PropertyPage({ params }: Props) {
 
   return (
     <div className="flex w-lvw font-sans">
-      <main className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
+      <main id="main-content" className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
         <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
         <About
           propertySlug={propertySlug}
