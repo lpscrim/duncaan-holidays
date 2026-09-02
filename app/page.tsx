@@ -24,7 +24,7 @@ export default async function Home() {
   const tagline = config.site_tagline || "";
 
   return (
-    <main id="main-content" className="relative isolate flex min-h-svh w-full flex-col items-center justify-around px-4 py-48 font-sans">
+    <main id="main-content" className="relative isolate flex min-h-lvh w-full flex-col items-center justify-around px-4 py-48 font-sans">
       <div
         className="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
         style={{
