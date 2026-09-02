@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = "https://hillsidehouseelgol.com";
+export const DEFAULT_SITE_URL = "https://duncaanholidays.com";
 
 export function getSiteUrl(): string {
   // Prefer an explicit env var for flexibility across environments.
