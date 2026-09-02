@@ -17,7 +17,7 @@ export default function Button({
 }) {
   return (
     <button
-      className={`inline-flex cursor-pointer rounded-sm shadow hover:brightness-110 hover:shadow-lg hover:-translate-y-px active:translate-y-0.5 active:shadow-md active:scale-98 duration-150 transition-all overflow-hidden ${className}`}
+      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-sm shadow transition-all duration-150 hover:brightness-110 hover:shadow-lg hover:-translate-y-px active:translate-y-0.5 active:shadow-md active:scale-98 overflow-hidden cursor-pointer ${className}`}
       onClick={onClick}
       type={type}
       style={style}

@@ -73,25 +73,21 @@ export default function HostSection({
             />
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Button className="rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
-                <Link
-                  href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
-                  className="text-foreground"
-                >
-                  View rooms
-                </Link>
-              </Button>
+              <Link
+                href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+              >
+                View rooms
+              </Link>
 
-              <Button className="rounded-sm border border-foreground/30 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground">
-                <Link
-                  href={reviewLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground"
-                >
-                  See our reviews on Airbnb
-                </Link>
-              </Button>
+              <Link
+                href={reviewLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-foreground/30 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+              >
+                See our reviews on Airbnb
+              </Link>
             </div>
 
             <Link
