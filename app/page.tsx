@@ -26,12 +26,12 @@ export default async function Home() {
   return (
     <main id="main-content" className="relative isolate flex min-h-lvh w-full flex-col items-start justify-items-start sm:justify-around px-4 py-24 sm:py-48 font-sans">
       <div
-        className="fixed inset-0 z-0 bg-cover bg-center"
+        className="fixed inset-x-0 top-0 h-lvh z-0 bg-cover bg-center"
         style={{
           backgroundImage: "url('/storr.webp')",
         }}
       />
-      <div className="absolute inset-0 z-0 bg-overlay" />
+      <div className="fixed inset-x-0 top-0 h-lvh z-0 bg-overlay" />
       <div className="relative z-10 mx-auto mb-32 xl:mb-64 w-full max-w-4xl text-center space-y-6">
         <h1 className="text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-background">{siteName}</h1>
         {tagline && <p className="text-xl sm:text-2xl xl:text-3xl text-background/80">{tagline}</p>}
