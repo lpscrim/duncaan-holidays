@@ -19,8 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   if (!property) return {};
   const siteName = config.site_name || "Dun Caan Holidays";
-  const title = `${property.name} | ${siteName}`;
-  const description = config[`${propertySlug}_meta_description`] || `Book ${property.name} on the Isle of Skye.`;
+  const title = `${property.name} | Isle of Skye Holiday Cottage | ${siteName}`;
+  const description =
+    config[`${propertySlug}_meta_description`] ||
+    `Book ${property.name}, a self-catering holiday cottage on the Isle of Skye, Scotland.`;
   const url = `${getSiteUrl()}/${propertySlug}`;
 
   const heroImage = heroSection?.images?.[0];
@@ -33,6 +35,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    keywords: [
+      "Isle of Skye accommodation",
+      `${property.name} Isle of Skye`,
+      "Isle of Skye holiday cottage",
+      "Skye self catering",
+    ],
     alternates: { canonical: `/${propertySlug}` },
     openGraph: {
       title,
@@ -65,12 +73,37 @@ export default async function PropertyPage({ params }: Props) {
 
   const tagline = config.site_tagline || undefined;
 
+  // Structured data ties this property to the Isle of Skye for local search relevance.
+  const lodgingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    name: property.name,
+    url: `${getSiteUrl()}/${propertySlug}`,
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Isle of Skye",
+      addressCountry: "GB",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: property.latitude,
+      longitude: property.longitude,
+    },
+    ...(property.nightlyRate > 0 && {
+      priceRange: `£${Math.round(property.nightlyRate / 100)}+`,
+    }),
+  };
+
   // BnB group: show room listing instead of booking CTA
   if (property.type === "group") {
     const rooms = await getPropertyRooms(property.id);
     return (
       <div className="flex w-lvw font-sans">
         <main id="main-content" className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingJsonLd) }}
+          />
           <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
           <About
             propertySlug={propertySlug}
@@ -88,6 +121,10 @@ export default async function PropertyPage({ params }: Props) {
   return (
     <div className="flex w-lvw font-sans">
       <main id="main-content" className="flex min-h-lvh w-full flex-col items-center justify-between px-4 lg:px-16">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingJsonLd) }}
+        />
         <Hero propertySlug={propertySlug} propertyName={property.name} tagline={tagline} />
         <About
           propertySlug={propertySlug}

@@ -11,24 +11,40 @@ type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
-  const siteName = config.site_name || "Your Property Name";
+  const siteName = config.site_name || "Dun Caan Holidays";
   const description =
     config.meta_description ||
     config.site_tagline ||
-    "A beautiful holiday rental property.";
+    "Holiday cottages and self-catering accommodation on the Isle of Skye, Scotland.";
 
   return {
-    title: siteName,
+    title: {
+      default: `${siteName} | Isle of Skye Holiday Accommodation`,
+      template: `%s | ${siteName}`,
+    },
     description,
+    keywords: [
+      "Isle of Skye accommodation",
+      "Isle of Skye holiday cottages",
+      "Isle of Skye self catering",
+      "places to stay Isle of Skye",
+      "Skye holiday rental",
+      siteName,
+    ],
     metadataBase: new URL(getSiteUrl()),
     alternates: { canonical: "/" },
     openGraph: {
-      title: siteName,
+      title: `${siteName} | Isle of Skye Holiday Accommodation`,
       description,
       url: "/",
       siteName,
       locale: "en_GB",
       type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${siteName} | Isle of Skye Holiday Accommodation`,
+      description,
     },
   };
 }
@@ -48,6 +64,24 @@ export default async function RootLayout({
   const propertyLinks: Array<{ slug: string; name: string }> = properties.map(
     (p: ActiveProperty) => ({ slug: p.slug, name: p.name }),
   );
+  const siteName = config.site_name || "Dun Caan Holidays";
+  const siteUrl = getSiteUrl();
+
+  // Site-wide structured data, boosts relevance for "Isle of Skye" searches.
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteName,
+    url: siteUrl,
+    description:
+      config.meta_description || "Holiday cottages and self-catering accommodation on the Isle of Skye, Scotland.",
+    areaServed: {
+      "@type": "Place",
+      name: "Isle of Skye, Scotland",
+    },
+    ...(config.contact_email && { email: config.contact_email }),
+    ...(config.contact_phone && { telephone: config.contact_phone }),
+  };
 
   return (
     <html
@@ -55,6 +89,12 @@ export default async function RootLayout({
       className="bg-foreground"
     >
       <body className="bg-foreground min-h-lvh overflow-x-hidden antialiased">
+        {!isAdminRoute && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          />
+        )}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-500 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg"

@@ -3,15 +3,37 @@ import { getActiveProperties, getSection, getSiteConfig } from "@/lib/data";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { Metadata } from "next";
 import {bookingEnabled} from "@/lib/features";
+import { getSiteUrl } from "@/app/lib/siteUrl";
 
 type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   const siteName = config.site_name || "Dun Caan Holidays";
+  const title = `Isle of Skye Holiday Cottages & Accommodation | ${siteName}`;
+  const description =
+    config.meta_description ||
+    `Book self-catering holiday cottages on the Isle of Skye, Scotland. ${siteName} offers comfortable, well-located accommodation for your Skye getaway.`;
+
   return {
-    title: siteName,
-    description: config.meta_description || "",
+    title,
+    description,
+    keywords: [
+      "Isle of Skye accommodation",
+      "Isle of Skye holiday cottages",
+      "places to stay on Skye",
+      "Skye self catering",
+      "Isle of Skye holiday let",
+    ],
+    alternates: { canonical: "/" },
+    openGraph: {
+      title,
+      description,
+      url: "/",
+      siteName,
+      locale: "en_GB",
+      type: "website",
+    },
   };
 }
 
@@ -29,10 +51,35 @@ export default async function Home() {
   );
 
   const siteName = config.site_name || "Skye Retreats";
-  const tagline = config.site_tagline || "";
+  const tagline = config.site_tagline || "Isle of Skye, Scotland";
+  const siteUrl = getSiteUrl();
+
+  // Structured data helps search engines associate each property with the Isle of Skye.
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: properties.map((property: ActiveProperty, index: number) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "LodgingBusiness",
+        name: property.name,
+        url: `${siteUrl}/${property.slug}`,
+        address: {
+          "@type": "PostalAddress",
+          addressRegion: "Isle of Skye",
+          addressCountry: "GB",
+        },
+      },
+    })),
+  };
 
   return (
     <main id="main-content" className="relative isolate flex min-h-lvh w-full flex-col items-start justify-items-start sm:justify-around px-4 py-24 sm:py-48 font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <div
         className="fixed inset-x-0 top-0 h-lvh z-0 bg-cover bg-center"
         style={{
@@ -41,8 +88,8 @@ export default async function Home() {
       />
       <div className="fixed inset-x-0 top-0 h-lvh z-0 bg-overlay" />
       <div className="relative z-10 mx-auto mb-32 xl:mb-64 w-full max-w-4xl text-center space-y-6">
-        <h1 className="text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-background">{siteName}</h1>
-        {tagline && <p className="text-xl sm:text-2xl xl:text-3xl text-background/80">{tagline}</p>}
+        <h1 className="text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white">{siteName}</h1>
+        <p className="text-2xl sm:text-3xl xl:text-4xl text-background">{tagline}</p>
       </div>
 
       {properties.length === 0 ? (
