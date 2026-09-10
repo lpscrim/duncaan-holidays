@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getActiveProperties, getSiteConfig } from "@/lib/data";
+import { getActiveProperties, getSection, getSiteConfig } from "@/lib/data";
+import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { Metadata } from "next";
 import {bookingEnabled} from "@/lib/features";
 
@@ -19,6 +20,13 @@ export default async function Home() {
     getActiveProperties(),
     getSiteConfig(),
   ]);
+
+  const heroSections = await Promise.all(
+    properties.map((property: ActiveProperty) => getSection(`${property.slug}-hero`))
+  );
+  const heroImageByPropertyId = new Map(
+    properties.map((property: ActiveProperty, index: number) => [property.id, heroSections[index]?.images?.[0]])
+  );
 
   const siteName = config.site_name || "Skye Retreats";
   const tagline = config.site_tagline || "";
@@ -40,41 +48,66 @@ export default async function Home() {
       {properties.length === 0 ? (
         <p className="relative z-10 text-sm text-subtle">No properties available at the moment.</p>
       ) : (
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-8 xl:gap-16">
-          {properties.map((property: ActiveProperty) => (
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-8 xl:gap-12">
+          {properties.map((property: ActiveProperty) => {
+            const heroImage = heroImageByPropertyId.get(property.id);
+            return (
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group relative flex min-h-40 w-full max-w-70 flex-col justify-between overflow-hidden rounded-md border border-white/20 bg-accent/70 hover:bg-accent/90 px-6 py-7 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(15,23,42,0.24)]"
+              className="group relative flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-white/20 bg-accent/70 hover:bg-accent/90 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_90px_rgba(15,23,42,0.22)]"
             >
-              <div className="relative">
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-foreground/60">
-                  {property.type === "group" ? "Property group" : "Stay with us"}
-                </p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
-                  {property.name}
-                </h2>
+              <div className="relative h-56 w-full overflow-hidden sm:h-64">
+                {heroImage ? (
+                  <CldImage
+                    src={heroImage.publicId}
+                    alt={heroImage.alt || property.name}
+                    fill
+                    crop="fill"
+                    gravity="auto"
+                    sizes="(max-width: 768px) 100vw, 448px"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    quality="auto"
+                    format="auto"
+                    dpr="auto"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-linear-to-br from-foreground/10 to-accent/40" />
+                )}
+                <div className="absolute inset-0 bg-linear-to-t from-foreground/55 via-foreground/10 to-transparent" />
               </div>
 
-              <div className="relative mt-6 flex items-end justify-between gap-3">
-                <div className="space-y-1">
-                  {bookingEnabled && property.nightlyRate > 0 && (
-                    <p className="text-sm text-foreground/70">
-                      From{" "}
-                      <span className="font-semibold text-foreground">
-                        £{Math.round(property.nightlyRate / 100)}
-                      </span>{" "}
-                      / night
-                    </p>
-                  )}
-
+              <div className="flex flex-1 flex-col justify-between px-6 py-6 sm:px-7 sm:py-7">
+                <div>
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-foreground/60">
+                    {property.type === "group" ? "Property group" : "Stay with us"}
+                  </p>
+                  <h2 className="mt-3 text-2xl sm:text-[2rem] font-semibold tracking-tight text-foreground">
+                    {property.name}
+                  </h2>
                 </div>
-                <span className="inline-flex items-center rounded-full bg-foreground px-3 py-1.5 text-sm font-semibold text-accent transition-transform duration-300 group-hover:translate-x-1">
-                  View
-                </span>
+
+                <div className="mt-7 flex items-end justify-between gap-3">
+                  <div className="space-y-1">
+                    {bookingEnabled && property.nightlyRate > 0 && (
+                      <p className="text-sm sm:text-base text-foreground/75">
+                        From{" "}
+                        <span className="font-semibold text-foreground">
+                          £{Math.round(property.nightlyRate / 100)}
+                        </span>{" "}
+                        / night
+                      </p>
+                    )}
+
+                  </div>
+                  <span className="inline-flex items-center rounded-full bg-foreground px-3.5 py-1.75 text-sm font-semibold text-accent transition-transform duration-300 group-hover:translate-x-1">
+                    View
+                  </span>
+                </div>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       )}
     </main>
