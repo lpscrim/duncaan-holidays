@@ -21,7 +21,6 @@ A modern Next.js booking and property-content site for a Scottish accommodation 
 - NextAuth
 - Stripe
 - Cloudinary
-- Vercel-ready deployment
 
 ## Local setup
 
