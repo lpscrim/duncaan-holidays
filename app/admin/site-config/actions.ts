@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 
+const LOCKED_ADMIN_EMAILS = new Set(["lpscrim@gmail.com"]);
+
 export async function updateSiteConfig(data: Record<string, string>) {
   const session = await auth();
   if (!session) throw new Error("Unauthorized");
@@ -27,6 +29,14 @@ export async function changeAdminPassword(data: {
   const session = await auth();
   if (!session?.user?.email) {
     return { success: false, error: "Unauthorized" };
+  }
+
+  const protectedAdminEmails = new Set(["lpscrim@gmail.com"]);
+  if (protectedAdminEmails.has(session.user.email.toLowerCase())) {
+    return {
+      success: false,
+      error: "This account password is protected and cannot be changed from the admin UI.",
+    };
   }
 
   const trimmedCurrent = data.currentPassword.trim();
