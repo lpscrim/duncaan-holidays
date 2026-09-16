@@ -75,7 +75,7 @@ export default async function Home() {
   };
 
   return (
-    <main id="main-content" className="relative isolate flex min-h-lvh w-full flex-col items-start justify-items-start sm:justify-around px-4 py-24 sm:py-48 font-sans">
+    <main id="main-content" className="relative isolate flex min-h-lvh w-full flex-col items-start justify-items-start sm:justify-around px-4 py-24  font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
@@ -87,7 +87,7 @@ export default async function Home() {
         }}
       />
       <div className="fixed inset-x-0 top-0 h-lvh z-0 bg-overlay" />
-      <div className="relative z-10 mx-auto mb-32 xl:mb-64 w-full max-w-4xl text-center space-y-6">
+      <div className="relative z-10 mx-auto mb-32 w-full max-w-4xl text-center space-y-6">
         <h1 className="text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white">{siteName}</h1>
         <p className="text-2xl sm:text-3xl xl:text-4xl text-background">{tagline}</p>
       </div>
@@ -132,9 +132,12 @@ export default async function Home() {
                   <h2 className="mt-3 text-2xl sm:text-[2rem] font-semibold tracking-tight text-foreground">
                     {property.name}
                   </h2>
+                  
                 </div>
+                
 
                 <div className="mt-7 flex items-end justify-between gap-3">
+                  
                   <div className="space-y-1">
                     {bookingEnabled && property.nightlyRate > 0 && (
                       <p className="text-sm sm:text-base text-foreground/75">
@@ -147,9 +150,7 @@ export default async function Home() {
                     )}
 
                   </div>
-                  <span className="inline-flex items-center rounded-full bg-foreground px-3.5 py-1.75 text-sm font-semibold text-accent transition-transform duration-300 group-hover:translate-x-1">
-                    View
-                  </span>
+                 
                 </div>
               </div>
             </Link>
