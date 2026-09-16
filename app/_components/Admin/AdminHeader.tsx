@@ -2,17 +2,27 @@
 
 import Link from "next/link";
 import { signOut } from "next-auth/react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { bookingEnabled } from "@/lib/features";
 
 export default function AdminHeader() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const navLinks = [
     { href: "/admin", label: "Dashboard" },
     ...(bookingEnabled ? [{ href: "/admin/bookings", label: "Bookings" }] : []),
     { href: "/", label: "Website" },
   ];
+
+  const handleSignOut = async () => {
+    try {
+      await signOut({ redirect: false });
+    } finally {
+      router.push("/admin/login");
+      router.refresh();
+    }
+  };
 
   return (
     <header className="bg-foreground text-background shadow-md">
@@ -39,7 +49,8 @@ export default function AdminHeader() {
             </nav>
           </div>
           <button
-            onClick={() => signOut({ callbackUrl: "/admin/login" })}
+            type="button"
+            onClick={handleSignOut}
             className="text-sm text-subtle hover:text-accent px-3 py-1.5 rounded hover:bg-overlay transition-colors cursor-pointer"
           >
             Sign out

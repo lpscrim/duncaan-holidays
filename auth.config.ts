@@ -2,6 +2,8 @@ import type { NextAuthConfig } from "next-auth";
 
 // Edge-safe config — no Prisma/DB imports, used only in proxy.ts
 export const authConfig: NextAuthConfig = {
+  trustHost: true,
+  secret: process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET,
   pages: {
     signIn: "/admin/login",
   },

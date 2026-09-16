@@ -11,7 +11,8 @@ export default function PasswordChangeForm() {
   const [success, setSuccess] = useState("");
   const [isPending, startTransition] = useTransition();
 
-  const handleSubmit = () => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setError("");
     setSuccess("");
 
@@ -41,7 +42,7 @@ export default function PasswordChangeForm() {
   };
 
   return (
-    <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-5">
+    <form onSubmit={handleSubmit} className="bg-accent rounded-lg shadow p-6 border border-soft space-y-5">
       <div>
         <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Admin Password</h2>
         <p className="text-xs text-muted mt-1">Update the password for the currently signed-in admin account.</p>
@@ -89,13 +90,12 @@ export default function PasswordChangeForm() {
       )}
 
       <button
-        type="button"
-        onClick={handleSubmit}
+        type="submit"
         disabled={isPending}
         className="bg-secondary text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-primary disabled:opacity-60 transition-colors cursor-pointer"
       >
         {isPending ? "Updating..." : "Update Password"}
       </button>
-    </div>
+    </form>
   );
 }
