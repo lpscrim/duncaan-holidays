@@ -310,11 +310,11 @@ export default function Contact({
           >
             <div className="relative mb-6 flex items-center justify-between gap-4 text-center">
               <div className="flex-1">
-                <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-foreground/60">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.30em] text-foreground/60">
                   {propertyName ? "Booking enquiry" : "Contact"}
                 </p>
                 <DialogTitle className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                  {propertyName ? `Book ${propertyName}` : "Message us"}
+                  {propertyName ? ` ${propertyName}` : "Message us"}
                 </DialogTitle>
               </div>
               <div>

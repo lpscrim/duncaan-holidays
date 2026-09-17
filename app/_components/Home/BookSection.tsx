@@ -78,7 +78,7 @@ export default function BookSection({
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-background/80 md:text-lg">
               {bookingDescription ||
-                "Contact us to check availability and make a booking. We look forward to welcoming you."}
+                "We take bookings by enquiry. Share your preferred dates and we’ll confirm availability."}
             </p>
           </div>
 
@@ -90,7 +90,7 @@ export default function BookSection({
                     {propertyName || "Property"}
                   </p>
                   <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-                    Book your stay
+                    Enquire about your stay
                   </h3>
                 </div>
               </div>
@@ -99,6 +99,10 @@ export default function BookSection({
                 <input type="hidden" name="form-type" value="Booking enquiry" />
                 <input type="hidden" name="property" value={propertyName ?? ""} />
                 <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground/60">
+                  Bookings by enquiry
+                </p>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label className="block text-sm text-foreground/80">
@@ -253,12 +257,12 @@ export default function BookSection({
               ) : (
                 <div className="flex justify-center">
                   <ContactButton
-                    aria-label="Book Now"
+                    aria-label="Send enquiry"
                     className="w-full max-w-sm rounded-sm bg-primary px-8 text-center py-4 text-md font-semibold shadow-sm uppercase tracking-wide text-foreground"
                     contactPhone={contactPhone ?? undefined}
                     propertyName={propertyName}
                   >
-                    Book now
+                    Send enquiry
                   </ContactButton>
                 </div>
               )}
