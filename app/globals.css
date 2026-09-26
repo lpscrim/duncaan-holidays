@@ -151,8 +151,9 @@ textarea:focus-visible,
   --rdp-accent-background-color: transparent;
   --rdp-day-font: inherit;
   --rdp-selected-font: var(--color-foreground);
-  --rdp-day-button-size: 2.15rem;
-  --rdp-cell-size: 2.4rem;
+  /* Shrinks on short viewports (e.g. laptops with less vertical space) instead of forcing scroll */
+  --rdp-day-button-size: clamp(1.6rem, 4.2dvh, 2rem);
+  --rdp-cell-size: clamp(1.6rem, 4.2dvh, 2rem);
   --rdp-selected-border: 1.5px solid var(--color-foreground);
   --rdp-range_middle-background-color: transparent;
   --rdp-range_start-background: transparent;
