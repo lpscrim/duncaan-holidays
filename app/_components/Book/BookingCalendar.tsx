@@ -23,10 +23,12 @@ export default function BookingCalendar({
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
+  const toLocalDate = (value: Date) =>
+    new Date(value.getFullYear(), value.getMonth(), value.getDate());
+
   const normalizeBlockedRange = (checkIn: string, checkOut: string) => {
-    const from = new Date(checkIn);
-    const to = new Date(checkOut);
-    to.setHours(0, 0, 0, 0);
+    const from = toLocalDate(new Date(checkIn));
+    const to = toLocalDate(new Date(checkOut));
     to.setDate(to.getDate() - 1);
     return { from, to };
   };
