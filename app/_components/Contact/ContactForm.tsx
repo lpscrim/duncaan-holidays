@@ -1,7 +1,9 @@
   "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import type { DateRange } from "react-day-picker";
 import Button from "../UI/Button";
+import BookingCalendar from "@/_components/Book/BookingCalendar";
 import {
   Dialog,
   DialogBackdrop,
@@ -243,14 +245,27 @@ export default function Contact({
   setOpen,
   contactPhone,
   propertyName,
+  propertySlug,
 }: {
   open: boolean;
   setOpen: (value: boolean) => void;
   contactPhone?: string;
   propertyName?: string;
+  propertySlug?: string;
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
+  const [range, setRange] = useState<DateRange | undefined>();
+  const [blockedRanges, setBlockedRanges] = useState<{ checkIn: string; checkOut: string }[]>([]);
+
+  useEffect(() => {
+    if (!propertySlug) return;
+
+    fetch(`/api/bookings/${propertySlug}/blocked-dates`)
+      .then((r) => r.json())
+      .then(setBlockedRanges)
+      .catch(() => {});
+  }, [propertySlug]);
 
   const handleClose = () => {
     setOpen(false);
@@ -403,72 +418,58 @@ export default function Contact({
                     <p className="text-sm/6 font-semibold text-foreground">
                       Property &amp; dates
                     </p>
-                    <div className="mt-2.5 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                      <div className="col-span-2 sm:col-span-1 hidden sm:block">
-                        <label
-                          htmlFor="property"
-                          className="block text-xs font-medium text-foreground/70"
-                        >
-                          Property
-                        </label>
+                    <div className="mt-2.5 grid grid-cols-1 gap-4">
+                      <div className="rounded-md border border-border bg-secondary/20 p-3">
                         <input
-                          id="property"
+                          type="hidden"
                           name="property"
-                          type="text"
-                          defaultValue={propertyName}
-                          disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
+                          value={propertyName}
                         />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="check-in"
-                          className="block text-xs font-medium text-foreground/70"
-                        >
-                          Check-in
-                        </label>
                         <input
-                          id="check-in"
+                          type="hidden"
                           name="check-in"
-                          type="date"
-                          disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
+                          value={range?.from ? range.from.toISOString().slice(0, 10) : ""}
                         />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="check-out"
-                          className="block text-xs font-medium text-foreground/70"
-                        >
-                          Check-out
-                        </label>
                         <input
-                          id="check-out"
+                          type="hidden"
                           name="check-out"
-                          type="date"
-                          disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
+                          value={range?.to ? range.to.toISOString().slice(0, 10) : ""}
                         />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="party-size"
-                          className="block text-xs font-medium text-foreground/70"
-                        >
-                          Guests
-                        </label>
-                        <input
-                          id="party-size"
-                          name="party-size"
-                          type="number"
-                          min={1}
-                          step={1}
-                          inputMode="numeric"
-                          disabled={isSubmitting}
-                          className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
+                        <BookingCalendar
+                          selected={range}
+                          onSelect={setRange}
+                          blockedRanges={blockedRanges}
+                          numberOfMonths={1}
+                          compact
                         />
+                        {range?.from && range?.to && (
+                          <p className="mt-2 text-xs text-foreground/70">
+                            {range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → {range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                          </p>
+                        )}
                       </div>
                     </div>
+                  </div>
+                )}
+
+                {propertyName && (
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="party-size"
+                      className="block text-xs font-medium text-foreground/70"
+                    >
+                      Guests
+                    </label>
+                    <input
+                      id="party-size"
+                      name="party-size"
+                      type="number"
+                      min={1}
+                      step={1}
+                      inputMode="numeric"
+                      disabled={isSubmitting}
+                      className="mt-1 block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
+                    />
                   </div>
                 )}
 

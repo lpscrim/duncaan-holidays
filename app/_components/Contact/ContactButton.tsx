@@ -11,6 +11,7 @@ export default function ContactButton({
   style,
   contactPhone,
   propertyName,
+  propertySlug,
   ...props
 }: Readonly<{
   children: React.ReactNode;
@@ -18,6 +19,7 @@ export default function ContactButton({
   style?: React.CSSProperties;
   contactPhone?: string;
   propertyName?: string;
+  propertySlug?: string;
   [key: string]: unknown;
 }>) {
   const [open, setOpen] = useState(false);
@@ -33,7 +35,13 @@ export default function ContactButton({
         {children}
       </Button>
 
-      <Contact open={open} setOpen={setOpen} contactPhone={contactPhone} propertyName={propertyName} />
+      <Contact
+        open={open}
+        setOpen={setOpen}
+        contactPhone={contactPhone}
+        propertyName={propertyName}
+        propertySlug={propertySlug}
+      />
     </span>
   );
 }
