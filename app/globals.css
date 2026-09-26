@@ -3,9 +3,11 @@
 
 html {
   scrollbar-gutter: stable;
+  font-size: calc(16px * 0.75);
 }
 
 :root {
+  --app-scale: 0.75;
   --font-karla: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-jost: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-jakarta: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
