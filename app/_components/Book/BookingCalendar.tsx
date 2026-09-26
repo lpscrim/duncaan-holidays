@@ -38,6 +38,10 @@ export default function BookingCalendar({
     ...blockedRanges.map(({ checkIn, checkOut }) => normalizeBlockedRange(checkIn, checkOut)),
   ];
 
+  const firstBlockedMonth = blockedRanges.length
+    ? new Date(new Date(blockedRanges[0].checkIn).getFullYear(), new Date(blockedRanges[0].checkIn).getMonth(), 1)
+    : today;
+
   return (
     <div className="flex flex-col items-center">
       <div
@@ -49,6 +53,7 @@ export default function BookingCalendar({
           selected={selected}
           onSelect={onSelect}
           disabled={disabled}
+          defaultMonth={firstBlockedMonth}
           numberOfMonths={numberOfMonths}
           showOutsideDays
           fixedWeeks
