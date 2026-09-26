@@ -164,12 +164,11 @@ export default function BookSection({
                         numberOfMonths={1}
                         compact
                       />
-                      {range?.from && range?.to && (
-                        <p className="mt-1 text-xs text-foreground/70">
-                          {range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} →{" "}
-                          {range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                        </p>
-                      )}
+                      <p className="mt-2 text-sm font-medium text-foreground/80">
+                        {range?.from && range?.to
+                          ? `${range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → ${range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
+                          : "Select your check-in and check-out dates"}
+                      </p>
                     </div>
 
                     <label className="block text-sm text-foreground/80">

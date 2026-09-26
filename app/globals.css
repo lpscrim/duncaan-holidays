@@ -147,10 +147,130 @@ textarea:focus-visible,
 
 /* react-day-picker theme overrides */
 .rdp-root {
-  --rdp-accent-color: var(--color-primary);
-  --rdp-accent-background-color: var(--color-accent);
+  --rdp-accent-color: var(--color-foreground);
+  --rdp-accent-background-color: transparent;
   --rdp-day-font: inherit;
+  --rdp-selected-font: var(--color-foreground);
+  --rdp-day-button-size: 2.15rem;
+  --rdp-cell-size: 2.4rem;
+  --rdp-selected-border: 1.5px solid var(--color-foreground);
+  --rdp-range_middle-background-color: transparent;
+  --rdp-range_start-background: transparent;
+  --rdp-range_end-background: transparent;
+  --rdp-range_start-date-background-color: transparent;
+  --rdp-range_end-date-background-color: transparent;
+  --rdp-range_start-color: var(--color-foreground);
+  --rdp-range_end-color: var(--color-foreground);
+  --rdp-range_middle-color: var(--color-foreground);
   font-family: var(--font-karla), Helvetica, sans-serif;
+}
+
+.rdp {
+  --rdp-day_button-border-radius: 9999px;
+}
+
+.rdp-months {
+  align-items: flex-start;
+}
+
+.rdp-month {
+  margin: 0;
+}
+
+.rdp-caption {
+  padding: 0 0 0.5rem;
+}
+
+.rdp-caption_label {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.rdp-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rdp-nav_button {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid rgb(var(--rgb-foreground) / 0.18);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--color-foreground);
+  opacity: 1;
+  transition: background-color var(--motion-base), border-color var(--motion-base), transform var(--motion-fast);
+}
+
+.rdp-nav_button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgb(var(--rgb-foreground) / 0.28);
+}
+
+.rdp-nav_button svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.rdp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0.1rem 0.2rem;
+}
+
+.rdp-head_cell {
+  padding: 0.15rem 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--rgb-foreground));
+}
+
+.rdp-day {
+  padding: 0;
+  font-size: 1rem;
+}
+
+.rdp-day_button {
+  width: var(--rdp-day-button-size);
+  height: var(--rdp-day-button-size);
+  border-radius: var(--rdp-day_button-border-radius);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-foreground);
+  transition: background-color var(--motion-base), color var(--motion-base), border-color var(--motion-base), transform var(--motion-fast);
+}
+
+.rdp-day_button:hover:not(:disabled) {
+  background: rgba(253, 185, 121, 0.18);
+  border-color: rgba(8, 10, 8, 0.16);
+}
+
+.rdp-selected .rdp-day_button,
+.rdp-range_start .rdp-day_button,
+.rdp-range_end .rdp-day_button,
+.rdp-range_middle .rdp-day_button {
+  background: var(--color-foreground) !important;
+  color: white !important;
+  border: 1.5px solid var(--color-foreground) !important;
+  box-shadow: none;
+  border-radius: 9999px;
+}
+
+.rdp-today .rdp-day_button {
+  border-color: rgba(8, 10, 8, 0.28);
+}
+
+.rdp-outside .rdp-day_button {
+  opacity: 0.5;
+}
+
+.rdp-disabled .rdp-day_button {
+  opacity: 0.4;
+  background: rgba(8, 10, 8, 0.04);
+  color: rgba(8, 10, 8, 0.5);
 }
 
 H1, H2, H6, H3, H4, H5 {

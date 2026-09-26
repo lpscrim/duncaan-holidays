@@ -45,7 +45,7 @@ export default function BookingCalendar({
   return (
     <div className="flex flex-col items-center">
       <div
-        className={`w-full bg-accent rounded-lg flex justify-center ${compact ? "py-4 px-2" : "py-8 px-8"}`}
+        className={`w-full rounded-md border border-border bg-secondary/40 flex justify-center ${compact ? "py-4 px-2" : "py-8 px-8"}`}
         style={{ minHeight: compact ? "auto" : "22rem" }}
       >
         <DayPicker
