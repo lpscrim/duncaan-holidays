@@ -23,12 +23,17 @@ export default function BookingCalendar({
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
+  const normalizeBlockedRange = (checkIn: string, checkOut: string) => {
+    const from = new Date(checkIn);
+    const to = new Date(checkOut);
+    to.setHours(0, 0, 0, 0);
+    to.setDate(to.getDate() - 1);
+    return { from, to };
+  };
+
   const disabled = [
     { before: today },
-    ...blockedRanges.map(({ checkIn, checkOut }) => ({
-      from: new Date(checkIn),
-      to: new Date(checkOut),
-    })),
+    ...blockedRanges.map(({ checkIn, checkOut }) => normalizeBlockedRange(checkIn, checkOut)),
   ];
 
   return (
