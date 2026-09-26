@@ -85,9 +85,9 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
         {/* Scroll indicator */}
         <div
           aria-hidden="true"
-          className="absolute bottom-20 left-1/2 -translate-x-1/2 animate-bounce pointer-events-none"
+          className="absolute bottom-40 left-1/2 -translate-x-1/2 animate-bounce pointer-events-none"
         >
-          <ChevronDownIcon className="size-6 text-accent/60" strokeWidth={1.5} />
+          <ChevronDownIcon className="size-5 text-background/60" strokeWidth={2} />
         </div>
       </div>
     </section>
