@@ -1,8 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import type { DateRange } from "react-day-picker";
 import ContactButton from "@/_components/Contact/ContactButton";
+import BookingCalendar from "@/_components/Book/BookingCalendar";
 
 type BookSectionProps = {
   propertyName?: string;
@@ -21,9 +23,25 @@ export default function BookSection({
 }: BookSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
+  const [range, setRange] = useState<DateRange | undefined>();
+  const [blockedRanges, setBlockedRanges] = useState<
+    { checkIn: string; checkOut: string }[]
+  >([]);
+
+  useEffect(() => {
+    if (!propertySlug) return;
+    fetch(`/api/bookings/${propertySlug}/blocked-dates`)
+      .then((r) => r.json())
+      .then(setBlockedRanges)
+      .catch(() => {});
+  }, [propertySlug]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!range?.from || !range?.to) {
+      setSubmitMessage("Please select your check-in and check-out dates.");
+      return;
+    }
     setIsSubmitting(true);
 
     const form = e.currentTarget;
@@ -45,6 +63,7 @@ export default function BookSection({
 
       setSubmitMessage("Thank you! Your message has been sent.");
       form.reset();
+      setRange(undefined);
     } catch (error) {
       console.error(error);
       setSubmitMessage("Sorry, there was an error sending your message. Please try again.");
@@ -131,28 +150,29 @@ export default function BookSection({
                 </div>
 
                 <div className="rounded-md border border-border bg-secondary/20 p-3">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <label className="block text-sm text-foreground/80">
-                      <span className="mb-2 block font-medium">Check-in</span>
-                      <input
-                        type="date"
-                        name="check-in"
-                        disabled={isSubmitting}
-                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
+                  <div className="grid grid-cols-1 gap-3">
+                    <div>
+                      <span className="mb-2 block text-sm font-medium text-foreground/80">
+                        Check-in / Check-out
+                      </span>
+                      <input type="hidden" name="check-in" value={range?.from ? range.from.toISOString().slice(0, 10) : ""} />
+                      <input type="hidden" name="check-out" value={range?.to ? range.to.toISOString().slice(0, 10) : ""} />
+                      <BookingCalendar
+                        selected={range}
+                        onSelect={setRange}
+                        blockedRanges={blockedRanges}
+                        numberOfMonths={1}
+                        compact
                       />
-                    </label>
+                      {range?.from && range?.to && (
+                        <p className="mt-1 text-xs text-foreground/70">
+                          {range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} →{" "}
+                          {range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                        </p>
+                      )}
+                    </div>
 
                     <label className="block text-sm text-foreground/80">
-                      <span className="mb-2 block font-medium">Check-out</span>
-                      <input
-                        type="date"
-                        name="check-out"
-                        disabled={isSubmitting}
-                        className="w-full rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-foreground/30 disabled:opacity-50"
-                      />
-                    </label>
-
-                    <label className="block text-sm text-foreground/80 sm:col-span-2">
                       <span className="mb-2 block font-medium">Guests</span>
                       {propertyName === "The Rest" ? (
                         <select

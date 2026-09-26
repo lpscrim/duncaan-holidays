@@ -8,6 +8,8 @@ interface BookingCalendarProps {
   onSelect: (range: DateRange | undefined) => void;
   blockedRanges: { checkIn: string; checkOut: string }[];
   minNights?: number;
+  numberOfMonths?: number;
+  compact?: boolean;
 }
 
 export default function BookingCalendar({
@@ -15,6 +17,8 @@ export default function BookingCalendar({
   onSelect,
   blockedRanges,
   minNights = 1,
+  numberOfMonths = 2,
+  compact = false,
 }: BookingCalendarProps) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -29,13 +33,16 @@ export default function BookingCalendar({
 
   return (
     <div className="flex flex-col items-center">
-      <div className="w-full bg-accent py-8 px-8 rounded-lg flex justify-center" style={{ minHeight: "22rem" }}>
+      <div
+        className={`w-full bg-accent rounded-lg flex justify-center ${compact ? "py-4 px-2" : "py-8 px-8"}`}
+        style={{ minHeight: compact ? "auto" : "22rem" }}
+      >
         <DayPicker
           mode="range"
           selected={selected}
           onSelect={onSelect}
           disabled={disabled}
-          numberOfMonths={2}
+          numberOfMonths={numberOfMonths}
           showOutsideDays
           fixedWeeks
         />
