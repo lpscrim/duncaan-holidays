@@ -1,12 +1,13 @@
-import Link from "next/link";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
-import { getSection, getSiteConfig, type ImageData } from "@/lib/data";
+import { getSection, getSiteConfig } from "@/lib/data";
 import { bookingEnabled } from "@/lib/features";
 import Reviews from "@/app/_components/Home/Reviews";
 import LocationSection from "@/_components/Home/LocationSection";
 import HostSection from "@/_components/Home/HostSection";
 import BookSection from "@/_components/Home/BookSection";
+import FeatureSection from "@/_components/Home/FeatureSection";
 import { formatRichText } from "@/lib/formatText";
+import { DEFAULT_FEATURE_GROUPS_BY_PROPERTY } from "@/lib/defaultFeatureGroups";
 
 const DEFAULT_HOST_FACTS = [
   "Lives in Sconser, Isle of Skye",
@@ -56,8 +57,6 @@ export default async function About({
     ]);
 
   const aboutImages = aboutSection?.images ?? [];
-  const locationImages = locationSection?.images ?? [];
-  const hostImages = hostSection?.images ?? [];
 
   const metadata = (() => {
     try {
@@ -74,8 +73,12 @@ export default async function About({
     }
   })();
   const stats: { label: string; value: string }[] = metadata.stats ?? [];
+  const featureGroups: Array<{ title: string; items: string[] }> =
+    Array.isArray(metadata.featureGroups) && metadata.featureGroups.length > 0
+      ? metadata.featureGroups
+      : (propertySlug ? DEFAULT_FEATURE_GROUPS_BY_PROPERTY[propertySlug] ?? [] : []);
+  const features: { label: string }[] = metadata.features ?? [];
   const hostFacts: string[] = hostMetadata.facts ?? DEFAULT_HOST_FACTS;
-  const hostImage = hostImages[0];
   const reviewLink = propertySlug
     ? (DEFAULT_REVIEW_LINKS[propertySlug] ??
       "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all")
@@ -241,6 +244,8 @@ export default async function About({
           </div>
         )}
       </section>
+      <FeatureSection groups={featureGroups} features={features} />
+
       <LocationSection
         propertyName={propertyName}
         latitude={latitude}

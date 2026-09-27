@@ -79,7 +79,7 @@ function ExtraImagesGrid({ images, wideFirst }: { images: { publicId: string; al
 export default async function PropertyRoomsPage({ params }: Props) {
   const { propertySlug } = await params;
 
-  const [property, roomSections, aboutSection, config] = await Promise.all([
+  const [property, roomSections, , config] = await Promise.all([
     getPropertyBySlug(propertySlug),
     getPropertyRoomSections(propertySlug),
     getSection(`${propertySlug}-about`),
@@ -99,10 +99,6 @@ export default async function PropertyRoomsPage({ params }: Props) {
 
   if (!property || !property.isActive) notFound();
 
-  const aboutMetadata = (() => {
-    try { return JSON.parse(aboutSection?.metadata ?? "{}"); } catch { return {}; }
-  })();
-  const features: { label: string }[] = aboutMetadata.features ?? [];
   const roomsIntro = config[`${propertySlug}_rooms_intro`] || `Explore all that ${property.name} has to offer.`;
 
   const propertyThingsToKnow = (() => {
@@ -197,24 +193,6 @@ export default async function PropertyRoomsPage({ params }: Props) {
           </div>
         );
       })}
-
-      {features.length > 0 && (
-        <div className="py-8 xl:py-12 rounded-lg bg-foreground text-background">
-          <h3 className="px-6 sm:px-12 text-background mb-6 text-lg font-semibold tracking-wide xl:text-xl">
-            {aboutSection?.subtitle || "FEATURES & AMENITIES"}
-          </h3>
-          <div className="px-8 sm:px-16 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
-            {features.map((f, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <svg className="text-primary h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span className="text-sm font-medium">{f.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       <ThingsToKnowAccordion items={propertyThingsToKnow} />
     </section>

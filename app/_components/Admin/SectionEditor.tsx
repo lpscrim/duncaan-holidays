@@ -8,6 +8,7 @@ import {
 import ImageUploader from "./ImageUploader";
 import ImageGrid from "./ImageGrid";
 import RichTextEditor from "./RichTextEditor";
+import { getDefaultFeatureGroupsForSection } from "@/lib/defaultFeatureGroups";
 
 const DESCRIPTION_HINT = "Use the toolbar to format text, add lists, and create paragraphs visually.";
 
@@ -59,6 +60,21 @@ export default function SectionEditor({ section }: SectionEditorProps) {
     }
   })();
   const [features, setFeatures] = useState(initialFeatures);
+  const initialFeatureGroups: { title: string; items: string[] }[] = (() => {
+    try {
+      const parsed = JSON.parse(section.metadata ?? "{}");
+      if (Array.isArray(parsed.featureGroups) && parsed.featureGroups.length > 0) {
+        return parsed.featureGroups;
+      }
+      if (section.slug === "about" || section.slug.endsWith("-about")) {
+        return getDefaultFeatureGroupsForSection(section.slug);
+      }
+      return [];
+    } catch {
+      return [];
+    }
+  })();
+  const [featureGroups, setFeatureGroups] = useState(initialFeatureGroups);
   const initialFacts: string[] = (() => {
     try {
       return JSON.parse(section.metadata ?? "{}").facts ?? [];
@@ -82,7 +98,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
           ? JSON.stringify({
               ...JSON.parse(section.metadata || "{}"),
               ...(section.slug === "about" || section.slug.endsWith("-about")
-                ? { stats, features }
+                ? { stats, features, featureGroups }
                 : {}),
               ...(section.slug === "host" || section.slug.endsWith("-host")
                 ? { facts }
@@ -261,47 +277,156 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               Features &amp; Amenities
             </h2>
             <button
-              onClick={() => setFeatures((prev) => [...prev, { label: "" }])}
+              onClick={() =>
+                setFeatureGroups((prev) => [...prev, { title: "", items: [""] }])
+              }
               className="text-sm text-secondary hover:text-primary font-medium cursor-pointer"
             >
-              + Add feature
+              + Add group
             </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {features.map((f, i) => (
-              <div key={i} className="flex gap-2 items-center">
-                <input
-                  type="text"
-                  value={f.label}
-                  onChange={(e) =>
-                    setFeatures((prev) =>
-                      prev.map((x, j) =>
-                        j === i ? { label: e.target.value } : x,
-                      ),
-                    )
-                  }
-                  placeholder="e.g. Free WiFi"
-                  className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-                <button
-                  onClick={() =>
-                    setFeatures((prev) => prev.filter((_, j) => j !== i))
-                  }
-                  className="text-subtle hover:text-button transition-colors text-lg leading-none cursor-pointer"
-                  title="Remove"
-                >
-                  ✕
-                </button>
+
+          <div className="space-y-4">
+            {featureGroups.map((group, groupIndex) => (
+              <div key={groupIndex} className="rounded-md border border-strong bg-background p-3">
+                <div className="mb-3 flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={group.title}
+                    onChange={(e) =>
+                      setFeatureGroups((prev) =>
+                        prev.map((g, i) =>
+                          i === groupIndex ? { ...g, title: e.target.value } : g,
+                        ),
+                      )
+                    }
+                    placeholder="Group title e.g. Bathroom"
+                    className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                  <button
+                    onClick={() =>
+                      setFeatureGroups((prev) => prev.filter((_, i) => i !== groupIndex))
+                    }
+                    className="text-subtle hover:text-button transition-colors text-lg leading-none cursor-pointer"
+                    title="Remove group"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="space-y-2">
+                  {group.items.map((item, itemIndex) => (
+                    <div key={`${groupIndex}-${itemIndex}`} className="flex gap-2 items-center">
+                      <input
+                        type="text"
+                        value={item}
+                        onChange={(e) =>
+                          setFeatureGroups((prev) =>
+                            prev.map((g, i) =>
+                              i === groupIndex
+                                ? {
+                                    ...g,
+                                    items: g.items.map((x, j) =>
+                                      j === itemIndex ? e.target.value : x,
+                                    ),
+                                  }
+                                : g,
+                            ),
+                          )
+                        }
+                        placeholder="e.g. Hairdryer"
+                        className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                      />
+                      <button
+                        onClick={() =>
+                          setFeatureGroups((prev) =>
+                            prev.map((g, i) =>
+                              i === groupIndex
+                                ? {
+                                    ...g,
+                                    items: g.items.filter((_, j) => j !== itemIndex),
+                                  }
+                                : g,
+                            ),
+                          )
+                        }
+                        className="text-subtle hover:text-button transition-colors text-lg leading-none cursor-pointer"
+                        title="Remove item"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    onClick={() =>
+                      setFeatureGroups((prev) =>
+                        prev.map((g, i) =>
+                          i === groupIndex ? { ...g, items: [...g.items, ""] } : g,
+                        ),
+                      )
+                    }
+                    className="text-sm text-secondary hover:text-primary font-medium cursor-pointer"
+                  >
+                    + Add item
+                  </button>
+                </div>
               </div>
             ))}
-            {features.length === 0 && (
-              <p className="text-sm text-subtle italic col-span-2">
-                No features yet. Click &ldquo;+ Add feature&rdquo; to add one.
+
+            {featureGroups.length === 0 && (
+              <p className="text-sm text-subtle italic">
+                No grouped features yet. Click &ldquo;+ Add group&rdquo; to create one.
               </p>
             )}
           </div>
+
+          <div className="mt-6 border-t border-strong pt-4">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-strong">Simple features fallback</h3>
+              <button
+                onClick={() => setFeatures((prev) => [...prev, { label: "" }])}
+                className="text-sm text-secondary hover:text-primary font-medium cursor-pointer"
+              >
+                + Add feature
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {features.map((f, i) => (
+                <div key={i} className="flex gap-2 items-center">
+                  <input
+                    type="text"
+                    value={f.label}
+                    onChange={(e) =>
+                      setFeatures((prev) =>
+                        prev.map((x, j) =>
+                          j === i ? { label: e.target.value } : x,
+                        ),
+                      )
+                    }
+                    placeholder="e.g. Free WiFi"
+                    className="flex-1 rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  />
+                  <button
+                    onClick={() =>
+                      setFeatures((prev) => prev.filter((_, j) => j !== i))
+                    }
+                    className="text-subtle hover:text-button transition-colors text-lg leading-none cursor-pointer"
+                    title="Remove"
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+              {features.length === 0 && (
+                <p className="text-sm text-subtle italic col-span-2">
+                  No simple features yet. This is only used if you leave grouped features empty.
+                </p>
+              )}
+            </div>
+          </div>
+
           <p className="text-xs text-subtle mt-3">
-            Saved along with the text content above.
+            Grouped features are used by the public feature accordion. The flat list remains as a fallback.
           </p>
         </div>
       )}

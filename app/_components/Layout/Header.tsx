@@ -83,12 +83,12 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
               <Link href={bookHref} className={navLinkClass}>BOOK</Link>
             ) : (
               <ContactButton
-                aria-label="Stay"
+                aria-label="Book"
                 className={navLinkClass}
                 contactPhone={contactPhone}
                 propertyName={currentProperty?.name}
               >
-                STAY
+                BOOK
               </ContactButton>
             )}
 

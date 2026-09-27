@@ -5,6 +5,7 @@ dotenvConfig({ path: ".env" });
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
+import { DEFAULT_FEATURE_GROUPS_BY_PROPERTY } from "../lib/defaultFeatureGroups";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
@@ -167,6 +168,8 @@ async function main() {
         const description = type === "host"
           ? "Hi. Myself and husband Richard moved permanently to Skye after selling our business in York. We are very sociable, well travelled and love the outdoor life. We cycle and kayak together and do yoga and Richard loves to make home brew and cook. We are both vegan and enjoy the garden, and our dog Morris the lurcher."
           : "";
+        const defaultFeatureGroups = DEFAULT_FEATURE_GROUPS_BY_PROPERTY[prop] ?? [];
+
         await prisma.section.create({
           data: {
             slug,
@@ -175,15 +178,21 @@ async function main() {
             description,
             isVisible: true,
             order: i,
-            metadata: type === "host"
+            metadata: type === "about"
               ? JSON.stringify({
-                  facts: [
-                    "Lives in Sconser, Isle of Skye",
-  "Pets: Morris our lovely lurcher dog.",
-  "Hosting for 10 years",
-                  ],
+                  stats: [],
+                  features: [],
+                  featureGroups: defaultFeatureGroups,
                 })
-              : "{}",
+              : type === "host"
+                ? JSON.stringify({
+                    facts: [
+                      "Lives in Sconser, Isle of Skye",
+                      "Pets: Morris our lovely lurcher dog.",
+                      "Hosting for 10 years",
+                    ],
+                  })
+                : "{}",
           },
         });
       }
