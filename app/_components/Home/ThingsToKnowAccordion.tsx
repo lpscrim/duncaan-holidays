@@ -46,7 +46,7 @@ export default function ThingsToKnowAccordion({ items }: { items: ThingsToKnowIt
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-border bg-secondary/10 px-5 py-4 text-sm leading-relaxed text-foreground/80 sm:px-6">
+                  <div className="border-t border-border bg-secondary/10 px-5 py-4 text-base leading-relaxed text-foreground/80 sm:px-6">
                     <div dangerouslySetInnerHTML={{ __html: item.content || "<p>Not yet added.</p>" }} />
                   </div>
                 )}
