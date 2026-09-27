@@ -97,7 +97,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
               className="block sm:hidden rounded-md shadow-none hover:shadow-none pl-3 pr-2"
               contactPhone={contactPhone}
             >
-              <EnvelopeIcon className="size-5 sm:size-6 lg:size-7" />
+              <EnvelopeIcon className="size-5 sm:size-6 lg:size-7 mt-0.5" />
             </ContactButton>
           </div>
 
