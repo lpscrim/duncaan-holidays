@@ -92,7 +92,7 @@ export default function HostSection({
 
             <Link
               href={propertySlug ? `/${propertySlug}/rooms#things-to-know` : "/rooms#things-to-know"}
-              className="inline-flex items-center gap-1 text-sm font-medium text-foreground/70 transition hover:text-foreground"
+              className="inline-flex items-center gap-1 font-medium text-foreground/70 transition hover:text-foreground"
             >
               Things to know
               <span aria-hidden="true">›</span>
