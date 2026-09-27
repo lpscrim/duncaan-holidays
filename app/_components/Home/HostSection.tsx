@@ -28,9 +28,9 @@ export default function HostSection({
 
   return (
     <section id="host" className="container mx-auto px-4 py-8 lg:py-16">
-      <div className="rounded-[28px] border border-border bg-white/5 p-4 md:p-8 lg:p-10">
+      <div className="rounded-lg border border-border bg-secondary/20  p-4 md:p-8 lg:p-10">
         <div className="grid items-center gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-10">
-          <div className="bg-secondary/30 relative aspect-4/5 overflow-hidden rounded-2xl">
+          <div className="bg-secondary/30 relative aspect-4/5 overflow-hidden rounded-md">
             {hostImage ? (
               <CldImage
                 src={hostImage.publicId}
