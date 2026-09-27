@@ -95,16 +95,16 @@ export default async function Home() {
       {properties.length === 0 ? (
         <p className="relative z-10 text-sm text-subtle">No properties available at the moment.</p>
       ) : (
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-8 xl:gap-12">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap justify-center gap-16 mt-24 xl:gap-24 xl:mt-8">
           {properties.map((property: ActiveProperty) => {
             const heroImage = heroImageByPropertyId.get(property.id);
             return (
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group relative flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-white/20 bg-accent/70 hover:bg-accent/90 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_90px_rgba(15,23,42,0.22)]"
+              className="group relative flex w-full max-w-lg xl:max-w-xl flex-col overflow-hidden rounded-sm  bg-accent/70 hover:bg-accent/90 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_90px_rgba(15,23,42,0.22)]"
             >
-              <div className="relative h-56 w-full overflow-hidden sm:h-64">
+              <div className="relative h-64 w-full overflow-hidden sm:h-80">
                 {heroImage ? (
                   <CldImage
                     src={heroImage.publicId}
@@ -136,7 +136,7 @@ export default async function Home() {
                 </div>
                 
 
-                <div className="mt-7 flex items-end justify-between gap-3">
+                <div className=" flex items-end justify-between gap-3">
                   
                   <div className="space-y-1">
                     {bookingEnabled && property.nightlyRate > 0 && (
