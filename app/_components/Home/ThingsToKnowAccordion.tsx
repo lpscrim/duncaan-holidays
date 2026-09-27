@@ -36,12 +36,10 @@ export default function ThingsToKnowAccordion({ items }: { items: ThingsToKnowIt
                     {item.label}
                   </span>
                   <span
-                    className={`flex h-8 w-8 items-center justify-center  text-lg text-foreground transition-transform ${
-                      isOpen ? "rotate-90" : "rotate-0"
-                    }`}
+                    className={`flex h-8 w-8 items-center justify-center  text-lg text-foreground transition-transform`}
                     aria-hidden="true"
                   >
-                    &gt;
+                     {isOpen ? "-" : "+"}
                   </span>
                 </button>
 

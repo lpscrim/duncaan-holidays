@@ -22,7 +22,9 @@ export default function FeatureSection({
   const [showAll, setShowAll] = useState(false);
   const featureGroups = groups && groups.length > 0 ? groups : [];
   const visibleCount = Math.max(1, Math.ceil(featureGroups.length / 2));
-  const visibleGroups = showAll ? featureGroups : featureGroups.slice(0, visibleCount);
+  const visibleGroups = showAll
+    ? featureGroups
+    : featureGroups.slice(0, visibleCount);
   const hasMoreGroups = featureGroups.length > visibleCount;
 
   if (featureGroups.length === 0 && (!features || features.length === 0)) {
@@ -45,13 +47,21 @@ export default function FeatureSection({
                 open={group.title === "Bathroom"}
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left">
-                  <span className="text-xl font-semibold text-foreground">{group.title}</span>
-                  <span className="text-lg text-foreground/70 transition-transform group-open:rotate-180">+</span>
+                  <span className="text-xl font-semibold text-foreground">
+                    {group.title}
+                  </span>
+                  <span className="relative grid h-5 w-5 place-items-center text-lg text-foreground/70">
+                    <span className="absolute group-open:hidden">+</span>
+                    <span className="absolute hidden group-open:inline">−</span>
+                  </span>{" "}
                 </summary>
                 <div className="border-t border-border px-4 py-3">
                   <ul className="space-y-2">
                     {group.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-lg text-foreground/80">
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-lg text-foreground/80"
+                      >
                         <span className="mt-3 h-1.5 w-1.5 rounded-full bg-foreground/70" />
                         <span>{item}</span>
                       </li>
@@ -67,12 +77,13 @@ export default function FeatureSection({
                 onClick={() => setShowAll((prev) => !prev)}
                 className="mt-2 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
               >
-                {showAll ? "Show less" : `Show all ${featureGroups.length} categories`}
+                {showAll
+                  ? "Show less"
+                  : `Show all ${featureGroups.length} categories`}
               </button>
             )}
           </div>
         ) : (
-
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {features?.map((feature, i) => (
               <div
@@ -91,14 +102,14 @@ export default function FeatureSection({
                     clipRule="evenodd"
                   />
                 </svg>
-                <span className="text-base text-foreground/80">{feature.label}</span>
+                <span className="text-base text-foreground/80">
+                  {feature.label}
+                </span>
               </div>
             ))}
           </div>
         )}
-            
       </div>
-       
     </section>
   );
 }
