@@ -94,11 +94,11 @@ export default async function About({
         <div>
           <div className="mx-auto flex flex-col items-center gap-y-12 py-16 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex-1 px-6">
-              <h2 className="text-foreground text-4xl font-bold tracking-tight md:text-5xl xl:text-6xl">
+              <h2 className="text-foreground text-4xl font-bold tracking-tight xl:text-5xl">
                 {aboutSection?.title || "Welcome to Your Property"}
               </h2>
               <div
-                className="text-foreground mt-8 mx-auto max-w-4xl text-lg leading-relaxed xl:mt-14 xl:text-xl"
+                className="text-foreground mt-8 mx-auto max-w-5xl text-lg leading-relaxed xl:mt-14 xl:text-xl"
                 dangerouslySetInnerHTML={{
                   __html:
                     formatRichText(

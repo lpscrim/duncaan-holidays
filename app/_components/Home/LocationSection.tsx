@@ -35,11 +35,11 @@ export default function LocationSection({
         <div className="w-full bg-secondary/20  shadow-[0_15px_40px_rgba(15,23,42,0.04)] text-text border border-strong h-full rounded-sm sm:mx-auto ">
           <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-10 ">
             <div>
-              <h3 className="px-6 pt-11 pb-6 text-xl font-bold tracking-wide sm:px-14 lg:px-0 lg:pt-0 xl:text-2xl">
+              <h3 className="px-6 pt-11 pb-6 text-2xl font-bold tracking-wide sm:px-14 lg:px-0 lg:pt-0 xl:text-4xl">
                 {locationSection?.title || "Where You'll be staying"}
               </h3>
               <div
-                className="px-8 pb-10 text-lg leading-relaxed sm:px-18 lg:px-0 lg:pb-0 xl:text-xl"
+                className="px-8 pb-10 text-lg leading-relaxed sm:px-18 lg:px-4 lg:pb-0 xl:text-xl"
                 dangerouslySetInnerHTML={{
                   __html: formatRichText(
                     locationSection?.description || "Add your location description in the admin panel."

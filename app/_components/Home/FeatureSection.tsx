@@ -32,8 +32,8 @@ export default function FeatureSection({
   return (
     <section id="features" className="container mx-auto px-4 py-8 lg:py-16">
       <div className="rounded-sm border border-border bg-background px-4 py-8 shadow-[0_15px_40px_rgba(15,23,42,0.04)] md:px-8 lg:px-10">
-        <h3 className="mb-8 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-          What this place offers
+        <h3 className="mb-8 text-2xl font-semibold tracking-tight text-foreground xl:text-4xl">
+          What&apos;s included
         </h3>
 
         {featureGroups.length > 0 ? (
