@@ -1,3 +1,8 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+
 type FeatureGroup = {
   title: string;
   items: string[];
@@ -14,7 +19,11 @@ export default function FeatureSection({
   groups?: FeatureGroup[];
   features?: FeatureItem[];
 }) {
+  const [showAll, setShowAll] = useState(false);
   const featureGroups = groups && groups.length > 0 ? groups : [];
+  const visibleCount = Math.max(1, Math.ceil(featureGroups.length / 2));
+  const visibleGroups = showAll ? featureGroups : featureGroups.slice(0, visibleCount);
+  const hasMoreGroups = featureGroups.length > visibleCount;
 
   if (featureGroups.length === 0 && (!features || features.length === 0)) {
     return null;
@@ -29,7 +38,7 @@ export default function FeatureSection({
 
         {featureGroups.length > 0 ? (
           <div className="space-y-3">
-            {featureGroups.map((group) => (
+            {visibleGroups.map((group) => (
               <details
                 key={group.title}
                 className="group overflow-hidden rounded-md border border-border bg-secondary/10"
@@ -51,8 +60,19 @@ export default function FeatureSection({
                 </div>
               </details>
             ))}
+
+            {(hasMoreGroups || showAll) && (
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="mt-2 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+              >
+                {showAll ? "Show less" : `Show all ${featureGroups.length} categories`}
+              </button>
+            )}
           </div>
         ) : (
+
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {features?.map((feature, i) => (
               <div
@@ -76,7 +96,9 @@ export default function FeatureSection({
             ))}
           </div>
         )}
+            
       </div>
+       
     </section>
   );
 }

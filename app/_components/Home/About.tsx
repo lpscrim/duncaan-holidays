@@ -244,7 +244,7 @@ export default async function About({
           </div>
         )}
       </section>
-      <FeatureSection groups={featureGroups} features={features} />
+      <FeatureSection groups={featureGroups} features={features}  />
 
       <LocationSection
         propertyName={propertyName}

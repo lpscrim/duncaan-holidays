@@ -76,6 +76,13 @@ export default function Footer({
             </a>
           )}
         </div>
+        <Link
+              href={currentProperty ? `/${currentProperty.slug}/rooms#things-to-know` : "/rooms#things-to-know"}
+              className="inline-flex items-center gap-1 font-medium text-accent/70 text-sm transition hover:text-accent"
+            >
+              Policy, Rules and Safety
+              <span aria-hidden="true">›</span>
+            </Link>
 
         <div className="w-full border-t border-accent/20 pt-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <p className="text-xs sm:text-sm">

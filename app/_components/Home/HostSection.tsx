@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Button from "@/_components/UI/Button";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { ImageData } from "@/lib/data";
 import { formatRichText } from "@/lib/formatText";
@@ -28,9 +27,9 @@ export default function HostSection({
 
   return (
     <section id="host" className="container mx-auto px-4 py-8 lg:py-16">
-      <div className="rounded-3xl border border-border bg-secondary/20  shadow-[0_15px_40px_rgba(15,23,42,0.04)] p-4 md:p-8 lg:p-10">
+      <div className="rounded-4xl border border-border bg-secondary/20  shadow-[0_15px_40px_rgba(15,23,42,0.04)] p-4 md:p-8 lg:p-10">
         <div className="grid items-center gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-10">
-          <div className="bg-secondary/30 relative aspect-4/5 overflow-hidden rounded-full">
+          <div className="bg-secondary/30 relative aspect-4/5 overflow-hidden rounded-4xl">
             {hostImage ? (
               <CldImage
                 src={hostImage.publicId}
@@ -90,13 +89,7 @@ export default function HostSection({
               </Link>
             </div>
 
-            <Link
-              href={propertySlug ? `/${propertySlug}/rooms#things-to-know` : "/rooms#things-to-know"}
-              className="inline-flex items-center gap-1 font-medium text-foreground/70 transition hover:text-foreground"
-            >
-              Things to know
-              <span aria-hidden="true">›</span>
-            </Link>
+           
           </div>
         </div>
       </div>
