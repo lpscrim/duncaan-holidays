@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function HeroImage({ image, priority = false }: { image: { publicId: string; alt: string }; priority?: boolean }) {
   return (
-    <div className="w-full lg:max-w-md xl:max-w-[496px]">
-      <div className="relative aspect-3/2 bg-secondary/30 rounded-sm overflow-hidden">
+    <div className="w-full">
+      <div className="relative aspect-video bg-secondary/30 rounded-sm overflow-hidden">
         <CldImage
           src={image.publicId}
           alt={image.alt || "Room photo"}
@@ -172,23 +172,25 @@ export default async function PropertyRoomsPage({ params }: Props) {
         return (
           <div key={section.id} className="space-y-4 py-8 xl:py-12">
             <div className={`flex flex-col gap-y-8 ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} lg:items-start lg:justify-between`}>
-              <div className="px-8 lg:px-12 py-4 flex-1">
+              <div className="px-8 lg:px-12 py-4 flex-1  w-full">
                 <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl xl:text-5xl">
                   {section.title || section.name}
                 </h2>
-                <div className="w-16 h-1 bg-accent my-4 rounded" />
-                {section.subtitle && (
-                  <p className="text-foreground/70 text-xl mb-2 italic">{section.subtitle}</p>
-                )}
-                <div
-                  className="px-4 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed"
-                  dangerouslySetInnerHTML={{
-                    __html: formatRichText(section.description || "Description coming soon."),
-                  }}
-                />
+                
+                  <div className="w-32 h-1 bg-accent my-4 rounded" />
+                  {section.subtitle && (
+                    <p className="text-foreground/70 text-2xl mb-6 italic">{section.subtitle}</p>
+                  )}
+                  <div
+                    className=" w-full mx-auto px-4 text-foreground text-lg xl:text-xl font-medium leading-relaxed"
+                    dangerouslySetInnerHTML={{
+                      __html: formatRichText(section.description || "Description coming soon."),
+                    }}
+                  />
               </div>
-              {hero && <HeroImage image={hero} priority={index === 0} />}
+              
             </div>
+            {hero && <HeroImage image={hero} priority={index === 0} />}
             <ExtraImagesGrid images={extras.slice(0, 2)} wideFirst={isEven} />
           </div>
         );
