@@ -32,10 +32,10 @@ export default function LocationSection({
   return (
     <section id="location" className="container mx-auto space-y-4 py-8 xl:py-16">
       <div className="grid grid-cols-1 gap-4 md:items-start md:justify-between">
-        <div className="w-full bg-secondary/20  shadow-[0_15px_40px_rgba(15,23,42,0.04)] text-text border border-strong h-full rounded-sm sm:mx-auto ">
-          <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-10 ">
+        <div className="w-full  text-text  h-full rounded-sm sm:mx-auto ">
+          <div className="lg:grid lg:grid-cols-2 lg:gap-4 ">
             <div>
-              <h3 className="px-6 pt-11 pb-6 text-2xl font-bold tracking-wide sm:px-14 lg:px-0 lg:pt-0 xl:text-4xl">
+              <h3 className="px-6 pt-12 pb-6 text-2xl font-bold tracking-wide sm:px-14 lg:px-0 lg:pt-8 xl:text-3xl">
                 {locationSection?.title || "Where You'll be staying"}
               </h3>
               <div
@@ -48,8 +48,8 @@ export default function LocationSection({
               />
             </div>
 
-            <div className="relative mx-auto px-4 py-2 md:px-16 md:py-8 lg:p-0 overflow-hidden rounded-sm ">
-              <div className="relative overflow-hidden rounded-sm border border-strong aspect-3/2 w-full max-w-6xl min-h-60 xl:min-h-95 mx-auto">
+            <div className="relative mx-auto lg:p-0 overflow-hidden w-full rounded-sm">
+              <div className="relative overflow-hidden rounded-sm  border-strong aspect-3/2 w-full min-h-60 xl:min-h-116 mx-auto">
                 <iframe
                   title={`${propertyName || "Property"} location map`}
                   src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}

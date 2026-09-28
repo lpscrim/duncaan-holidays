@@ -33,8 +33,8 @@ export default function FeatureSection({
 
   return (
     <section id="features" className="container mx-auto px-4 py-8 lg:py-16">
-      <div className="rounded-sm border border-border bg-accent px-4 py-8 shadow-[0_15px_40px_rgba(15,23,42,0.04)] md:px-8 lg:px-10">
-        <h3 className="mb-8 text-2xl font-semibold tracking-tight text-foreground xl:text-4xl">
+      <div className="rounded-lg  bg-secondary/40 px-4 py-8 shadow-[0_15px_40px_rgba(15,23,42,0.04)] md:px-8 lg:px-10">
+        <h3 className="mb-8 text-2xl font-semibold tracking-tight text-foreground xl:text-3xl">
           What&apos;s included
         </h3>
 
@@ -43,7 +43,7 @@ export default function FeatureSection({
             {visibleGroups.map((group) => (
               <details
                 key={group.title}
-                className="group overflow-hidden rounded-md border border-border bg-secondary/10"
+                className="group overflow-hidden rounded-md border border-border bg-background/80"
                 open={group.title === "Bathroom"}
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left">
@@ -75,7 +75,7 @@ export default function FeatureSection({
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
-                className="mt-2 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+                className="mt-2 bg-background/60 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
               >
                 {showAll
                   ? "Show less"

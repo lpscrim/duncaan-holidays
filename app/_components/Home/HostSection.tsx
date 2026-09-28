@@ -51,7 +51,7 @@ export default function HostSection({
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-foreground/70">
               Meet your host
             </p>
-            <h3 className="text-3xl font-semibold tracking-tight text-foreground xl:text-4xl">
+            <h3 className="text-3xl font-semibold tracking-tight text-foreground xl:text-3xl">
               {hostSection?.title || "About Fiona"}
             </h3>
 
