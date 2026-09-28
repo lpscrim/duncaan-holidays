@@ -65,25 +65,19 @@ export default function HostSection({
             </ul>
 
             <div
-              className="text-lg leading-relaxed text-foreground/80"
+              className="text-lg xl:text-xl leading-relaxed text-foreground/80"
               dangerouslySetInnerHTML={{
                 __html: formatRichText(hostSection?.description || hostDescription),
               }}
             />
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
-              >
-                View rooms
-              </Link>
 
               <Link
                 href={reviewLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-foreground/30 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
               >
                 See our reviews on Airbnb
               </Link>

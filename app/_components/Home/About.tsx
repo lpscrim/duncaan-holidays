@@ -8,6 +8,7 @@ import BookSection from "@/_components/Home/BookSection";
 import FeatureSection from "@/_components/Home/FeatureSection";
 import { formatRichText } from "@/lib/formatText";
 import { DEFAULT_FEATURE_GROUPS_BY_PROPERTY } from "@/lib/defaultFeatureGroups";
+import Link from "next/link";
 
 const DEFAULT_HOST_FACTS = [
   "Lives in Sconser, Isle of Skye",
@@ -76,14 +77,15 @@ export default async function About({
   const featureGroups: Array<{ title: string; items: string[] }> =
     Array.isArray(metadata.featureGroups) && metadata.featureGroups.length > 0
       ? metadata.featureGroups
-      : (propertySlug ? DEFAULT_FEATURE_GROUPS_BY_PROPERTY[propertySlug] ?? [] : []);
+      : propertySlug
+        ? (DEFAULT_FEATURE_GROUPS_BY_PROPERTY[propertySlug] ?? [])
+        : [];
   const features: { label: string }[] = metadata.features ?? [];
   const hostFacts: string[] = hostMetadata.facts ?? DEFAULT_HOST_FACTS;
   const reviewLink = propertySlug
     ? (DEFAULT_REVIEW_LINKS[propertySlug] ??
       "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all")
     : "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all";
-
 
   return (
     <>
@@ -100,10 +102,10 @@ export default async function About({
               <div
                 className="text-foreground mt-8 mx-auto max-w-5xl text-lg leading-relaxed xl:mt-14 xl:text-xl"
                 dangerouslySetInnerHTML={{
-                  __html:
-                    formatRichText(
-                      aboutSection?.description || "Add your property description in the admin panel."
-                    ),
+                  __html: formatRichText(
+                    aboutSection?.description ||
+                      "Add your property description in the admin panel.",
+                  ),
                 }}
               />
             </div>
@@ -243,8 +245,16 @@ export default async function About({
             )}
           </div>
         )}
+        <div className="w-full pt-8 flex mx-auto items-center justify-center ">
+          <Link
+            href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
+            className="inline-flex min-h-[50px] items-center justify-center rounded-sm border border-foreground/30 bg-transparent px-6 py-4 text-base font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+          >
+            View all rooms
+          </Link>
+        </div>
       </section>
-      <FeatureSection groups={featureGroups} features={features}  />
+      <FeatureSection groups={featureGroups} features={features} />
 
       <LocationSection
         propertyName={propertyName}

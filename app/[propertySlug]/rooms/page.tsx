@@ -170,7 +170,7 @@ export default async function PropertyRoomsPage({ params }: Props) {
         const isEven = index % 2 === 0;
         const [hero, ...extras] = section.images;
         return (
-          <div key={section.id} className="space-y-4">
+          <div key={section.id} className="space-y-4 py-8 xl:py-12">
             <div className={`flex flex-col gap-y-8 ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} lg:items-start lg:justify-between`}>
               <div className="px-8 lg:px-12 py-4 flex-1">
                 <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl xl:text-5xl">
