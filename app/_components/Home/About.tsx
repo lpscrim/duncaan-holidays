@@ -248,7 +248,7 @@ export default async function About({
         <div className="w-full pt-8 flex mx-auto items-center justify-center ">
           <Link
             href={propertySlug ? `/${propertySlug}/rooms` : "/rooms"}
-            className="inline-flex min-h-[50px] items-center justify-center rounded-sm border border-foreground/30 bg-transparent px-6 py-4 text-base font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+            className="inline-flex min-h-[50px] items-center justify-center rounded-sm bg-primary px-6 py-4 text-base font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
           >
             View all rooms
           </Link>
