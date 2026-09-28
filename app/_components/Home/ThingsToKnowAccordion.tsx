@@ -15,7 +15,7 @@ export default function ThingsToKnowAccordion({ items }: { items: ThingsToKnowIt
     <section id="things-to-know" className="container mx-auto scroll-mt-32 pb-8 xl:pb-16 xl:scroll-mt-28">
       <div className="rounded-sm border border-border bg-background shadow-[0_15px_40px_rgba(15,23,42,0.05)] overflow-hidden">
         <div className="border-b border-border px-5 py-5 sm:px-6">
-          <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground xl:text-3xl">
             Things to know
           </h2>
         </div>

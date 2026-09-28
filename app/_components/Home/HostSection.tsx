@@ -55,10 +55,10 @@ export default function HostSection({
               {hostSection?.title || "About Fiona"}
             </h3>
 
-            <ul className="grid gap-2 text-base text-foreground/90 md:grid-cols-2">
+            <ul className="grid gap-2 text-lg text-foreground/90 md:grid-cols-2">
               {hostFacts.map((fact, index) => (
                 <li key={index} className="flex items-start gap-2">
-                  <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-foreground" />
+                  <span className="mt-3 inline-block h-1.5 w-1.5 rounded-full bg-foreground" />
                   <span>{fact}</span>
                 </li>
               ))}
