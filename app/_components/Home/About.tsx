@@ -299,36 +299,48 @@ export default async function About({
         </div>
       </section>
       
-      <LocationSection
-        propertyName={propertyName}
-        latitude={latitude}
-        longitude={longitude}
-        locationSection={locationSection}
-      />
-      <FeatureSection groups={featureGroups} features={features} />
+      <div className="border-t border-border/60">
+        <LocationSection
+          propertyName={propertyName}
+          latitude={latitude}
+          longitude={longitude}
+          locationSection={locationSection}
+        />
+      </div>
 
+      <div className="border-t border-border/60">
+        <FeatureSection groups={featureGroups} features={features} />
+      </div>
 
-      <HostSection
-        propertySlug={propertySlug}
-        hostSection={hostSection}
-        hostFacts={hostFacts}
-        hostDescription={DEFAULT_HOST_DESCRIPTION}
-        reviewLink={reviewLink}
-      />
+      <div className="border-t border-border/60">
+        <HostSection
+          propertySlug={propertySlug}
+          hostSection={hostSection}
+          hostFacts={hostFacts}
+          hostDescription={DEFAULT_HOST_DESCRIPTION}
+          reviewLink={reviewLink}
+        />
+      </div>
 
       {propertyName && (
-        <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />
+        <div className="border-t border-border/60">
+          <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />
+        </div>
       )}
 
-      <ThingsToKnowAccordion items={propertyThingsToKnow} />
+      <div className="border-t border-border/60">
+        <ThingsToKnowAccordion items={propertyThingsToKnow} />
+      </div>
 
-      <BookSection
-        propertyName={propertyName}
-        propertySlug={propertySlug}
-        bookingDescription={config.booking_description}
-        bookingEnabled={bookingEnabled}
-        contactPhone={config.contact_phone}
-      />
+      <div className="border-t border-border/60">
+        <BookSection
+          propertyName={propertyName}
+          propertySlug={propertySlug}
+          bookingDescription={config.booking_description}
+          bookingEnabled={bookingEnabled}
+          contactPhone={config.contact_phone}
+        />
+      </div>
     </>
   );
 }

@@ -32,34 +32,33 @@ export default function FeatureSection({
   }
 
   return (
-    <section id="features" className="container mx-auto py-8 lg:py-16">
-      <div className="rounded-lg  bg-secondary/0 ">
-        <h3 className="mb-8 text-2xl font-semibold tracking-tight text-foreground xl:text-3xl px-4">
-          What&apos;s included
-        </h3>
+    <section id="features" className="container mx-auto scroll-mt-32 py-8 xl:py-16 xl:scroll-mt-28">
+      <div className="overflow-hidden rounded-sm border border-border bg-background shadow-[0_15px_40px_rgba(15,23,42,0.05)]">
+        <div className="border-b border-border px-5 py-5 sm:px-6">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground xl:text-3xl">
+            What&apos;s included
+          </h2>
+        </div>
 
         {featureGroups.length > 0 ? (
-          <div className="space-y-3">
+          <div className="divide-y divide-border">
             {visibleGroups.map((group) => {
               const isOpen = openGroup === group.title;
 
               return (
-                <div
-                  key={group.title}
-                  className="overflow-hidden rounded-md border border-border bg-background/80"
-                >
+                <div key={group.title} className="bg-background">
                   <button
                     type="button"
                     onClick={() => {
                       setOpenGroup((current) => (current === group.title ? null : group.title));
                     }}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-xl font-semibold text-foreground">
+                    <span className="text-lg font-semibold text-foreground sm:text-xl">
                       {group.title}
                     </span>
-                    <span className="flex h-5 w-5 items-center justify-center text-lg text-foreground/70">
+                    <span className="flex h-8 w-8 items-center justify-center text-xl text-foreground transition-transform">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
@@ -70,7 +69,7 @@ export default function FeatureSection({
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="border-t border-border px-4 py-3">
+                      <div className="border-t border-border bg-secondary/10 px-5 py-4 text-lg leading-relaxed text-foreground/80 sm:px-6">
                         <ul className="grid gap-x-8 gap-y-2 md:grid-cols-2">
                           {group.items.map((item) => (
                             <li
@@ -93,7 +92,7 @@ export default function FeatureSection({
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
-                className="mt-2 bg-background/60 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+                className="m-4 bg-background/60 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
               >
                 {showAll
                   ? "Show less"
