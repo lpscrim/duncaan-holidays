@@ -95,7 +95,7 @@ export default async function About({
       >
         <div>
           <div className="mx-auto flex flex-col items-center gap-y-12 py-16 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex-1 px-6">
+            <div className="flex-1 px-4">
               <h2 className="text-foreground text-4xl font-bold tracking-tight xl:text-5xl">
                 {aboutSection?.title || "Welcome to Your Property"}
               </h2>
@@ -254,14 +254,15 @@ export default async function About({
           </Link>
         </div>
       </section>
-      <FeatureSection groups={featureGroups} features={features} />
-
+      
       <LocationSection
         propertyName={propertyName}
         latitude={latitude}
         longitude={longitude}
         locationSection={locationSection}
       />
+      <FeatureSection groups={featureGroups} features={features} />
+
 
       <HostSection
         propertySlug={propertySlug}
