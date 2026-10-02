@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getPropertyBySlug, getPropertyRooms, getSection, getSiteConfig } from "@/lib/data";
 import Hero from "@/app/_components/Home/Hero";
 import About from "@/app/_components/Home/About";
+import Gallery from "@/app/_components/Home/Gallery";
 import BnbRoomList from "@/_components/Property/BnbRoomList";
 import { getSiteUrl } from "@/app/lib/siteUrl";
 
@@ -113,6 +114,7 @@ export default async function PropertyPage({ params }: Props) {
             reviewsWidgetId={property.reviewsWidgetId}
           />
           <BnbRoomList rooms={rooms} contactPhone={config.contact_phone} />
+          <Gallery propertySlug={propertySlug} />
         </main>
       </div>
     );
@@ -133,6 +135,7 @@ export default async function PropertyPage({ params }: Props) {
           longitude={property.longitude}
           reviewsWidgetId={property.reviewsWidgetId}
         />
+        <Gallery propertySlug={propertySlug} />
       </main>
     </div>
   );

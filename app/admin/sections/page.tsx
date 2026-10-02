@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-const HOMEPAGE_SUFFIXES = ["-hero", "-about", "-location", "-host"];
+const HOMEPAGE_SUFFIXES = ["-hero", "-about", "-location", "-host", "-gallery"];
 
 type SectionAdminRow = Awaited<ReturnType<typeof getAllSectionsAdmin>>[number];
 type PropertyRow = Awaited<ReturnType<typeof getActiveProperties>>[number];

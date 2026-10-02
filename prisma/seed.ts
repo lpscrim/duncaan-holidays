@@ -155,7 +155,7 @@ async function main() {
 
   // ── Placeholder sections for each property ─────────────────────────────────
   const propertySlugs = ["park-house", "the-rest", "bnb"];
-  const sectionTypes = ["hero", "about", "location", "host"];
+  const sectionTypes = ["hero", "about", "location", "host", "gallery"];
 
   for (const prop of propertySlugs) {
     const displayName = prop === "the-rest" ? "The Rest" : prop === "park-house" ? "Park House" : "Duncaan";
@@ -231,8 +231,8 @@ async function main() {
     for (const room of roomDefs) {
       const slug = `${prop}-${room.key}`;
       const name = `${displayName} – ${room.name}`;
-      // Rooms appear after hero/about/location/host in the page flow, so offset their order.
-      const order = 4 + room.order;
+      // Rooms appear after hero/about/location/host/gallery in the page flow, so offset their order.
+      const order = 5 + room.order;
       await prisma.section.upsert({
         where: { slug },
         update: { name, order },

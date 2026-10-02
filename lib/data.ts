@@ -125,7 +125,7 @@ export const getPropertyRooms = cache(async (parentId: string) => {
  */
 export const getPropertyRoomSections = cache(async (propertySlug: string) => {
   if (!hasDatabase) return [];
-  const EXCLUDED_SUFFIXES = ["-hero", "-about", "-location", "-host"];
+  const EXCLUDED_SUFFIXES = ["-hero", "-about", "-location", "-host", "-gallery"];
   try {
     const sections = await prisma.section.findMany({
       where: {
