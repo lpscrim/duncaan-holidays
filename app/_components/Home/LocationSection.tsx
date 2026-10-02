@@ -20,7 +20,8 @@ export default function LocationSection({
   locationSection,
 }: LocationSectionProps) {
   const locationImages = locationSection?.images ?? [];
-  const visibleLocationImages = locationImages.slice(0, 2);
+  const primaryLocationImage = locationImages[0];
+  const secondaryLocationImage = locationImages[1];
   const mapLat = latitude ?? 57.5;
   const mapLng = longitude ?? -6.0;
   const mapQuery = `${mapLat},${mapLng}`;
@@ -64,16 +65,13 @@ export default function LocationSection({
         </div>
       </div>
 
-      {visibleLocationImages.length > 0 && (
+      {(primaryLocationImage || secondaryLocationImage) && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {visibleLocationImages.map((img: ImageData, i: number) => (
-            <div
-              key={i}
-              className="bg-secondary/30 relative aspect-3/2 overflow-hidden rounded-sm"
-            >
+          {primaryLocationImage && (
+            <div className="bg-secondary/30 relative aspect-3/2 overflow-hidden rounded-sm">
               <CldImage
-                src={img.publicId}
-                alt={img.alt || "Location photo"}
+                src={primaryLocationImage.publicId}
+                alt={primaryLocationImage.alt || "Location photo"}
                 fill
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -82,7 +80,22 @@ export default function LocationSection({
               />
               <div className="bg-background/5 absolute inset-0" />
             </div>
-          ))}
+          )}
+
+          {secondaryLocationImage && (
+            <div className="bg-secondary/30 relative hidden aspect-3/2 overflow-hidden rounded-sm md:block">
+              <CldImage
+                src={secondaryLocationImage.publicId}
+                alt={secondaryLocationImage.alt || "Location photo"}
+                fill
+                loading="lazy"
+                sizes="50vw"
+                className="h-full w-full object-cover"
+                quality="auto"
+              />
+              <div className="bg-background/5 absolute inset-0" />
+            </div>
+          )}
         </div>
       )}
     </section>

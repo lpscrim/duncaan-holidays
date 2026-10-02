@@ -49,7 +49,7 @@ export default function Carousel({ images }: { images: CarouselImage[] }) {
           {images.map((img, i) => (
             <div
               key={`${img.publicId}-${i}`}
-              className="relative h-[50vh] w-full min-w-0 shrink-0 grow-0 basis-full sm:h-[65vh] lg:h-[80vh]"
+              className="relative h-[20vh] w-full min-w-0 shrink-0 grow-0 basis-full sm:h-[35vh] lg:h-[50vh]"
             >
               <CldImage
                 src={img.publicId}
