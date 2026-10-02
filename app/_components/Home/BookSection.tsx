@@ -73,7 +73,7 @@ export default function BookSection({
   };
 
   return (
-    <section id="book" className="container mx-auto py-32 xl:py-64">
+    <section id="book" className="container mx-auto py-32 xl:py-56">
       <div className="relative isolate overflow-hidden rounded-sm border border-border bg-secondary/30 shadow-[0_25px_80px_rgba(15,23,42,0.12)]">
         <div className="absolute inset-0">
           <Image
