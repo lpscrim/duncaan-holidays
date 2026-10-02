@@ -9,7 +9,7 @@ export default async function Gallery({ propertySlug }: { propertySlug?: string 
   if (images.length === 0) return null;
 
   return (
-    <section id="gallery" aria-label="Photo gallery" className="w-lvw pt-60">
+    <section id="gallery" aria-label="Photo gallery" className="w-lvw ">
       <Carousel images={images.map((img) => ({ publicId: img.publicId, alt: img.alt }))} />
     </section>
   );

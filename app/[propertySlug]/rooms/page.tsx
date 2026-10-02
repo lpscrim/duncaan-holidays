@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { getPropertyBySlug, getPropertyRoomSections, getSection, getSiteConfig } from "@/lib/data";
 import { formatRichText } from "@/lib/formatText";
-import ThingsToKnowAccordion from "@/_components/Home/ThingsToKnowAccordion";
 
 interface Props {
   params: Promise<{ propertySlug: string }>;
@@ -101,47 +100,6 @@ export default async function PropertyRoomsPage({ params }: Props) {
 
   const roomsIntro = config[`${propertySlug}_rooms_intro`] || `Explore all that ${property.name} has to offer.`;
 
-  const propertyThingsToKnow = (() => {
-    try {
-      const parsed = JSON.parse(property.thingsToKnow || "{}");
-      return [
-        {
-          key: "cancellation-policy",
-          label: "Cancellation policy",
-          content: formatRichText(parsed.cancellationPolicy || "Free cancellation up to 7 days before check-in."),
-        },
-        {
-          key: "house-rules",
-          label: "House rules",
-          content: formatRichText(parsed.houseRules || "Check-in is from 3pm and check-out is by 10am."),
-        },
-        {
-          key: "safety",
-          label: "Safety",
-          content: formatRichText(parsed.safety || "Please follow the house safety instructions and fire guidance provided on arrival."),
-        },
-      ];
-    } catch {
-      return [
-        {
-          key: "cancellation-policy",
-          label: "Cancellation policy",
-          content: formatRichText("Free cancellation up to 7 days before check-in."),
-        },
-        {
-          key: "house-rules",
-          label: "House rules",
-          content: formatRichText("Check-in is from 3pm and check-out is by 10am."),
-        },
-        {
-          key: "safety",
-          label: "Safety",
-          content: formatRichText("Please follow the house safety instructions and fire guidance provided on arrival."),
-        },
-      ];
-    }
-  })();
-
   return (
     <main id="main-content">
     <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-24">
@@ -196,7 +154,6 @@ export default async function PropertyRoomsPage({ params }: Props) {
         );
       })}
 
-      <ThingsToKnowAccordion items={propertyThingsToKnow} />
     </section>
     </main>
   );

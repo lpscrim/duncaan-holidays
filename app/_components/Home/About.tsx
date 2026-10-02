@@ -6,6 +6,7 @@ import LocationSection from "@/_components/Home/LocationSection";
 import HostSection from "@/_components/Home/HostSection";
 import BookSection from "@/_components/Home/BookSection";
 import FeatureSection from "@/_components/Home/FeatureSection";
+import ThingsToKnowAccordion from "@/_components/Home/ThingsToKnowAccordion";
 import { formatRichText } from "@/lib/formatText";
 import { DEFAULT_FEATURE_GROUPS_BY_PROPERTY } from "@/lib/defaultFeatureGroups";
 import Link from "next/link";
@@ -41,12 +42,14 @@ export default async function About({
   latitude,
   longitude,
   reviewsWidgetId,
+  thingsToKnow,
 }: {
   propertySlug?: string;
   propertyName?: string;
   latitude?: number;
   longitude?: number;
   reviewsWidgetId?: string;
+  thingsToKnow?: string;
 }) {
   const prefix = propertySlug ? `${propertySlug}-` : "";
   const [aboutSection, locationSection, hostSection, config] =
@@ -86,6 +89,47 @@ export default async function About({
     ? (DEFAULT_REVIEW_LINKS[propertySlug] ??
       "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all")
     : "https://www.airbnb.co.uk/rooms/23992558/reviews?source_impression_id=p3_1787763940_P3ofkYtfAq7M7OBe&review_page_entrypoint=show_all";
+
+  const propertyThingsToKnow = (() => {
+    try {
+      const parsed = JSON.parse(thingsToKnow || "{}");
+      return [
+        {
+          key: "cancellation-policy",
+          label: "Cancellation policy",
+          content: formatRichText(parsed.cancellationPolicy || "Free cancellation up to 7 days before check-in."),
+        },
+        {
+          key: "house-rules",
+          label: "House rules",
+          content: formatRichText(parsed.houseRules || "Check-in is from 3pm and check-out is by 10am."),
+        },
+        {
+          key: "safety",
+          label: "Safety",
+          content: formatRichText(parsed.safety || "Please follow the house safety instructions and fire guidance provided on arrival."),
+        },
+      ];
+    } catch {
+      return [
+        {
+          key: "cancellation-policy",
+          label: "Cancellation policy",
+          content: formatRichText("Free cancellation up to 7 days before check-in."),
+        },
+        {
+          key: "house-rules",
+          label: "House rules",
+          content: formatRichText("Check-in is from 3pm and check-out is by 10am."),
+        },
+        {
+          key: "safety",
+          label: "Safety",
+          content: formatRichText("Please follow the house safety instructions and fire guidance provided on arrival."),
+        },
+      ];
+    }
+  })();
 
   return (
     <>
@@ -275,6 +319,8 @@ export default async function About({
       {propertyName && (
         <Reviews propertyName={propertyName} widgetId={reviewsWidgetId ?? ""} />
       )}
+
+      <ThingsToKnowAccordion items={propertyThingsToKnow} />
 
       <BookSection
         propertyName={propertyName}

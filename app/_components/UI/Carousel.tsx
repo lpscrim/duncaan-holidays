@@ -11,7 +11,13 @@ export interface CarouselImage {
 }
 
 export default function Carousel({ images }: { images: CarouselImage[] }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: images.length > 1 });
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: images.length > 1,
+    align: "start",
+    breakpoints: {
+      "(min-width: 768px)": { slidesToScroll: 1, containScroll: "trimSnaps" },
+    },
+  });
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
@@ -49,21 +55,23 @@ export default function Carousel({ images }: { images: CarouselImage[] }) {
           {images.map((img, i) => (
             <div
               key={`${img.publicId}-${i}`}
-              className="relative h-[20vh] w-full min-w-0 shrink-0 grow-0 basis-full sm:h-[35vh] lg:h-[50vh]"
+              className="relative h-[20vh] min-w-0 shrink-0 grow-0 basis-full sm:h-[35vh] lg:h-[30vh] lg:basis-[calc(33.333%-0.75rem)] lg:pl-2 lg:pr-2"
             >
-              <CldImage
-                src={img.publicId}
-                alt={img.alt || "Property photo"}
-                fill
-                draggable={false}
-                priority={i === 0}
-                loading={i === 0 ? "eager" : "lazy"}
-                sizes="100vw"
-                className="pointer-events-none h-full w-full object-cover"
-                quality="auto"
-                format="auto"
-                dpr="auto"
-              />
+              <div className="h-full w-full overflow-hidden rounded-none lg:rounded-sm">
+                <CldImage
+                  src={img.publicId}
+                  alt={img.alt || "Property photo"}
+                  fill
+                  draggable={false}
+                  priority={i === 0}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  className="pointer-events-none h-full w-full object-cover"
+                  quality="auto"
+                  format="auto"
+                  dpr="auto"
+                />
+              </div>
             </div>
           ))}
         </div>

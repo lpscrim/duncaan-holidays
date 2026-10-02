@@ -33,8 +33,8 @@ export default function FeatureSection({
 
   return (
     <section id="features" className="container mx-auto py-8 lg:py-16">
-      <div className="rounded-lg  bg-secondary/0 px-4 py-8  md:px-8 lg:px-10">
-        <h3 className="mb-8 text-2xl font-semibold tracking-tight text-foreground xl:text-3xl">
+      <div className="rounded-lg  bg-secondary/0 ">
+        <h3 className="mb-8 text-2xl font-semibold tracking-tight text-foreground xl:text-3xl px-4">
           What&apos;s included
         </h3>
 
@@ -56,7 +56,7 @@ export default function FeatureSection({
                   </span>{" "}
                 </summary>
                 <div className="border-t border-border px-4 py-3">
-                  <ul className="space-y-2">
+                  <ul className="grid gap-x-8 gap-y-2 md:grid-cols-2 lg:grid-cols-2">
                     {group.items.map((item) => (
                       <li
                         key={item}
