@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 
 type FeatureGroup = {
   title: string;
@@ -21,6 +20,7 @@ export default function FeatureSection({
 }) {
   const [showAll, setShowAll] = useState(false);
   const featureGroups = groups && groups.length > 0 ? groups : [];
+  const [openGroup, setOpenGroup] = useState<string | null>(() => featureGroups[0]?.title ?? null);
   const visibleCount = Math.max(1, Math.ceil(featureGroups.length / 2));
   const visibleGroups = showAll
     ? featureGroups
@@ -40,36 +40,54 @@ export default function FeatureSection({
 
         {featureGroups.length > 0 ? (
           <div className="space-y-3">
-            {visibleGroups.map((group) => (
-              <details
-                key={group.title}
-                className="group overflow-hidden rounded-md border border-border bg-background/80"
-                open={group.title === "Bathroom"}
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left">
-                  <span className="text-xl font-semibold text-foreground">
-                    {group.title}
-                  </span>
-                  <span className="relative grid h-5 w-5 place-items-center text-lg text-foreground/70">
-                    <span className="absolute group-open:hidden">+</span>
-                    <span className="absolute hidden group-open:inline">−</span>
-                  </span>{" "}
-                </summary>
-                <div className="border-t border-border px-4 py-3">
-                  <ul className="grid gap-x-8 gap-y-2 md:grid-cols-2 lg:grid-cols-2">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 text-lg text-foreground/80"
-                      >
-                        <span className="mt-3 h-1.5 w-1.5 rounded-full bg-foreground/70" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+            {visibleGroups.map((group) => {
+              const isOpen = openGroup === group.title;
+
+              return (
+                <div
+                  key={group.title}
+                  className="overflow-hidden rounded-md border border-border bg-background/80"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpenGroup((current) => (current === group.title ? null : group.title));
+                    }}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-xl font-semibold text-foreground">
+                      {group.title}
+                    </span>
+                    <span className="flex h-5 w-5 items-center justify-center text-lg text-foreground/70">
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="border-t border-border px-4 py-3">
+                        <ul className="grid gap-x-8 gap-y-2 md:grid-cols-2">
+                          {group.items.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-3 text-lg text-foreground/80"
+                            >
+                              <span className="mt-3 h-1.5 w-1.5 rounded-full bg-foreground/70" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </details>
-            ))}
+              );
+            })}
 
             {(hasMoreGroups || showAll) && (
               <button
