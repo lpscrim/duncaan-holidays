@@ -43,11 +43,17 @@ export default function ThingsToKnowAccordion({ items }: { items: ThingsToKnowIt
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="border-t border-border bg-secondary/10 px-5 py-4 text-lg leading-relaxed text-foreground/80 sm:px-6">
-                    <div dangerouslySetInnerHTML={{ __html: item.content || "<p>Not yet added.</p>" }} />
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-border bg-secondary/10 px-5 py-4 text-lg leading-relaxed text-foreground/80 sm:px-6">
+                      <div dangerouslySetInnerHTML={{ __html: item.content || "<p>Not yet added.</p>" }} />
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
