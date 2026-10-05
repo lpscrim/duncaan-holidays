@@ -24,6 +24,9 @@ export default function BookingCalendar({
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
+  const maxBookingDate = new Date(today);
+  maxBookingDate.setFullYear(maxBookingDate.getFullYear() + 1);
+
   const normalizeBlockedRange = (checkIn: string, checkOut: string) => {
     const from = parseDateInput(checkIn);
     const to = parseDateInput(checkOut);
@@ -34,6 +37,7 @@ export default function BookingCalendar({
 
   const disabled = [
     { before: today },
+    { after: maxBookingDate },
     ...blockedRanges.map(({ checkIn, checkOut }) => normalizeBlockedRange(checkIn, checkOut)),
   ];
 
