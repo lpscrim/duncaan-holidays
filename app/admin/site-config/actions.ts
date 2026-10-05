@@ -5,7 +5,15 @@ import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 
-const LOCKED_ADMIN_EMAILS = new Set(["lpscrim@gmail.com"]);
+function getLockedAdminEmails() {
+  const raw = process.env.LOCKED_ADMIN_EMAILS ?? "";
+  return new Set(
+    raw
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean)
+  );
+}
 
 export async function updateSiteConfig(data: Record<string, string>) {
   const session = await auth();
@@ -31,7 +39,7 @@ export async function changeAdminPassword(data: {
     return { success: false, error: "Unauthorized" };
   }
 
-  const protectedAdminEmails = new Set(["lpscrim@gmail.com"]);
+  const protectedAdminEmails = getLockedAdminEmails();
   if (protectedAdminEmails.has(session.user.email.toLowerCase())) {
     return {
       success: false,
