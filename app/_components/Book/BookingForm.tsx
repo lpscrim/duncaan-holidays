@@ -7,6 +7,7 @@ import type { DateRange } from "react-day-picker";
 import BookingCalendar from "./BookingCalendar";
 import PaymentForm from "./PaymentForm";
 import Button from "@/_components/UI/Button";
+import { formatDateForInput } from "@/lib/ical";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -78,8 +79,8 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           propertySlug,
-          checkIn: range.from.toISOString(),
-          checkOut: range.to.toISOString(),
+          checkIn: formatDateForInput(range.from),
+          checkOut: formatDateForInput(range.to),
           guestName: details.name,
           guestEmail: details.email,
           guestPhone: details.phone,

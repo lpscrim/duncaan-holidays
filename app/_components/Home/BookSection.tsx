@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { DateRange } from "react-day-picker";
 import ContactButton from "@/_components/Contact/ContactButton";
 import BookingCalendar from "@/_components/Book/BookingCalendar";
+import { formatDateForInput } from "@/lib/ical";
 
 type BookSectionProps = {
   propertyName?: string;
@@ -155,8 +156,8 @@ export default function BookSection({
                       <span className="mb-2 block text-sm font-medium text-foreground/80">
                         Check-in / Check-out
                       </span>
-                      <input type="hidden" name="check-in" value={range?.from ? range.from.toISOString().slice(0, 10) : ""} />
-                      <input type="hidden" name="check-out" value={range?.to ? range.to.toISOString().slice(0, 10) : ""} />
+                      <input type="hidden" name="check-in" value={range?.from ? formatDateForInput(range.from) : ""} />
+                      <input type="hidden" name="check-out" value={range?.to ? formatDateForInput(range.to) : ""} />
                       <BookingCalendar
                         selected={range}
                         onSelect={setRange}

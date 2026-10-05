@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getBlockedRangesFromICal, isAvailable } from "@/lib/ical";
+import { getBlockedRangesFromICal, isAvailable, parseDateInput } from "@/lib/ical";
 import Stripe from "stripe";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -22,8 +22,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  const checkInDate = new Date(checkIn);
-  const checkOutDate = new Date(checkOut);
+  const checkInDate = parseDateInput(checkIn);
+  const checkOutDate = parseDateInput(checkOut);
 
   if (isNaN(checkInDate.getTime()) || isNaN(checkOutDate.getTime())) {
     return NextResponse.json({ error: "Invalid dates" }, { status: 400 });

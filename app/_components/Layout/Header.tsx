@@ -87,6 +87,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
                 className={navLinkClass}
                 contactPhone={contactPhone}
                 propertyName={currentProperty?.name}
+                propertySlug={currentProperty?.slug}
               >
                 BOOK
               </ContactButton>

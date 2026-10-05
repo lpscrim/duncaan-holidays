@@ -4,6 +4,7 @@ import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import type { DateRange } from "react-day-picker";
 import Button from "../UI/Button";
 import BookingCalendar from "@/_components/Book/BookingCalendar";
+import { formatDateForInput } from "@/lib/ical";
 import {
   Dialog,
   DialogBackdrop,
@@ -429,12 +430,12 @@ export default function Contact({
                         <input
                           type="hidden"
                           name="check-in"
-                          value={range?.from ? range.from.toISOString().slice(0, 10) : ""}
+                          value={range?.from ? formatDateForInput(range.from) : ""}
                         />
                         <input
                           type="hidden"
                           name="check-out"
-                          value={range?.to ? range.to.toISOString().slice(0, 10) : ""}
+                          value={range?.to ? formatDateForInput(range.to) : ""}
                         />
                         <BookingCalendar
                           selected={range}

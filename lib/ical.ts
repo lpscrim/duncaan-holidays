@@ -11,17 +11,44 @@ export type BlockedRange = { checkIn: Date; checkOut: Date };
 /** Parse a compact iCal date string into a JS Date. */
 function parseICalDate(raw: string): Date {
   const s = raw.trim().replace(/^[^:]*:/, ""); // strip "DTSTART;TZID=...:YYYYMMDD" prefix if present
+
   if (s.includes("T")) {
-    // Date-time: YYYYMMDDTHHmmssZ or YYYYMMDDTHHmmss
-    return new Date(
-      s.replace(
-        /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/,
-        "$1-$2-$3T$4:$5:$6$7"
-      )
-    );
+    const match = s.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);
+    if (!match) return new Date(NaN);
+
+    const [, year, month, day, hours, minutes, seconds, tz] = match;
+    if (tz === "Z") {
+      return new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hours), Number(minutes), Number(seconds)));
+    }
+
+    return new Date(Number(year), Number(month) - 1, Number(day), Number(hours), Number(minutes), Number(seconds));
   }
-  // Date-only: YYYYMMDD
-  return new Date(s.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3"));
+
+  const dateOnly = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (!dateOnly) return new Date(NaN);
+
+  const [, year, month, day] = dateOnly;
+  return new Date(Number(year), Number(month) - 1, Number(day));
+}
+
+export function formatDateForInput(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function parseDateInput(value: string): Date {
+  const trimmed = value.trim();
+  if (!trimmed) return new Date(NaN);
+
+  const dateOnly = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (dateOnly) {
+    const [, year, month, day] = dateOnly;
+    return new Date(Number(year), Number(month) - 1, Number(day));
+  }
+
+  return new Date(trimmed);
 }
 
 /** Parse an iCal text body into a list of blocked date ranges. */
@@ -75,7 +102,6 @@ async function fetchOneFeed(url: string): Promise<BlockedRange[]> {
   try {
     const res = await fetch(url, {
       // Cache for 15 minutes — cheap and avoids hammering Airbnb/Booking.com
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       next: { revalidate: 900 },
     } as RequestInit & { next?: { revalidate?: number } });
     if (!res.ok) return [];

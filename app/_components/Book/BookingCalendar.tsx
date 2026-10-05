@@ -2,6 +2,7 @@
 
 import { DayPicker } from "react-day-picker";
 import type { DateRange } from "react-day-picker";
+import { parseDateInput } from "@/lib/ical";
 
 interface BookingCalendarProps {
   selected: DateRange | undefined;
@@ -23,14 +24,12 @@ export default function BookingCalendar({
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const toLocalDate = (value: Date) =>
-    new Date(value.getFullYear(), value.getMonth(), value.getDate());
-
   const normalizeBlockedRange = (checkIn: string, checkOut: string) => {
-    const from = toLocalDate(new Date(checkIn));
-    const to = toLocalDate(new Date(checkOut));
-    to.setDate(to.getDate() - 1);
-    return { from, to };
+    const from = parseDateInput(checkIn);
+    const to = parseDateInput(checkOut);
+    const normalizedTo = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+    normalizedTo.setDate(normalizedTo.getDate() - 1);
+    return { from: new Date(from.getFullYear(), from.getMonth(), from.getDate()), to: normalizedTo };
   };
 
   const disabled = [

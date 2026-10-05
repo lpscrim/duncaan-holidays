@@ -80,7 +80,7 @@ async function main() {
       latitude: 57.28014686143157,
       longitude: -6.010487443914354,
       nightlyRate: 15000,
-      minNights: 2,
+      minNights: 1,
       order: 0,
     },
     create: {
@@ -91,7 +91,7 @@ async function main() {
       latitude: 57.28014686143157,
       longitude: -6.010487443914354,
       nightlyRate: 15000, // £150/night default
-      minNights: 2,
+      minNights: 1,
       order: 0,
     },
   });
@@ -109,7 +109,7 @@ async function main() {
       latitude: 57.313024448941064,
       longitude: -6.0993539066523,
       nightlyRate: 10000, // £100/night default
-      minNights: 2,
+      minNights: 1,
       order: 1,
     },
   });
