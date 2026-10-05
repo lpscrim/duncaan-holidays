@@ -14,6 +14,15 @@ model AdminUser {
   updatedAt DateTime @updatedAt
 }
 
+/// Failed admin login counters, keyed by "email:<address>" or "ip:<address>".
+model LoginAttempt {
+  key         String    @id
+  count       Int       @default(0)
+  windowStart DateTime  @default(now())
+  lockedUntil DateTime?
+  updatedAt   DateTime  @default(now()) @updatedAt
+}
+
 model SiteConfig {
   id        String   @id @default(cuid())
   key       String   @unique

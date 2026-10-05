@@ -25,7 +25,11 @@ export default function AdminLoginPage() {
     setLoading(false);
 
     if (result?.error) {
-      setError("Invalid email or password.");
+      setError(
+        result.code === "too_many_attempts"
+          ? "Too many failed attempts. Please try again in 15 minutes."
+          : "Invalid email or password."
+      );
     } else {
       router.push("/admin");
       router.refresh();
