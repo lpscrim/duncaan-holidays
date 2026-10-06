@@ -1,5 +1,6 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { bookingEnabled } from "@/lib/features";
+import { HIDDEN_ADMIN_PROPERTY_SLUGS } from "@/lib/data";
 import Link from "next/link";
 
 function formatMoney(pence: number) {
@@ -9,10 +10,14 @@ function formatMoney(pence: number) {
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const now = new Date();/* trigger deploy */
+  const now = new Date();
+  const hiddenSectionFilter = {
+    NOT: HIDDEN_ADMIN_PROPERTY_SLUGS.map((slug) => ({ slug: { startsWith: `${slug}-` } })),
+  };
+
   const [sectionCount, imageCount, upcomingBookings, totalRevenue] = await Promise.all([
-    prisma.section.count(),
-    prisma.image.count(),
+    prisma.section.count({ where: hiddenSectionFilter }),
+    prisma.image.count({ where: { section: hiddenSectionFilter } }),
     bookingEnabled
       ? prisma.booking.count({ where: { status: "confirmed", checkIn: { gte: now } } })
       : Promise.resolve(0),
@@ -21,88 +26,55 @@ export default async function AdminDashboard() {
       : Promise.resolve({ _sum: { totalAmount: 0 } }),
   ]);
 
+  const cardClass =
+    "bg-accent rounded-lg border border-soft p-5 hover:border-strong hover:shadow-sm transition-all";
+
+  const links = [
+    { href: "/admin/sections", icon: "🖼️", title: "Sections", text: "Edit text and images for each property" },
+    { href: "/admin/properties", icon: "🏡", title: "Properties", text: "Manage rates, minimum stay and iCal feeds" },
+    ...(bookingEnabled
+      ? [{ href: "/admin/bookings", icon: "📅", title: "Bookings", text: "View and manage guest bookings" }]
+      : []),
+    { href: "/admin/site-config", icon: "🔑", title: "Change Password", text: "Update your admin password" },
+  ];
+
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-strong">Dashboard</h1>
-          <p className="text-muted text-sm mt-1">
-            
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Link
-            href="/admin/sections"
-            className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
-          >
-            Sections
-          </Link>
-          <Link
-            href="/admin/properties"
-            className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
-          >
-            Properties
-          </Link>
-          {bookingEnabled && (
-            <Link
-              href="/admin/bookings"
-              className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
-            >
-              Bookings
-            </Link>
-          )}
-          <Link
-            href="/admin/site-config"
-            className="bg-foreground text-accent text-sm font-medium px-4 py-2 rounded-md hover:bg-foreground/80 transition-colors"
-          >
-            Site Settings
-          </Link>
-        </div>
-      </div>
+      <h1 className="text-2xl font-bold text-strong">Dashboard</h1>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Link href="/admin/sections" className="bg-accent rounded-lg border border-soft p-4 hover:border-strong transition-colors">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Link href="/admin/sections" className={cardClass}>
           <p className="text-xs text-muted uppercase tracking-wide">Sections</p>
           <p className="text-2xl font-bold text-strong mt-1">{sectionCount}</p>
         </Link>
-        <div className="bg-accent rounded-lg border border-soft p-4">
-          <p className="text-xs text-muted uppercase tracking-wide">Total Images</p>
+        <div className="bg-accent rounded-lg border border-soft p-5">
+          <p className="text-xs text-muted uppercase tracking-wide">Images</p>
           <p className="text-2xl font-bold text-strong mt-1">{imageCount}</p>
         </div>
         {bookingEnabled && (
           <>
-            <Link href="/admin/bookings" className="bg-accent rounded-lg border border-soft p-4 hover:border-strong transition-colors">
+            <Link href="/admin/bookings" className={cardClass}>
               <p className="text-xs text-muted uppercase tracking-wide">Upcoming Bookings</p>
               <p className="text-2xl font-bold text-primary mt-1">{upcomingBookings}</p>
             </Link>
-            <Link href="/admin/bookings" className="bg-accent rounded-lg border border-soft p-4 hover:border-strong transition-colors">
+            <Link href="/admin/bookings" className={cardClass}>
               <p className="text-xs text-muted uppercase tracking-wide">Revenue</p>
-              <p className="text-2xl font-bold text-strong mt-1">{formatMoney(totalRevenue._sum.totalAmount ?? 0)}</p>
+              <p className="text-2xl font-bold text-strong mt-1">
+                {formatMoney(totalRevenue._sum.totalAmount ?? 0)}
+              </p>
             </Link>
           </>
         )}
       </div>
 
-      {/* Quick links */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Link href="/admin/sections" className="bg-accent rounded-lg border border-soft p-6 hover:border-strong hover:shadow-sm transition-all group">
-          <div className="text-2xl mb-2">🖼️</div>
-          <h3 className="font-semibold text-strong group-hover:text-foreground/90">Manage Sections</h3>
-          <p className="text-sm text-muted mt-1">Edit room content, images, and text for each property</p>
-        </Link>
-        <Link href="/admin/properties" className="bg-accent rounded-lg border border-soft p-6 hover:border-strong hover:shadow-sm transition-all group">
-          <div className="text-2xl mb-2">🏡</div>
-          <h3 className="font-semibold text-strong group-hover:text-foreground/90">Properties</h3>
-          <p className="text-sm text-muted mt-1">Manage properties, rates, and availability</p>
-        </Link>
-        {bookingEnabled && (
-          <Link href="/admin/bookings" className="bg-accent rounded-lg border border-soft p-6 hover:border-strong hover:shadow-sm transition-all group">
-            <div className="text-2xl mb-2">📅</div>
-            <h3 className="font-semibold text-strong group-hover:text-foreground/90">Bookings</h3>
-            <p className="text-sm text-muted mt-1">View and manage guest bookings</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {links.map((link) => (
+          <Link key={link.href} href={link.href} className={`${cardClass} group`}>
+            <div className="text-2xl mb-2">{link.icon}</div>
+            <h3 className="font-semibold text-strong">{link.title}</h3>
+            <p className="text-sm text-muted mt-1">{link.text}</p>
           </Link>
-        )}
+        ))}
       </div>
     </div>
   );

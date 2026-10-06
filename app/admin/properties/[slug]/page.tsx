@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { isHiddenAdminSlug } from "@/lib/data";
 import Link from "next/link";
 import PropertyEditor from "@/_components/Admin/PropertyEditor";
 
@@ -11,6 +12,7 @@ interface Props {
 
 export default async function PropertyAdminPage({ params }: Props) {
   const { slug } = await params;
+  if (isHiddenAdminSlug(slug)) notFound();
   const property = await prisma.property.findUnique({ where: { slug } });
   if (!property) notFound();
 

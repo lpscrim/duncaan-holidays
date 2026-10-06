@@ -1,4 +1,4 @@
-import { getAllSectionsAdmin, getActiveProperties } from "@/lib/data";
+import { getAllSectionsAdmin, getActiveProperties, isHiddenAdminSlug } from "@/lib/data";
 import SectionCard from "@/_components/Admin/SectionCard";
 import CreateSectionForm from "@/_components/Admin/CreateSectionForm";
 import SectionReorderList from "@/_components/Admin/SectionReorderList";
@@ -17,8 +17,12 @@ type SectionImage = {
 
 export default async function AdminSectionsPage() {
   const [allSections, properties]: [SectionAdminRow[], PropertyRow[]] = await Promise.all([
-    getAllSectionsAdmin(),
-    getActiveProperties(),
+    getAllSectionsAdmin().then((rows: SectionAdminRow[]) =>
+      rows.filter((s) => !isHiddenAdminSlug(s.slug))
+    ),
+    getActiveProperties().then((rows: PropertyRow[]) =>
+      rows.filter((p) => !isHiddenAdminSlug(p.slug))
+    ),
   ]);
 
   const propertySections = properties.map((property: PropertyRow) => {

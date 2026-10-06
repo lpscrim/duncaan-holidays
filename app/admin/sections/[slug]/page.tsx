@@ -1,4 +1,4 @@
-import { getSectionAdmin } from "@/lib/data";
+import { getSectionAdmin, isHiddenAdminSlug } from "@/lib/data";
 import SectionEditor from "@/_components/Admin/SectionEditor";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,6 +11,7 @@ export default async function SectionAdminPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (isHiddenAdminSlug(slug)) notFound();
   const section = await getSectionAdmin(slug);
 
   if (!section) notFound();

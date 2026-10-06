@@ -85,15 +85,33 @@ export const getActiveProperties = cache(async () => {
   }
 });
 
-/** All properties including inactive, for admin. */
+/** Property groups (and their rooms/sections) that are not exposed in the admin UI. */
+export const HIDDEN_ADMIN_PROPERTY_SLUGS = ["bnb"];
+
+/** True when a property slug (or its section/room slug) belongs to a hidden admin property. */
+export const isHiddenAdminSlug = (slug: string) =>
+  HIDDEN_ADMIN_PROPERTY_SLUGS.some(
+    (hidden) => slug === hidden || slug.startsWith(`${hidden}-`)
+  );
+
+/** All visible properties including inactive, for admin. */
 export const getAllPropertiesAdmin = async () => {
   if (!hasDatabase) return [];
-  return prisma.property.findMany({
+  const properties = await prisma.property.findMany({
     orderBy: [{ parentId: "asc" }, { order: "asc" }],
     include: {
       bookings: { where: { status: "confirmed" }, select: { id: true } },
     },
   });
+  const hiddenIds = new Set(
+    properties
+      .filter((p: { slug: string }) => HIDDEN_ADMIN_PROPERTY_SLUGS.includes(p.slug))
+      .map((p: { id: string }) => p.id)
+  );
+  return properties.filter(
+    (p: { slug: string; parentId: string | null }) =>
+      !isHiddenAdminSlug(p.slug) && !(p.parentId && hiddenIds.has(p.parentId))
+  );
 };
 
 export const getPropertyBySlug = cache(async (slug: string) => {
