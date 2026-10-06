@@ -62,11 +62,11 @@ export default function BookingCalendar({
           fixedWeeks
         />
       </div>
-      {minNights > 1 && (
+      {/* {minNights > 1 && (
         <p className="text-sm text-muted text-center mt-1 ">
           Minimum stay: {minNights} nights
         </p>
-      )}
+      )} */}
     </div>
   );
 }
