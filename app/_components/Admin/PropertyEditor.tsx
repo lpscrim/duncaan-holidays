@@ -37,9 +37,6 @@ export default function PropertyEditor({ property }: { property: Property }) {
   });
   const [latitude, setLatitude] = useState(String(property.latitude ?? 57.5));
   const [longitude, setLongitude] = useState(String(property.longitude ?? -6.0));
-  const [nightlyRatePounds, setNightlyRatePounds] = useState(
-    property.nightlyRate > 0 ? String(Math.round(property.nightlyRate / 100)) : ""
-  );
   const [minNights, setMinNights] = useState(String(property.minNights));
   const [reviewsWidgetId, setReviewsWidgetId] = useState(property.reviewsWidgetId);
   const [thingsToKnow, setThingsToKnow] = useState<Record<string, string>>(() => {
@@ -74,9 +71,6 @@ export default function PropertyEditor({ property }: { property: Property }) {
         icalUrls: validUrls,
         latitude: parseFloat(latitude) || 57.5,
         longitude: parseFloat(longitude) || -6.0,
-        nightlyRate: nightlyRatePounds
-          ? Math.round(parseFloat(nightlyRatePounds) * 100)
-          : 0,
         minNights: parseInt(minNights) || 1,
         reviewsWidgetId: reviewsWidgetId.trim(),
         thingsToKnow: {
@@ -179,26 +173,11 @@ export default function PropertyEditor({ property }: { property: Property }) {
         </div>
       )}
 
-      {/* Pricing (only for bookable properties/rooms, not groups) */}
+      {/* Booking rules (only for bookable properties/rooms, not groups) */}
       {!isGroup && (
         <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
-          <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Pricing</h2>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-muted mb-1">
-                Nightly Rate (£)
-              </label>
-              <input
-                type="number"
-                min="0"
-                step="1"
-                value={nightlyRatePounds}
-                onChange={(e) => setNightlyRatePounds(e.target.value)}
-                placeholder="e.g. 150"
-                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-              />
-              <p className="text-xs text-subtle mt-1">Leave blank to use global default.</p>
-            </div>
+          <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Booking</h2>
+          <div className="max-w-xs">
             <div>
               <label className="block text-sm font-medium text-muted mb-1">
                 Minimum Nights
