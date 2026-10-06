@@ -43,6 +43,7 @@ export default async function About({
   longitude,
   reviewsWidgetId,
   thingsToKnow,
+  minNights = 1,
 }: {
   propertySlug?: string;
   propertyName?: string;
@@ -50,6 +51,7 @@ export default async function About({
   longitude?: number;
   reviewsWidgetId?: string;
   thingsToKnow?: string;
+  minNights?: number;
 }) {
   const prefix = propertySlug ? `${propertySlug}-` : "";
   const [aboutSection, locationSection, hostSection, config] =
@@ -339,6 +341,7 @@ export default async function About({
           bookingDescription={config.booking_description}
           bookingEnabled={bookingEnabled}
           contactPhone={config.contact_phone}
+          minNights={minNights}
         />
       </div>
     </>

@@ -13,6 +13,7 @@ type BookSectionProps = {
   bookingDescription?: string | null;
   bookingEnabled: boolean;
   contactPhone?: string | null;
+  minNights?: number;
 };
 
 export default function BookSection({
@@ -21,6 +22,7 @@ export default function BookSection({
   bookingDescription,
   bookingEnabled,
   contactPhone,
+  minNights = 1,
 }: BookSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
@@ -28,6 +30,11 @@ export default function BookSection({
   const [blockedRanges, setBlockedRanges] = useState<
     { checkIn: string; checkOut: string }[]
   >([]);
+  const selectedNights =
+    range?.from && range?.to
+      ? Math.round((range.to.getTime() - range.from.getTime()) / (1000 * 60 * 60 * 24))
+      : 0;
+  const minNightsMet = !propertyName || !range?.from || !range?.to || selectedNights >= minNights;
 
   useEffect(() => {
     if (!propertySlug) return;
@@ -41,6 +48,12 @@ export default function BookSection({
     e.preventDefault();
     if (!range?.from || !range?.to) {
       setSubmitMessage("Please select your check-in and check-out dates.");
+      return;
+    }
+    if (propertyName && selectedNights < minNights) {
+      setSubmitMessage(
+        `Please select at least ${minNights} night${minNights !== 1 ? "s" : ""} for ${propertyName}.`
+      );
       return;
     }
     setIsSubmitting(true);
@@ -164,12 +177,18 @@ export default function BookSection({
                         blockedRanges={blockedRanges}
                         numberOfMonths={1}
                         compact
+                        minNights={minNights}
                       />
                       <p className="mt-2 text-sm font-medium text-foreground/80">
                         {range?.from && range?.to
                           ? `${range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → ${range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
                           : "Select your check-in and check-out dates"}
                       </p>
+                      {propertyName && range?.from && range?.to && selectedNights < minNights && (
+                        <p className="mt-2 text-sm font-medium text-secondary">
+                          Minimum stay: {minNights} night{minNights !== 1 ? "s" : ""}. Please select at least {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
+                        </p>
+                      )}
                     </div>
 
                     <label className="block text-sm text-foreground/80">
@@ -245,7 +264,7 @@ export default function BookSection({
                 <div className="pt-2">
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !minNightsMet}
                     className="w-full rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110 disabled:opacity-50"
                   >
                     {isSubmitting ? "Sending..." : "Send"}
@@ -282,6 +301,7 @@ export default function BookSection({
                     contactPhone={contactPhone ?? undefined}
                     propertyName={propertyName}
                     propertySlug={propertySlug}
+                    minNights={minNights}
                   >
                     Send enquiry
                   </ContactButton>

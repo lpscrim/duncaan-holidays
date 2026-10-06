@@ -50,6 +50,7 @@ export default function BnbRoomList({ rooms, contactPhone }: { rooms: Room[]; co
                   className="inline-block bg-button text-accent px-5 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
                   contactPhone={contactPhone}
                   propertyName={room.name}
+                  minNights={room.minNights}
                 >
                   Enquire
                 </ContactButton>

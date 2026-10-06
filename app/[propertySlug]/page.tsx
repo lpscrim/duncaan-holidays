@@ -113,6 +113,7 @@ export default async function PropertyPage({ params }: Props) {
             longitude={property.longitude}
             reviewsWidgetId={property.reviewsWidgetId}
             thingsToKnow={property.thingsToKnow}
+            minNights={property.minNights ?? 1}
           />
           <BnbRoomList rooms={rooms} contactPhone={config.contact_phone} />
           <Gallery propertySlug={propertySlug} />
@@ -136,6 +137,7 @@ export default async function PropertyPage({ params }: Props) {
           longitude={property.longitude}
           reviewsWidgetId={property.reviewsWidgetId}
           thingsToKnow={property.thingsToKnow}
+          minNights={property.minNights ?? 1}
         />
         <Gallery propertySlug={propertySlug} />
       </main>

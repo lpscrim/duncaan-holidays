@@ -247,17 +247,25 @@ export default function Contact({
   contactPhone,
   propertyName,
   propertySlug,
+  minNights = 1,
 }: {
   open: boolean;
   setOpen: (value: boolean) => void;
   contactPhone?: string;
   propertyName?: string;
   propertySlug?: string;
+  minNights?: number;
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
   const [range, setRange] = useState<DateRange | undefined>();
   const [blockedRanges, setBlockedRanges] = useState<{ checkIn: string; checkOut: string }[]>([]);
+
+  const selectedNights =
+    range?.from && range?.to
+      ? Math.round((range.to.getTime() - range.from.getTime()) / (1000 * 60 * 60 * 24))
+      : 0;
+  const minNightsMet = !propertyName || !range?.from || !range?.to || selectedNights >= minNights;
 
   useEffect(() => {
     if (!propertySlug) return;
@@ -275,6 +283,19 @@ export default function Contact({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (propertyName && (!range?.from || !range?.to)) {
+      setSubmitMessage(`Please select your preferred dates for ${propertyName}.`);
+      return;
+    }
+
+    if (propertyName && selectedNights < minNights) {
+      setSubmitMessage(
+        `Please select at least ${minNights} night${minNights !== 1 ? "s" : ""} for ${propertyName}.`
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
     const form = e.currentTarget;
@@ -443,12 +464,18 @@ export default function Contact({
                           blockedRanges={blockedRanges}
                           numberOfMonths={1}
                           compact
+                          minNights={minNights}
                         />
                         <p className="mt-2 text-sm font-medium text-foreground/80">
                           {range?.from && range?.to
                             ? `${range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → ${range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
                             : "Select your check-in and check-out dates"}
                         </p>
+                        {propertyName && range?.from && range?.to && selectedNights < minNights && (
+                          <p className="mt-2 text-sm font-medium text-secondary">
+                            Minimum stay: {minNights} night{minNights !== 1 ? "s" : ""}. Please select at least {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -559,9 +586,9 @@ export default function Contact({
               <div className="mt-10 flex items-center justify-center sm:justify-start w-full">
                 <Button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !minNightsMet}
                   className={`mx-auto rounded-sm bg-primary px-12 py-3 text-center text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110 sm:w-auto ${
-                    isSubmitting
+                    isSubmitting || !minNightsMet
                       ? "opacity-50 cursor-not-allowed"
                       : "hover:brightness-110"
                   }`}

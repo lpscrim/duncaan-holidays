@@ -12,6 +12,7 @@ export default function ContactButton({
   contactPhone,
   propertyName,
   propertySlug,
+  minNights = 1,
   ...props
 }: Readonly<{
   children: React.ReactNode;
@@ -20,6 +21,7 @@ export default function ContactButton({
   contactPhone?: string;
   propertyName?: string;
   propertySlug?: string;
+  minNights?: number;
   [key: string]: unknown;
 }>) {
   const [open, setOpen] = useState(false);
@@ -41,6 +43,7 @@ export default function ContactButton({
         contactPhone={contactPhone}
         propertyName={propertyName}
         propertySlug={propertySlug}
+        minNights={minNights}
       />
     </span>
   );
