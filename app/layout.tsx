@@ -61,8 +61,8 @@ export default async function RootLayout({
     getActiveProperties(),
   ]);
 
-  const propertyLinks: Array<{ slug: string; name: string }> = properties.map(
-    (p: ActiveProperty) => ({ slug: p.slug, name: p.name }),
+  const propertyLinks: Array<{ slug: string; name: string; minNights: number }> = properties.map(
+    (p: ActiveProperty) => ({ slug: p.slug, name: p.name, minNights: p.minNights ?? 1 }),
   );
   const siteName = config.site_name || "Dun Caan Holidays";
   const siteUrl = getSiteUrl();

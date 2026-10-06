@@ -9,6 +9,7 @@ import { bookingEnabled } from "@/lib/features";
 interface PropertyLink {
   slug: string;
   name: string;
+  minNights?: number;
 }
 
 interface HeaderProps {
@@ -88,6 +89,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
                 contactPhone={contactPhone}
                 propertyName={currentProperty?.name}
                 propertySlug={currentProperty?.slug}
+                minNights={currentProperty?.minNights}
               >
                 BOOK
               </ContactButton>
