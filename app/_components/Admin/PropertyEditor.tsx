@@ -26,7 +26,7 @@ const DEFAULT_THINGS_TO_KNOW = {
 
 export default function PropertyEditor({ property }: { property: Property }) {
   const [name, setName] = useState(property.name);
-  const [isActive, setIsActive] = useState(property.isActive);
+  const [isActive] = useState(property.isActive);
   const [icalUrls, setIcalUrls] = useState<string[]>(() => {
     try {
       const parsed = JSON.parse(property.icalUrls) as unknown;
@@ -87,6 +87,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
   return (
     <div className="space-y-6">
       {/* Status */}
+      {/*
       <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
         <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Status</h2>
         <div className="flex items-center justify-between">
@@ -119,6 +120,7 @@ export default function PropertyEditor({ property }: { property: Property }) {
           </button>
         </div>
       </div>
+      */}
 
       {/* Name */}
       <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
