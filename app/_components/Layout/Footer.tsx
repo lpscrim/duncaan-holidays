@@ -77,10 +77,10 @@ export default function Footer({
           )}
         </div>
         <Link
-              href={currentProperty ? `/${currentProperty.slug}/#things-to-know` : "/#things-to-know"}
+              href={`/admin`}
               className="inline-flex items-center gap-1 font-medium text-accent/70 text-sm transition hover:text-accent"
             >
-              Policy, Rules and Safety
+              admin
               <span aria-hidden="true">›</span>
             </Link>
 
