@@ -80,7 +80,7 @@ export default function Footer({
               href={`/admin`}
               className="inline-flex items-center gap-1 font-medium text-accent/70 text-sm transition hover:text-accent"
             >
-              admin
+              Admin
               <span aria-hidden="true">›</span>
             </Link>
 
