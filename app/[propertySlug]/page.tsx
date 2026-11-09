@@ -28,10 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const heroImage = heroSection?.images?.[0];
   const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-  const ogImage =
+  const cloudinaryOgImage =
     heroImage && cloudName
       ? `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/${heroImage.publicId}`
-      : `${getSiteUrl()}/Dch.webp`;
+      : undefined;
+  const ogImage = cloudinaryOgImage ?? `${getSiteUrl()}/Dch.webp`;
 
   return {
     title,
@@ -49,7 +50,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName,
       type: "website",
-      images: [{ url: ogImage, alt: property.name }],
+      images: [
+        cloudinaryOgImage
+          ? { url: cloudinaryOgImage, width: 1200, height: 630, alt: property.name }
+          : { url: ogImage, alt: property.name },
+      ],
     },
     twitter: {
       card: "summary_large_image",
