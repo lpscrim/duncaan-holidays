@@ -9,6 +9,8 @@ import { getSiteConfig, getActiveProperties } from "@/lib/data";
 
 type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 
+export const DEFAULT_IMAGE_PATH = "/Dch.webp";
+
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   const siteName = config.site_name || "Dun Caan Holidays";
@@ -40,11 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName,
       locale: "en_GB",
       type: "website",
+      images: [{ url: DEFAULT_IMAGE_PATH, alt: siteName }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${siteName} | Isle of Skye Holiday Accommodation`,
       description,
+      images: [DEFAULT_IMAGE_PATH],
     },
   };
 }
@@ -73,6 +77,8 @@ export default async function RootLayout({
     "@type": "Organization",
     name: siteName,
     url: siteUrl,
+    logo: `${siteUrl}${DEFAULT_IMAGE_PATH}`,
+    image: `${siteUrl}${DEFAULT_IMAGE_PATH}`,
     description:
       config.meta_description || "Holiday cottages and self-catering accommodation on the Isle of Skye, Scotland.",
     areaServed: {

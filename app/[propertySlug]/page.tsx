@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImage =
     heroImage && cloudName
       ? `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/${heroImage.publicId}`
-      : undefined;
+      : `${getSiteUrl()}/Dch.webp`;
 
   return {
     title,
@@ -49,13 +49,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       siteName,
       type: "website",
-      ...(ogImage && { images: [{ url: ogImage, width: 1200, height: 630, alt: property.name }] }),
+      images: [{ url: ogImage, alt: property.name }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(ogImage && { images: [ogImage] }),
+      images: [ogImage],
     },
   };
 }
