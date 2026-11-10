@@ -343,7 +343,7 @@ export default function Contact({
         <div style={{ overflowY: 'auto' }} className="flex mx-2 sm:mx-4 my-6 sm:my-2 min-h-svh items-start justify-center text-center sm:items-center ">
           <DialogPanel
             transition
-            className="isolate relative flex w-full max-w-xl max-h-[98dvh] flex-col overflow-hidden rounded-3xl border border-white/20 bg-[rgba(255,255,255,0.96)] text-left shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 data-closed:sm:translate-y-0 data-closed:sm:scale-95"
+            className={`isolate relative flex w-full ${propertyName ? "max-w-5xl" : "max-w-xl"} max-h-[98dvh] flex-col overflow-hidden rounded-3xl border border-white/20 bg-[rgba(255,255,255,0.96)] text-left shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 data-closed:sm:translate-y-0 data-closed:sm:scale-95`}
           >
             <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 md:p-6">
             <div className="relative mb-4 flex items-center justify-between gap-4 text-center">
@@ -395,49 +395,9 @@ export default function Contact({
               <input type="hidden" name="form-type" value={propertyName ? "Booking enquiry" : "Contact"} />
               <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-              <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:gap-y-5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="first-name"
-                    className="block text-sm/6 font-semibold text-foreground"
-                  >
-                    First name
-                  </label>
-                  <div className="mt-2.5">
-                    <input
-                      id="first-name"
-                      name="first-name"
-                      type="text"
-                      required
-                      autoComplete="given-name"
-                      disabled={isSubmitting}
-                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="last-name"
-                    className="block text-sm/6 font-semibold text-foreground"
-                  >
-                    Last name
-                  </label>
-                  <div className="mt-2.5">
-                    <input
-                      id="last-name"
-                      name="last-name"
-                      type="text"
-                      required
-                      autoComplete="family-name"
-                      disabled={isSubmitting}
-                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
-                    />
-                  </div>
-                </div>
-
+              <div className={propertyName ? "space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8" : undefined}>
                 {propertyName && (
-                  <div className="sm:col-span-2">
+                  <div>
                     <p className="text-sm/6 font-semibold text-foreground">
                       Property &amp; dates
                     </p>
@@ -480,6 +440,47 @@ export default function Contact({
                     </div>
                   </div>
                 )}
+
+                <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:gap-y-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="first-name"
+                    className="block text-sm/6 font-semibold text-foreground"
+                  >
+                    First name
+                  </label>
+                  <div className="mt-2.5">
+                    <input
+                      id="first-name"
+                      name="first-name"
+                      type="text"
+                      required
+                      autoComplete="given-name"
+                      disabled={isSubmitting}
+                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="last-name"
+                    className="block text-sm/6 font-semibold text-foreground"
+                  >
+                    Last name
+                  </label>
+                  <div className="mt-2.5">
+                    <input
+                      id="last-name"
+                      name="last-name"
+                      type="text"
+                      required
+                      autoComplete="family-name"
+                      disabled={isSubmitting}
+                      className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
+                    />
+                  </div>
+                </div>
 
                 {propertyName && (
                   <div className="sm:col-span-2">
@@ -580,6 +581,7 @@ export default function Contact({
                       className="block w-full rounded-md border border-border bg-secondary/40 px-3.5 py-2.5 text-base text-foreground outline-none transition placeholder:text-foreground/50 focus:border-foreground/30 disabled:opacity-50"
                     />
                   </div>
+                </div>
                 </div>
               </div>
 
