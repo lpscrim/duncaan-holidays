@@ -102,9 +102,9 @@ export default async function Home() {
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group relative flex w-full max-w-lg xl:max-w-xl flex-col overflow-hidden rounded-sm  bg-accent/70 hover:bg-accent/90 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_90px_rgba(15,23,42,0.22)]"
+              className="group relative flex w-full max-w-md xl:max-w-lg flex-col overflow-hidden rounded-sm  bg-accent/70 hover:bg-accent/90 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_90px_rgba(15,23,42,0.22)]"
             >
-              <div className="relative h-64 w-full overflow-hidden sm:h-80">
+              <div className="relative h-54 sm:h-64 w-full overflow-hidden ">
                 {heroImage ? (
                   <CldImage
                     src={heroImage.publicId}
@@ -124,7 +124,7 @@ export default async function Home() {
                 <div className="absolute inset-0 bg-linear-to-t from-foreground/55 via-foreground/10 to-transparent" />
               </div>
 
-              <div className="flex flex-1 flex-col justify-between px-6 py-6 sm:px-7 sm:py-7">
+              <div className="flex flex-1 flex-col justify-between px-6 py-3 sm:px-7 sm:py-6">
                 <div>
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-foreground/60">
                     {property.type === "group" ? "Property group" : "Stay with us"}

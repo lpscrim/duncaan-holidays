@@ -343,15 +343,15 @@ export default function Contact({
         <div style={{ overflowY: 'auto' }} className="flex mx-2 sm:mx-4 my-6 sm:my-2 min-h-svh items-start justify-center text-center sm:items-center ">
           <DialogPanel
             transition
-            className="isolate relative flex w-full max-w-3xl max-h-[98dvh] flex-col overflow-hidden rounded-3xl border border-white/20 bg-[rgba(255,255,255,0.96)] text-left shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 data-closed:sm:translate-y-0 data-closed:sm:scale-95"
+            className="isolate relative flex w-full max-w-xl max-h-[98dvh] flex-col overflow-hidden rounded-3xl border border-white/20 bg-[rgba(255,255,255,0.96)] text-left shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 data-closed:sm:translate-y-0 data-closed:sm:scale-95"
           >
-            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 md:p-8">
+            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 md:p-6">
             <div className="relative mb-4 flex items-center justify-between gap-4 text-center">
               <div className="flex-1">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.30em] text-foreground/60">
                   {propertyName ? "Booking enquiry" : "Contact"}
                 </p>
-                <DialogTitle className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                <DialogTitle className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                   {propertyName ? ` ${propertyName}` : "Message us"}
                 </DialogTitle>
               </div>
