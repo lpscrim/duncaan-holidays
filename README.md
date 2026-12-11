@@ -8,7 +8,7 @@ Booking and content site for a Scottish holiday accommodation business, with an 
 
 ## Features
 - Property landing pages with grouped property and room listings
-- Booking flow with Stripe payment intents, switchable site-wide with a feature flag (falls back to a contact form)
+- Booking flow with Stripe payment intents behind a site-wide feature flag; the live site currently takes booking requests through a contact form at the client's request
 - Admin login (NextAuth) with CMS-style editing of sections, rooms and rich-text content
 - Cloudinary image uploads and ordering from the admin area
 - Prisma-backed booking records and site content
