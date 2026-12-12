@@ -130,7 +130,7 @@ export default function TextAnimation() {
         className="flex flex-col justify-center items-center  text-background hover:text-accent transition-colors duration-300 ease-out"
       > 
         <Link 
-          href="https://lpscrim.com" 
+          href="https://lewisscrimgeour.com" 
           target="_blank" 
           rel="noopener noreferrer" 
           onClick={handleClick}
