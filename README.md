@@ -4,6 +4,8 @@ Booking and content site for a Scottish holiday accommodation business, with an 
 
 **Live:** [duncaanholidays.com](https://duncaanholidays.com) · **Built:** October 2026 · Freelance client project
 
+**Case study:** [lewisscrimgeour.com/projects/duncaan-holidays](https://lewisscrimgeour.com/projects/duncaan-holidays)
+
 ## Features
 - Property landing pages with grouped property and room listings
 - Booking flow with a date picker and Stripe payment intents, behind a site-wide feature flag. At the client's request, the live site currently takes booking requests through a contact form; instant booking can be switched on without code changes
