@@ -43,3 +43,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor, tooling and build output
+/dist
+.sanity/
+.vscode/
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md

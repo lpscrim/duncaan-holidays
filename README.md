@@ -1,20 +1,27 @@
 # Duncaan Holidays
 
-Booking and content site for a Scottish holiday accommodation business, with an admin area so the owners manage their own properties, rooms and copy.
+Booking and content site for a Scottish holiday accommodation business, with an admin area where the owners manage their own properties, rooms and copy.
 
-**Live:** https://duncaanholidays.com
-
-> Freelance client project.
+**Live:** [duncaanholidays.com](https://duncaanholidays.com) · **Built:** October 2026 · Freelance client project
 
 ## Features
 - Property landing pages with grouped property and room listings
-- Booking flow with Stripe payment intents behind a site-wide feature flag; the live site currently takes booking requests through a contact form at the client's request
-- Admin login (NextAuth) with CMS-style editing of sections, rooms and rich-text content
+- Booking flow with a date picker and Stripe payment intents, behind a site-wide feature flag. At the client's request, the live site currently takes booking requests through a contact form; instant booking can be switched on without code changes
+- Admin login (NextAuth) with CMS-style editing of sections, rooms and rich text (Tiptap)
 - Cloudinary image uploads and ordering from the admin area
-- Prisma-backed booking records and site content
+- Booking records and site content stored with Prisma and PostgreSQL
+- Contact form emails via Resend; guest reviews from Google
 
 ## Tech stack
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Prisma, PostgreSQL, NextAuth, Stripe, Cloudinary, Vercel.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Prisma, PostgreSQL, NextAuth, Stripe, Cloudinary, Resend, Tiptap, Vercel.
 
-## What I built
-The whole site and admin area, from brief to launch.
+## My role
+I designed and built the whole site and admin area, from brief to launch.
+
+## Running locally
+```bash
+npm install
+npx prisma generate
+npm run dev     # http://localhost:3000
+```
+Needs your own database URL and NextAuth, Stripe, Cloudinary and Resend keys in `.env.local` (not included in the repo).
