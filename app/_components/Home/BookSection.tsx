@@ -196,7 +196,7 @@ export default function BookSection({
                       </p>
                       {seasonPricing && <StayTotal range={range} pricing={seasonPricing} />}
                       {propertyName && range?.from && range?.to && selectedNights < minNights && (
-                        <p className="mt-2 text-sm font-medium text-secondary">
+                        <p className="mt-2 text-sm font-medium text-foreground/80">
                           Minimum stay: {minNights} night{minNights !== 1 ? "s" : ""}. Please select at least {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
                         </p>
                       )}
