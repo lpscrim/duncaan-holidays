@@ -7,6 +7,7 @@ import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
 import { getContactEmail } from "@/lib/contact";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";
+import { SITE_DESCRIPTION } from "@/lib/siteDescription";
 import { getSeasonPricing, type SeasonPricing } from "@/lib/seasonPricing";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -17,10 +18,7 @@ export const DEFAULT_IMAGE_PATH = "/Dch.webp";
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   const siteName = config.site_name || "Dun Caan Holidays";
-  const description =
-    config.meta_description ||
-    config.site_tagline ||
-    "Holiday cottages and self-catering accommodation on the Isle of Skye, Scotland.";
+  const description = SITE_DESCRIPTION;
 
   return {
     title: {
@@ -92,8 +90,7 @@ export default async function RootLayout({
     url: siteUrl,
     logo: `${siteUrl}${DEFAULT_IMAGE_PATH}`,
     image: `${siteUrl}${DEFAULT_IMAGE_PATH}`,
-    description:
-      config.meta_description || "Holiday cottages and self-catering accommodation on the Isle of Skye, Scotland.",
+    description: SITE_DESCRIPTION,
     areaServed: {
       "@type": "Place",
       name: "Isle of Skye, Scotland",
