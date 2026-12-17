@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { DayPicker } from "react-day-picker";
 import type { DateRange } from "react-day-picker";
 import { formatDateForInput, parseDateInput } from "@/lib/ical";
@@ -27,6 +28,7 @@ export default function BookingCalendar({
   numberOfMonths = 2,
   compact = false,
 }: BookingCalendarProps) {
+  const [browsedMonth, setBrowsedMonth] = useState<Date>();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -73,9 +75,17 @@ export default function BookingCalendar({
     onSelect(range);
   };
 
-  const firstBlockedMonth = blockedRanges.length
-    ? new Date(parseDateInput(blockedRanges[0].checkIn).getFullYear(), parseDateInput(blockedRanges[0].checkIn).getMonth(), 1)
-    : today;
+  // Open on the first month where a minimum-length stay fits, until the guest browses.
+  const findFirstOpening = () => {
+    let freeNights = 0;
+    for (const d = new Date(today); d <= maxBookingDate; d.setDate(d.getDate() + 1)) {
+      freeNights = isBlockedNight(d) ? 0 : freeNights + 1;
+      if (freeNights >= minNights) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate() - freeNights + 1);
+      }
+    }
+    return today;
+  };
 
   return (
     <div className="flex flex-col items-center">
@@ -89,7 +99,9 @@ export default function BookingCalendar({
           onSelect={handleSelect}
           disabled={status === "ready" ? disabled : true}
           excludeDisabled
-          defaultMonth={firstBlockedMonth}
+          month={browsedMonth ?? findFirstOpening()}
+          onMonthChange={setBrowsedMonth}
+          weekStartsOn={1}
           numberOfMonths={numberOfMonths}
           showOutsideDays
           fixedWeeks
