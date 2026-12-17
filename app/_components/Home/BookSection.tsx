@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { DateRange } from "react-day-picker";
 import ContactButton from "@/_components/Contact/ContactButton";
+import PrivacyNote from "@/_components/Contact/PrivacyNote";
 import BookingCalendar from "@/_components/Book/BookingCalendar";
 import SeasonRates from "@/_components/Book/SeasonRates";
 import StayTotal from "@/_components/Book/StayTotal";
@@ -271,6 +272,8 @@ export default function BookSection({
                 {submitMessage && (
                   <p className="text-sm text-foreground/80">{submitMessage}</p>
                 )}
+
+                <PrivacyNote />
 
                 <div className="pt-2">
                   <button

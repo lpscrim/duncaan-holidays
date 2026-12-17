@@ -76,6 +76,9 @@ export default function Footer({
             </a>
           )}
         </div>
+        <Link href="/privacy" className="text-sm transition hover:underline">
+          Privacy policy
+        </Link>
         <Link
               href={`/admin`}
               className="inline-flex items-center gap-1 font-medium text-accent/70 text-sm transition hover:text-accent"
