@@ -1,6 +1,6 @@
 import { formatPence, formatSeasonMonths, type SeasonPricing } from "@/lib/seasonPricing";
 
-/** Low and high season nightly rates. Inherits its text colour from the parent. */
+/** Low and high season nightly rates, and any closed months. Inherits its text colour from the parent. */
 export default function SeasonRates({
   pricing,
   className = "",
@@ -15,10 +15,12 @@ export default function SeasonRates({
     ] as const
   ).filter(({ season }) => pricing[season] > 0 && pricing.months.includes(season));
 
-  if (rows.length === 0) return null;
+  const closed = formatSeasonMonths(pricing.months, null);
+
+  if (rows.length === 0 && !closed) return null;
 
   return (
-    <dl className={`grid grid-cols-2 gap-4 ${className}`}>
+    <dl className={`grid grid-cols-2 gap-x-4 gap-y-3 ${className}`}>
       {rows.map(({ season, label }) => (
         <div key={season}>
           <dt className="text-sm font-semibold">{label}</dt>
@@ -31,6 +33,12 @@ export default function SeasonRates({
           </dd>
         </div>
       ))}
+      {closed && (
+        <div className="col-span-2 flex gap-1 text-sm">
+          <dt className="font-semibold">Closed</dt>
+          <dd className="opacity-80">{closed}</dd>
+        </div>
+      )}
     </dl>
   );
 }

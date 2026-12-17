@@ -148,6 +148,7 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights, seas
             selected={range}
             onSelect={setRange}
             blockedRanges={blockedRanges}
+            seasonMonths={seasonPricing?.months}
             minNights={minNights}
           />
           { (

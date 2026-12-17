@@ -184,6 +184,7 @@ export default function BookSection({
                         selected={range}
                         onSelect={setRange}
                         blockedRanges={blockedRanges}
+                        seasonMonths={seasonPricing?.months}
                         numberOfMonths={1}
                         compact
                         minNights={minNights}

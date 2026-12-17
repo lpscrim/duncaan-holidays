@@ -3,12 +3,15 @@
 import { DayPicker } from "react-day-picker";
 import type { DateRange } from "react-day-picker";
 import { formatDateForInput, parseDateInput } from "@/lib/ical";
+import type { SeasonPricing } from "@/lib/seasonPricing";
 
 interface BookingCalendarProps {
   selected: DateRange | undefined;
   onSelect: (range: DateRange | undefined) => void;
   blockedRanges: { checkIn: string; checkOut: string }[];
   minNights?: number;
+  /** Season for each month; null months are closed. */
+  seasonMonths?: SeasonPricing["months"];
   numberOfMonths?: number;
   compact?: boolean;
 }
@@ -18,6 +21,7 @@ export default function BookingCalendar({
   onSelect,
   blockedRanges,
   minNights = 1,
+  seasonMonths,
   numberOfMonths = 2,
   compact = false,
 }: BookingCalendarProps) {
@@ -35,7 +39,8 @@ export default function BookingCalendar({
       blockedNights.add(formatDateForInput(d));
     }
   }
-  const isBlockedNight = (date: Date) => blockedNights.has(formatDateForInput(date));
+  const isBlockedNight = (date: Date) =>
+    seasonMonths?.[date.getMonth()] === null || blockedNights.has(formatDateForInput(date));
 
   // First taken night in [from, to), if any.
   const findBlockedNight = (from: Date, to: Date) => {
@@ -45,7 +50,8 @@ export default function BookingCalendar({
     return undefined;
   };
 
-  // Once check-in is chosen, the day the next guest arrives can be used as check-out.
+  // Once check-in is chosen, the day the next guest arrives
+  // (or the property closes) can be used as check-out.
   const changeoverDay = selected?.from && findBlockedNight(selected.from, maxBookingDate);
 
   const disabled = [
@@ -67,9 +73,12 @@ export default function BookingCalendar({
     onSelect(range);
   };
 
-  const firstBlockedMonth = blockedRanges.length
-    ? new Date(parseDateInput(blockedRanges[0].checkIn).getFullYear(), parseDateInput(blockedRanges[0].checkIn).getMonth(), 1)
-    : today;
+  // Open on the first month with a free night, skipping closed and fully booked ones.
+  const firstFreeDay = new Date(today);
+  while (firstFreeDay < maxBookingDate && isBlockedNight(firstFreeDay)) {
+    firstFreeDay.setDate(firstFreeDay.getDate() + 1);
+  }
+  const firstFreeMonth = firstFreeDay < maxBookingDate ? firstFreeDay : today;
 
   return (
     <div className="flex flex-col items-center">
@@ -83,7 +92,7 @@ export default function BookingCalendar({
           onSelect={handleSelect}
           disabled={disabled}
           excludeDisabled
-          defaultMonth={firstBlockedMonth}
+          defaultMonth={firstFreeMonth}
           numberOfMonths={numberOfMonths}
           showOutsideDays
           fixedWeeks

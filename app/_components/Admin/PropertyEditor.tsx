@@ -221,6 +221,7 @@ export default function PropertyEditor({
             <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Seasonal pricing</h2>
             <p className="text-xs text-muted mt-1">
               Guests see these rates and a total for their dates. Leave both rates blank to hide prices.
+              Guests can’t choose nights in a closed month.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 max-w-md">
@@ -259,7 +260,7 @@ export default function PropertyEditor({
                   >
                     <option value="low">Low</option>
                     <option value="high">High</option>
-                    <option value="">On request</option>
+                    <option value="">Closed</option>
                   </select>
                 </label>
               ))}

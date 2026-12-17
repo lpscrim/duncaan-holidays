@@ -12,7 +12,7 @@ export interface SeasonPricing {
   /** Nightly rates in pence. 0 = not set. */
   low: number;
   high: number;
-  /** Season for each month, January first. null = no set rate (price on request). */
+  /** Season for each month, January first. null = closed to guests. */
   months: (Season | null)[];
 }
 
@@ -30,7 +30,7 @@ export const MONTH_NAMES = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 
-/** Low: Mar, Apr, Sep, Oct. High: May to Aug. Nov to Feb: no set rate. */
+/** Low: Mar, Apr, Sep, Oct. High: May to Aug. Nov to Feb: closed. */
 export const DEFAULT_SEASON_MONTHS: (Season | null)[] = [
   null, null, "low", "low", "high", "high", "high", "high", "low", "low", null, null,
 ];
@@ -57,13 +57,19 @@ export function parseSeasonPricing(raw: string | undefined): SeasonPricing {
   }
 }
 
+export const hasRates = (pricing: SeasonPricing) => pricing.low > 0 || pricing.high > 0;
+
+/** A property's seasons and closed months, whether or not its rates are set yet. */
+export const getPropertySeasons = (config: Record<string, string>, propertySlug: string) =>
+  parseSeasonPricing(config[seasonPricingKey(propertySlug)]);
+
 /** A property's pricing for guests, or undefined until at least one rate is set. */
 export function getSeasonPricing(
   config: Record<string, string>,
   propertySlug: string
 ): SeasonPricing | undefined {
-  const pricing = parseSeasonPricing(config[seasonPricingKey(propertySlug)]);
-  return pricing.low > 0 || pricing.high > 0 ? pricing : undefined;
+  const pricing = getPropertySeasons(config, propertySlug);
+  return hasRates(pricing) ? pricing : undefined;
 }
 
 /** Price every night from check-in up to (not including) check-out. */
@@ -104,14 +110,15 @@ export function formatPriceRange(pricing: SeasonPricing | undefined): string | u
   return `${min === max ? formatPence(min) : `${formatPence(min)}–${formatPence(max)}`} per night`;
 }
 
-/** e.g. "Mar–Apr, Sep–Oct" */
+/** e.g. "Mar–Apr, Sep–Oct". Runs carry over the year end: "Nov–Feb". */
 export function formatSeasonMonths(months: (Season | null)[], season: Season | null): string {
+  if (months.every((m) => m === season)) return "all year";
   const runs: string[] = [];
-  for (let i = 0; i < 12; i++) {
-    if (months[i] !== season) continue;
-    const start = i;
-    while (i + 1 < 12 && months[i + 1] === season) i++;
-    runs.push(start === i ? MONTH_NAMES[i] : `${MONTH_NAMES[start]}–${MONTH_NAMES[i]}`);
+  for (let start = 0; start < 12; start++) {
+    if (months[start] !== season || months[(start + 11) % 12] === season) continue;
+    let end = start;
+    while (months[(end + 1) % 12] === season) end = (end + 1) % 12;
+    runs.push(start === end ? MONTH_NAMES[start] : `${MONTH_NAMES[start]}–${MONTH_NAMES[end]}`);
   }
   return runs.join(", ");
 }

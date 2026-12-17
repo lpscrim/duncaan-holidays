@@ -1,5 +1,5 @@
 import type { DateRange } from "react-day-picker";
-import { formatPence, quoteStay, type SeasonPricing } from "@/lib/seasonPricing";
+import { formatPence, hasRates, quoteStay, type SeasonPricing } from "@/lib/seasonPricing";
 
 const plural = (n: number) => `${n} night${n !== 1 ? "s" : ""}`;
 
@@ -11,7 +11,7 @@ export default function StayTotal({
   range: DateRange | undefined;
   pricing: SeasonPricing;
 }) {
-  const quote = range?.from && range?.to ? quoteStay(range.from, range.to, pricing) : null;
+  const quote = hasRates(pricing) && range?.from && range?.to ? quoteStay(range.from, range.to, pricing) : null;
 
   return (
     <div aria-live="polite">
