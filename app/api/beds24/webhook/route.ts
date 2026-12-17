@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { bookingEnabled } from "@/lib/features";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
@@ -11,6 +12,7 @@ import { NextRequest, NextResponse } from "next/server";
  * URL: https://yourdomain.com/api/beds24/webhook
  *
  * We use a shared secret in the Authorization header to verify requests.
+ * All requests are rejected until it is set.
  * Set BEDS24_WEBHOOK_SECRET in your environment and configure the same value
  * in the Beds24 webhook header settings.
  */
@@ -32,13 +34,15 @@ type Beds24WebhookPayload = {
 };
 
 export async function POST(req: NextRequest) {
+  // Online booking is switched off (see lib/features.ts).
+  if (!bookingEnabled) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   // Verify the shared secret
   const secret = process.env.BEDS24_WEBHOOK_SECRET;
-  if (secret) {
-    const auth = req.headers.get("authorization");
-    if (auth !== `Bearer ${secret}`) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   let payload: Beds24WebhookPayload;

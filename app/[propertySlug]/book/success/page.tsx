@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { bookingEnabled } from "@/lib/features";
 import { prisma } from "@/lib/prisma";
 import Stripe from "stripe";
 
@@ -16,6 +18,8 @@ export default async function PropertyBookSuccessPage({
   searchParams: Promise<{ bookingId?: string; payment_intent?: string }>;
 }) {
   const { propertySlug } = await params;
+  if (!bookingEnabled) redirect(`/${propertySlug}`);
+
   const { bookingId, payment_intent } = await searchParams;
 
   let booking = bookingId

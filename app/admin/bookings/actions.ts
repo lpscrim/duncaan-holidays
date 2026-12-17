@@ -1,5 +1,7 @@
 "use server";
 
+import { auth } from "@/auth";
+import { bookingEnabled } from "@/lib/features";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import Stripe from "stripe";
@@ -8,6 +10,10 @@ export async function cancelBooking(
   id: string,
   refundPct: number // 0–100; ignored for channel bookings
 ): Promise<{ error?: string } | void> {
+  const session = await auth();
+  if (!session) return { error: "Unauthorized" };
+  if (!bookingEnabled) return { error: "Online booking is switched off" };
+
   const booking = await prisma.booking.findUnique({ where: { id } });
   if (!booking) return { error: "Booking not found" };
 

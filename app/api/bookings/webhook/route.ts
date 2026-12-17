@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import Stripe from "stripe";
+import { bookingEnabled } from "@/lib/features";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -14,6 +15,11 @@ function getStripeClient() {
 }
 
 export async function POST(req: NextRequest) {
+  // Online booking is switched off (see lib/features.ts).
+  if (!bookingEnabled) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   const body = await req.text();
   const sig = req.headers.get("stripe-signature");
 
