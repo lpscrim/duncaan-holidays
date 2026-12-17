@@ -96,7 +96,7 @@ export default function BookSection({
           <Image
             src={"/sconser.webp"}
             unoptimized
-            alt={"Sconser view image"}
+            alt=""
             fill
             loading="lazy"
             sizes="(max-width: 1024px) 100vw, 1200px"

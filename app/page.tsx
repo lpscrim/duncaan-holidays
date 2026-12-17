@@ -4,6 +4,7 @@ import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { Metadata } from "next";
 import {bookingEnabled} from "@/lib/features";
 import { getSiteUrl } from "@/app/lib/siteUrl";
+import { SITE_DESCRIPTION } from "@/lib/siteDescription";
 
 type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 
@@ -11,9 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   const siteName = config.site_name || "Dun Caan Holidays";
   const title = `Isle of Skye Holiday Cottages & Accommodation | ${siteName}`;
-  const description =
-    config.meta_description ||
-    `Book self-catering holiday cottages on the Isle of Skye, Scotland. ${siteName} offers comfortable, well-located accommodation for your Skye getaway.`;
+  const description = SITE_DESCRIPTION;
 
   return {
     title,
