@@ -1,23 +1,22 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getContactEmail } from "@/lib/contact";
 import { getSiteConfig } from "@/lib/data";
+import { escapeHtml } from "@/lib/escapeHtml";
+import { buildGuestConfirmation } from "@/lib/guestConfirmation";
 import { getBlockedRanges } from "@/lib/availability";
 import { isAvailable, parseDateInput } from "@/lib/ical";
 import { prisma } from "@/lib/prisma";
-import { formatPence, getSeasonPricing, quoteStay } from "@/lib/seasonPricing";
+import {
+  formatPence,
+  getSeasonPricing,
+  quoteStay,
+  type SeasonPricing,
+  type StayQuote,
+} from "@/lib/seasonPricing";
 
-/** Work the total out here rather than trusting a figure sent by the browser. */
-async function describeTotal(propertySlug: string, checkIn: string, checkOut: string) {
-  if (!propertySlug || !checkIn || !checkOut) return "";
-  const from = parseDateInput(checkIn);
-  const to = parseDateInput(checkOut);
-  const days = (to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24);
-  if (!(days > 0 && days < 400)) return "";
-
-  const pricing = getSeasonPricing(await getSiteConfig(), propertySlug);
-  if (!pricing) return "";
-
-  const quote = quoteStay(from, to, pricing);
+/** Work the price out here rather than trusting a figure sent by the browser. */
+function describeTotal(quote: StayQuote, pricing: SeasonPricing) {
   const parts = [
     ...(quote.lowNights ? [`${quote.lowNights} low season × ${formatPence(pricing.low)}`] : []),
     ...(quote.highNights ? [`${quote.highNights} high season × ${formatPence(pricing.high)}`] : []),
@@ -28,28 +27,32 @@ async function describeTotal(propertySlug: string, checkIn: string, checkOut: st
     : `${formatPence(quote.total)} (nights: ${parts})`;
 }
 
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+/**
+ * Look up the stay being asked about and check it against a fresh copy of the
+ * calendar feeds. Null when the enquiry isn't for particular dates.
+ */
+async function getStay(propertySlug: string, checkInValue: string, checkOutValue: string) {
+  const checkIn = parseDateInput(checkInValue);
+  const checkOut = parseDateInput(checkOutValue);
+  const nights = Math.round((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24));
+  if (!propertySlug || !(nights > 0 && nights < 400)) return null;
 
-/** Check the dates against a fresh copy of the calendar feeds. */
-async function checkAvailability(propertySlug: string, checkIn: string, checkOut: string) {
-  const from = parseDateInput(checkIn);
-  const to = parseDateInput(checkOut);
-  if (!propertySlug || !(from < to)) return "not-applicable";
   try {
     const property = await prisma.property.findUnique({ where: { slug: propertySlug } });
-    if (!property) return "not-applicable";
-    const blocked = await getBlockedRanges(property, { fresh: true });
-    return isAvailable(from, to, blocked) ? "available" : "unavailable";
+    if (!property) return null;
+
+    let availability: "available" | "unavailable" | "unknown";
+    try {
+      const blocked = await getBlockedRanges(property, { fresh: true });
+      availability = isAvailable(checkIn, checkOut, blocked) ? "available" : "unavailable";
+    } catch (error) {
+      console.error(`Could not check availability for ${propertySlug}`, error);
+      availability = "unknown";
+    }
+    return { propertyName: property.name, checkIn, checkOut, nights, availability };
   } catch (error) {
-    console.error(`Could not check availability for ${propertySlug}`, error);
-    return "unknown";
+    console.error(`Could not look up ${propertySlug}`, error);
+    return null;
   }
 }
 
@@ -93,11 +96,16 @@ export async function POST(request: NextRequest) {
   const checkOut = String(body["check-out"] ?? "").trim();
   const partySize = String(body["party-size"] ?? "").trim();
   const propertySlug = String(body["property-slug"] ?? "").trim();
-  const availability = await checkAvailability(propertySlug, checkIn, checkOut);
-  if (availability === "unavailable") {
+  const [stay, config] = await Promise.all([
+    getStay(propertySlug, checkIn, checkOut),
+    getSiteConfig(),
+  ]);
+  if (stay?.availability === "unavailable") {
     return NextResponse.json({ error: "Those dates are no longer available." }, { status: 409 });
   }
-  const total = await describeTotal(propertySlug, checkIn, checkOut);
+  const pricing = getSeasonPricing(config, propertySlug);
+  const quote = stay && pricing ? quoteStay(stay.checkIn, stay.checkOut, pricing) : undefined;
+  const total = quote && pricing ? describeTotal(quote, pricing) : "";
 
   const detailRows: [string, string][] = [
     ["Name", `${firstName} ${lastName}`],
@@ -108,7 +116,7 @@ export async function POST(request: NextRequest) {
     ...(checkOut ? [["Check-out", checkOut] as [string, string]] : []),
     ...(partySize ? [["Guests", partySize] as [string, string]] : []),
     ...(total ? [["Total shown to guest", total] as [string, string]] : []),
-    ...(availability === "unknown"
+    ...(stay?.availability === "unknown"
       ? [["Availability", "Could not be checked. Please check these dates before replying."] as [string, string]]
       : []),
   ];
@@ -138,6 +146,35 @@ export async function POST(request: NextRequest) {
     if (error) {
       console.error("Resend rejected the email", error);
       return NextResponse.json({ error: "Failed to send message." }, { status: 502 });
+    }
+
+    // Guests can only be emailed from our own verified address.
+    const fromAddress = process.env.CONTACT_FROM_EMAIL?.match(/[^\s<>]+@[^\s<>]+/)?.[0];
+    if (stay && fromAddress) {
+      const siteName = config.site_name || "Dun Caan Holidays";
+      const contactEmail = getContactEmail(config);
+      const confirmation = buildGuestConfirmation({
+        ...stay,
+        siteName,
+        contactEmail,
+        firstName,
+        guests: partySize,
+        quote,
+      });
+      // The enquiry has already arrived, so a failure here must not affect the guest.
+      after(async () => {
+        try {
+          const { error: confirmationError } = await resend.emails.send({
+            from: `${siteName} <${fromAddress}>`,
+            to: email,
+            replyTo: contactEmail,
+            ...confirmation,
+          });
+          if (confirmationError) console.error("Guest confirmation was rejected", confirmationError);
+        } catch (err) {
+          console.error("Failed to send guest confirmation", err);
+        }
+      });
     }
 
     return NextResponse.json({ ok: true });
