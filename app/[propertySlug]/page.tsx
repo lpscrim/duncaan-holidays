@@ -6,6 +6,7 @@ import About from "@/app/_components/Home/About";
 import Gallery from "@/app/_components/Home/Gallery";
 import BnbRoomList from "@/_components/Property/BnbRoomList";
 import { getSiteUrl } from "@/app/lib/siteUrl";
+import { getPropertyDetails, buildPostalAddress } from "@/lib/propertyDetails";
 import { formatPriceRange, getSeasonPricing } from "@/lib/seasonPricing";
 
 interface Props {
@@ -21,9 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   if (!property) return {};
   const siteName = config.site_name || "Dun Caan Holidays";
-  const title = `${property.name} | Isle of Skye Holiday Cottage | ${siteName}`;
+  const details = getPropertyDetails(propertySlug);
+  const title = details
+    ? `${property.name}, ${details.locality} | Isle of Skye Cottage | ${siteName}`
+    : `${property.name} | Isle of Skye Holiday Cottage | ${siteName}`;
   const description =
     config[`${propertySlug}_meta_description`] ||
+    details?.description ||
     `Book ${property.name}, a self-catering holiday cottage on the Isle of Skye, Scotland.`;
   const url = `${getSiteUrl()}/${propertySlug}`;
 
@@ -88,11 +93,7 @@ export default async function PropertyPage({ params }: Props) {
     "@type": "LodgingBusiness",
     name: property.name,
     url: `${getSiteUrl()}/${propertySlug}`,
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: "Isle of Skye",
-      addressCountry: "GB",
-    },
+    address: buildPostalAddress(propertySlug),
     geo: {
       "@type": "GeoCoordinates",
       latitude: property.latitude,

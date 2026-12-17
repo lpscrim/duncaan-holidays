@@ -4,6 +4,7 @@ import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { Metadata } from "next";
 import {bookingEnabled} from "@/lib/features";
 import { getSiteUrl } from "@/app/lib/siteUrl";
+import { buildPostalAddress, getPropertyDetails } from "@/lib/propertyDetails";
 import { SITE_DESCRIPTION } from "@/lib/siteDescription";
 
 type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
@@ -11,7 +12,7 @@ type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
   const siteName = config.site_name || "Dun Caan Holidays";
-  const title = `Isle of Skye Holiday Cottages & Accommodation | ${siteName}`;
+  const title = `Isle of Skye Holiday Cottages | ${siteName}`;
   const description = SITE_DESCRIPTION;
 
   return {
@@ -50,7 +51,6 @@ export default async function Home() {
   );
 
   const siteName = config.site_name || "Skye Retreats";
-  const tagline = config.site_tagline || "Isle of Skye, Scotland";
   const siteUrl = getSiteUrl();
 
   // Structured data helps search engines associate each property with the Isle of Skye.
@@ -64,11 +64,7 @@ export default async function Home() {
         "@type": "LodgingBusiness",
         name: property.name,
         url: `${siteUrl}/${property.slug}`,
-        address: {
-          "@type": "PostalAddress",
-          addressRegion: "Isle of Skye",
-          addressCountry: "GB",
-        },
+        address: buildPostalAddress(property.slug),
       },
     })),
   };
@@ -87,8 +83,17 @@ export default async function Home() {
       />
       <div className="fixed inset-x-0 top-0 h-lvh z-0 bg-overlay" />
       <div className="relative z-10 mx-auto mb-32 w-full max-w-4xl text-center space-y-6">
-        <h1 className="text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white">{siteName}</h1>
-        <p className="text-2xl sm:text-3xl xl:text-4xl text-background">{tagline}</p>
+        <h1 className="space-y-6">
+          <span className="block text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white">{siteName}</span>{" "}
+          <span className="block text-2xl sm:text-3xl xl:text-4xl text-background">
+            Holiday cottages on the Isle of Skye
+          </span>
+        </h1>
+        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-background sm:text-xl">
+          Stay with Richard and Fiona in one of two self-catering homes between Broadford and Portree.
+          Park House in Dunan is a spacious crofter’s cottage for up to six. The Rest in Sconser is a cosy
+          annexe for two. Both have wide views of the sea and mountains.
+        </p>
       </div>
 
       {properties.length === 0 ? (
@@ -97,6 +102,7 @@ export default async function Home() {
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap justify-center gap-16 mt-24 xl:gap-24 xl:mt-8">
           {properties.map((property: ActiveProperty) => {
             const heroImage = heroImageByPropertyId.get(property.id);
+            const details = getPropertyDetails(property.slug);
             return (
             <Link
               key={property.id}
@@ -131,6 +137,11 @@ export default async function Home() {
                   <h2 className="mt-3 text-2xl sm:text-[2rem] font-semibold tracking-tight text-foreground">
                     {property.name}
                   </h2>
+                  {details && (
+                    <p className="mt-2 text-sm sm:text-base text-foreground/75">
+                      Sleeps {details.sleeps} · {details.area}
+                    </p>
+                  )}
                   
                 </div>
                 
