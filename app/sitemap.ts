@@ -25,14 +25,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     });
 
-    if (property.type === "group") {
-      items.push({
-        url: `${baseUrl}/${property.slug}/rooms`,
-        lastModified: property.updatedAt ?? new Date(),
-        changeFrequency: "weekly",
-        priority: 0.8,
-      });
-    } else if (bookingEnabled) {
+    items.push({
+      url: `${baseUrl}/${property.slug}/rooms`,
+      lastModified: property.updatedAt ?? new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+
+    if (bookingEnabled && property.type !== "group") {
       items.push({
         url: `${baseUrl}/${property.slug}/book`,
         lastModified: property.updatedAt ?? new Date(),

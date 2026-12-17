@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImage = cloudinaryOgImage ?? `${getSiteUrl()}/Dch.webp`;
 
   return {
-    title,
+    title: { absolute: title }, // already includes the site name
     description,
     keywords: [
       "Isle of Skye accommodation",

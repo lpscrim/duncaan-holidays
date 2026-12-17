@@ -28,8 +28,6 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
   return (
     <section id="hero" className="flex w-lvw flex-col items-center justify-center">
       <div className="relative h-svh w-lvw overflow-hidden">
-        <h1 className="sr-only">{displayTitle}</h1>
-
         {/* Background media — wrapped in parallax */}
         {coverMedia ? (
           <HeroParallax>

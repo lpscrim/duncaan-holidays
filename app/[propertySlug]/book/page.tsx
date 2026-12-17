@@ -13,14 +13,10 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { propertySlug } = await params;
-  const [property, config] = await Promise.all([
-    getPropertyBySlug(propertySlug),
-    getSiteConfig(),
-  ]);
+  const property = await getPropertyBySlug(propertySlug);
   if (!property) return {};
-  const siteName = config.site_name || "Dun Caan Holidays";
   return {
-    title: `Book ${property.name} | ${siteName}`,
+    title: `Book ${property.name}`, // the layout adds the site name
   };
 }
 

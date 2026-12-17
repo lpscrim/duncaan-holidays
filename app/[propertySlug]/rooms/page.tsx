@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!property) return {};
   const siteName = config.site_name || "Your Property";
   return {
-    title: `Rooms & Features | ${property.name} | ${siteName}`,
+    title: `Rooms & Features | ${property.name}`, // the layout adds the site name
     description: config[`${propertySlug}_rooms_description`] || `Explore the rooms and features at ${property.name}.`,
     alternates: { canonical: `/${propertySlug}/rooms` },
     openGraph: {
