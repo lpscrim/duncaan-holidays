@@ -3,12 +3,16 @@
 import { DayPicker } from "react-day-picker";
 import type { DateRange } from "react-day-picker";
 import { formatDateForInput, parseDateInput } from "@/lib/ical";
+import type { AvailabilityStatus } from "@/lib/useBlockedDates";
 
 interface BookingCalendarProps {
   selected: DateRange | undefined;
   onSelect: (range: DateRange | undefined) => void;
   blockedRanges: { checkIn: string; checkOut: string }[];
   minNights?: number;
+  /** Dates can only be chosen once availability is "ready". */
+  status?: AvailabilityStatus;
+  onRetry?: () => void;
   numberOfMonths?: number;
   compact?: boolean;
 }
@@ -18,6 +22,8 @@ export default function BookingCalendar({
   onSelect,
   blockedRanges,
   minNights = 1,
+  status = "ready",
+  onRetry,
   numberOfMonths = 2,
   compact = false,
 }: BookingCalendarProps) {
@@ -81,13 +87,28 @@ export default function BookingCalendar({
           mode="range"
           selected={selected}
           onSelect={handleSelect}
-          disabled={disabled}
+          disabled={status === "ready" ? disabled : true}
           excludeDisabled
           defaultMonth={firstBlockedMonth}
           numberOfMonths={numberOfMonths}
           showOutsideDays
           fixedWeeks
         />
+      </div>
+      <div role="status" className="w-full">
+        {status === "loading" && (
+          <p className="mt-2 text-sm text-foreground/80">Checking availability…</p>
+        )}
+        {status === "failed" && (
+          <p className="mt-2 text-sm font-medium text-foreground">
+            We couldn’t check availability just now.{" "}
+            {onRetry && (
+              <button type="button" onClick={onRetry} className="cursor-pointer underline underline-offset-4">
+                Try again
+              </button>
+            )}
+          </p>
+        )}
       </div>
       {/* {minNights > 1 && (
         <p className="text-sm text-muted text-center mt-1 ">

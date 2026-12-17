@@ -1,5 +1,5 @@
   "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import type { DateRange } from "react-day-picker";
 import Button from "../UI/Button";
@@ -8,6 +8,7 @@ import SeasonRates from "@/_components/Book/SeasonRates";
 import StayTotal from "@/_components/Book/StayTotal";
 import type { SeasonPricing } from "@/lib/seasonPricing";
 import { formatDateForInput } from "@/lib/ical";
+import { useBlockedDates } from "@/lib/useBlockedDates";
 import {
   Dialog,
   DialogBackdrop,
@@ -264,7 +265,7 @@ export default function Contact({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
   const [range, setRange] = useState<DateRange | undefined>();
-  const [blockedRanges, setBlockedRanges] = useState<{ checkIn: string; checkOut: string }[]>([]);
+  const { blockedRanges, status: availabilityStatus, reload: reloadAvailability } = useBlockedDates(propertySlug);
 
   const selectedNights =
     range?.from && range?.to
@@ -272,14 +273,11 @@ export default function Contact({
       : 0;
   const minNightsMet = !propertyName || !range?.from || !range?.to || selectedNights >= minNights;
 
+  // The message shows at the top of the popup, so bring it into view after sending.
+  const messageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!propertySlug) return;
-
-    fetch(`/api/bookings/${propertySlug}/blocked-dates`)
-      .then((r) => r.json())
-      .then(setBlockedRanges)
-      .catch(() => {});
-  }, [propertySlug]);
+    if (submitMessage) messageRef.current?.scrollIntoView({ block: "center" });
+  }, [submitMessage]);
 
   const handleClose = () => {
     setOpen(false);
@@ -317,6 +315,13 @@ export default function Contact({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+
+      if (response.status === 409) {
+        setSubmitMessage("Sorry, those dates have just been taken. Please choose different dates.");
+        setRange(undefined);
+        reloadAvailability();
+        return;
+      }
 
       if (response.ok) {
         setSubmitMessage("Thank you! Your message has been sent.");
@@ -382,6 +387,8 @@ export default function Contact({
 
             {submitMessage && (
               <div
+                ref={messageRef}
+                role="status"
                 className={`mx-auto mt-4 max-w-2xl text-center p-4 rounded-md ${
                   submitMessage.includes("Thank you")
                     ? "bg-surface-soft text-primary"
@@ -431,6 +438,8 @@ export default function Contact({
                           selected={range}
                           onSelect={setRange}
                           blockedRanges={blockedRanges}
+                          status={availabilityStatus}
+                          onRetry={reloadAvailability}
                           numberOfMonths={1}
                           compact
                           minNights={minNights}

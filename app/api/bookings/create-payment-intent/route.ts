@@ -69,7 +69,15 @@ export async function POST(req: NextRequest) {
   }
 
   // ── Availability: iCal feeds ─────────────────────────────────────────────────
-  const blockedFromICal = await getBlockedRangesFromICal(property.icalUrls);
+  let blockedFromICal;
+  try {
+    blockedFromICal = await getBlockedRangesFromICal(property.icalUrls, { fresh: true });
+  } catch {
+    return NextResponse.json(
+      { error: "We couldn't check availability just now. Please try again." },
+      { status: 503 }
+    );
+  }
   if (!isAvailable(checkInDate, checkOutDate, blockedFromICal)) {
     return NextResponse.json(
       { error: "Those dates are no longer available" },

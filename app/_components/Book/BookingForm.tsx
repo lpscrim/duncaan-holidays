@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, FormEvent } from "react";
+import { useState, FormEvent } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import type { DateRange } from "react-day-picker";
@@ -9,6 +9,7 @@ import PaymentForm from "./PaymentForm";
 import StayTotal from "./StayTotal";
 import Button from "@/_components/UI/Button";
 import { formatDateForInput } from "@/lib/ical";
+import { useBlockedDates } from "@/lib/useBlockedDates";
 import { quoteStay, type SeasonPricing } from "@/lib/seasonPricing";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
@@ -38,22 +39,13 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights, seas
     phone: "",
     guests: "2",
   });
-  const [blockedRanges, setBlockedRanges] = useState<
-    { checkIn: string; checkOut: string }[]
-  >([]);
+  const { blockedRanges, status: availabilityStatus, reload: reloadAvailability } = useBlockedDates(propertySlug);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [bookingId, setBookingId] = useState<string | null>(null);
   const [totalAmount, setTotalAmount] = useState(0);
   const [nights, setNights] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch(`/api/bookings/${propertySlug}/blocked-dates`)
-      .then((r) => r.json())
-      .then(setBlockedRanges)
-      .catch(() => {});
-  }, [propertySlug]);
 
   const selectedNights =
     range?.from && range?.to
@@ -148,6 +140,8 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights, seas
             selected={range}
             onSelect={setRange}
             blockedRanges={blockedRanges}
+            status={availabilityStatus}
+            onRetry={reloadAvailability}
             minNights={minNights}
           />
           { (
