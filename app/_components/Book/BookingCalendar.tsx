@@ -2,7 +2,7 @@
 
 import { DayPicker } from "react-day-picker";
 import type { DateRange } from "react-day-picker";
-import { parseDateInput } from "@/lib/ical";
+import { formatDateForInput, parseDateInput } from "@/lib/ical";
 
 interface BookingCalendarProps {
   selected: DateRange | undefined;
@@ -27,22 +27,48 @@ export default function BookingCalendar({
   const maxBookingDate = new Date(today);
   maxBookingDate.setMonth(maxBookingDate.getMonth() + 12);
 
-  const normalizeBlockedRange = (checkIn: string, checkOut: string) => {
-    const from = parseDateInput(checkIn);
-    const to = parseDateInput(checkOut);
-    const normalizedTo = new Date(to.getFullYear(), to.getMonth(), to.getDate());
-    normalizedTo.setDate(normalizedTo.getDate() - 1);
-    return { from: new Date(from.getFullYear(), from.getMonth(), from.getDate()), to: normalizedTo };
+  // Every night already taken. A booking's check-out day isn't one, so it stays free.
+  const blockedNights = new Set<string>();
+  for (const { checkIn, checkOut } of blockedRanges) {
+    const end = parseDateInput(checkOut);
+    for (const d = parseDateInput(checkIn); d < end; d.setDate(d.getDate() + 1)) {
+      blockedNights.add(formatDateForInput(d));
+    }
+  }
+  const isBlockedNight = (date: Date) => blockedNights.has(formatDateForInput(date));
+
+  // First taken night in [from, to), if any.
+  const findBlockedNight = (from: Date, to: Date) => {
+    for (const d = new Date(from); d < to; d.setDate(d.getDate() + 1)) {
+      if (isBlockedNight(d)) return d;
+    }
+    return undefined;
   };
+
+  // Once check-in is chosen, the day the next guest arrives can be used as check-out.
+  const changeoverDay = selected?.from && findBlockedNight(selected.from, maxBookingDate);
 
   const disabled = [
     { before: today },
     { after: maxBookingDate },
-    ...blockedRanges.map(({ checkIn, checkOut }) => normalizeBlockedRange(checkIn, checkOut)),
+    (date: Date) =>
+      isBlockedNight(date) &&
+      !(changeoverDay && formatDateForInput(date) === formatDateForInput(changeoverDay)),
   ];
 
+  const handleSelect = (range: DateRange | undefined, clicked: Date) => {
+    // A changeover day can only be a check-out, so never start a stay on it.
+    if (range?.from && isBlockedNight(range.from)) return;
+    // Never span a taken night: restart from the clicked day instead.
+    if (range?.from && range.to && findBlockedNight(range.from, range.to)) {
+      if (!isBlockedNight(clicked)) onSelect({ from: clicked, to: undefined });
+      return;
+    }
+    onSelect(range);
+  };
+
   const firstBlockedMonth = blockedRanges.length
-    ? new Date(new Date(blockedRanges[0].checkIn).getFullYear(), new Date(blockedRanges[0].checkIn).getMonth(), 1)
+    ? new Date(parseDateInput(blockedRanges[0].checkIn).getFullYear(), parseDateInput(blockedRanges[0].checkIn).getMonth(), 1)
     : today;
 
   return (
@@ -54,8 +80,9 @@ export default function BookingCalendar({
         <DayPicker
           mode="range"
           selected={selected}
-          onSelect={onSelect}
+          onSelect={handleSelect}
           disabled={disabled}
+          excludeDisabled
           defaultMonth={firstBlockedMonth}
           numberOfMonths={numberOfMonths}
           showOutsideDays
