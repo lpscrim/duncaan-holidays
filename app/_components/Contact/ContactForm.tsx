@@ -326,6 +326,7 @@ export default function Contact({
       if (response.ok) {
         setSubmitMessage("Thank you! Your message has been sent.");
         form.reset();
+        setRange(undefined);
         setTimeout(() => {
           handleClose();
         }, 2000);
