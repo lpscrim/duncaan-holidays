@@ -57,6 +57,8 @@ export default function PropertyEditor({
         cancellationPolicy: parsed.cancellationPolicy || DEFAULT_THINGS_TO_KNOW.cancellationPolicy,
         houseRules: parsed.houseRules || DEFAULT_THINGS_TO_KNOW.houseRules,
         safety: parsed.safety || DEFAULT_THINGS_TO_KNOW.safety,
+        licenceNumber: parsed.licenceNumber || "",
+        epcRating: parsed.epcRating || "",
       };
     } catch {
       return DEFAULT_THINGS_TO_KNOW;
@@ -95,6 +97,8 @@ export default function PropertyEditor({
           cancellationPolicy: thingsToKnow.cancellationPolicy.trim() || DEFAULT_THINGS_TO_KNOW.cancellationPolicy,
           houseRules: thingsToKnow.houseRules.trim() || DEFAULT_THINGS_TO_KNOW.houseRules,
           safety: thingsToKnow.safety.trim() || DEFAULT_THINGS_TO_KNOW.safety,
+          licenceNumber: (thingsToKnow.licenceNumber ?? "").trim(),
+          epcRating: (thingsToKnow.epcRating ?? "").trim(),
         },
       });
       setSaved(true);
@@ -347,6 +351,42 @@ export default function PropertyEditor({
           </div>
         </div>
       </div>
+
+      {/* Licence */}
+      {!isGroup && (
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+          <div>
+            <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Licence and energy rating</h2>
+            <p className="text-xs text-muted mt-1">
+              Shown below &ldquo;Things to know&rdquo; on the property page. Leave blank to hide.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="licence-number" className="block text-sm font-medium text-muted mb-1">Short-term let licence number</label>
+              <input
+                id="licence-number"
+                type="text"
+                value={thingsToKnow.licenceNumber ?? ""}
+                onChange={(e) => setThingsToKnow((prev) => ({ ...prev, licenceNumber: e.target.value }))}
+                placeholder="As shown on the licence"
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+            <div>
+              <label htmlFor="epc-rating" className="block text-sm font-medium text-muted mb-1">EPC rating</label>
+              <input
+                id="epc-rating"
+                type="text"
+                value={thingsToKnow.epcRating ?? ""}
+                onChange={(e) => setThingsToKnow((prev) => ({ ...prev, epcRating: e.target.value }))}
+                placeholder="e.g. C"
+                className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* iCal feeds */}
       {!isGroup && (

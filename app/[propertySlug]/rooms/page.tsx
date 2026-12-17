@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { getPropertyBySlug, getPropertyRoomSections, getSection, getSiteConfig } from "@/lib/data";
+import { getPropertyDetails } from "@/lib/propertyDetails";
 import { formatRichText } from "@/lib/formatText";
 
 interface Props {
@@ -16,13 +17,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   if (!property) return {};
   const siteName = config.site_name || "Your Property";
+  const details = getPropertyDetails(propertySlug);
+  const description =
+    config[`${propertySlug}_rooms_description`] ||
+    (details
+      ? `See the ${details.bedrooms === 1 ? "bedroom" : `${details.bedrooms} bedrooms`}, kitchen, bathroom and living room at ${property.name}, a self-catering stay for ${details.sleeps} in ${details.locality}, Isle of Skye.`
+      : `Explore the rooms and features at ${property.name}.`);
   return {
     title: `Rooms & Features | ${property.name}`, // the layout adds the site name
-    description: config[`${propertySlug}_rooms_description`] || `Explore the rooms and features at ${property.name}.`,
+    description,
     alternates: { canonical: `/${propertySlug}/rooms` },
     openGraph: {
       title: `Rooms & Features | ${property.name} | ${siteName}`,
-      description: config[`${propertySlug}_rooms_description`] || `Explore the rooms and features at ${property.name}.`,
+      description,
       url: `/${propertySlug}/rooms`,
       type: "website",
     },

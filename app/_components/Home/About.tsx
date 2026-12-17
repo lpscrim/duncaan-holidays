@@ -134,6 +134,18 @@ export default async function About({
     }
   })();
 
+  const licenceDetails = (() => {
+    try {
+      const { licenceNumber, epcRating } = JSON.parse(thingsToKnow || "{}");
+      return [
+        ...(licenceNumber ? [`Short-term let licence number: ${licenceNumber}`] : []),
+        ...(epcRating ? [`EPC rating: ${epcRating}`] : []),
+      ];
+    } catch {
+      return [];
+    }
+  })();
+
   return (
     <>
       <section
@@ -333,6 +345,11 @@ export default async function About({
 
       <div className="border-t border-border/60">
         <ThingsToKnowAccordion items={propertyThingsToKnow} />
+        {licenceDetails.length > 0 && (
+          <p className="container mx-auto px-5 pb-8 text-base text-foreground/80 sm:px-6">
+            {licenceDetails.join(" · ")}
+          </p>
+        )}
       </div>
 
       <div className="border-t border-border/60">

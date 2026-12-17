@@ -2,6 +2,7 @@ import { getSection } from "@/lib/data";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import HeroParallax from "./HeroParallax";
+import { getPropertyDetails } from "@/lib/propertyDetails";
 
 const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
@@ -22,7 +23,12 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
   const section = await getSection(sectionSlug);
   const coverMedia = section?.images?.[0];
   const displayTitle = section?.title || propertyName;
-  const displayTagline = section?.subtitle || tagline;
+  const baseTagline = section?.subtitle || tagline;
+  const locality = propertySlug ? getPropertyDetails(propertySlug)?.locality : undefined;
+  const displayTagline =
+    locality && !baseTagline?.toLowerCase().includes(locality.toLowerCase())
+      ? [locality, baseTagline].filter(Boolean).join(", ")
+      : baseTagline;
   const isVideo = coverMedia?.resourceType === "video";
 
   return (
@@ -68,17 +74,17 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
 
         {/* Centred title + tagline */}
         {displayTitle && (
-          <div className="absolute -mt-16 inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center">
-            <h1 id="title" className="text-4xl md:text-5xl lg:text-6xl text-background drop-shadow-lg fade-in opacity-0">
+          <h1 className="absolute -mt-16 inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center">
+            <span id="title" className="text-4xl md:text-5xl lg:text-6xl text-background drop-shadow-lg fade-in opacity-0">
               {displayTitle}
-            </h1>
-            <div className="mt-4 w-16 border-b border-background/80 md:mt-6 md:w-24 lg:mt-8 lg:w-32" />
+            </span>{" "}
+            <span className="mt-4 w-16 border-b border-background/80 md:mt-6 md:w-24 lg:mt-8 lg:w-32" />
             {displayTagline && (
-              <h2 id="subtitle" className="mt-6 lg:mt-12 text-lg md:text-2xl lg:text-3xl text-white/95 uppercase drop-shadow-lg fade-in-2 opacity-0">
+              <span id="subtitle" className="mt-6 lg:mt-12 text-lg md:text-2xl lg:text-3xl text-white/95 uppercase drop-shadow-lg fade-in-2 opacity-0">
                 {displayTagline}
-              </h2>
+              </span>
             )}
-          </div>
+          </h1>
         )}
 
         {/* Scroll indicator */}
