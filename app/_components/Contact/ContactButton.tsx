@@ -4,6 +4,7 @@ import React from "react";
 import { useState } from "react";
 import Contact from "@/_components/Contact/ContactForm";
 import Button from "@/_components/UI/Button";
+import type { SeasonPricing } from "@/lib/seasonPricing";
 
 export default function ContactButton({
   children,
@@ -13,6 +14,7 @@ export default function ContactButton({
   propertyName,
   propertySlug,
   minNights = 1,
+  seasonPricing,
   ...props
 }: Readonly<{
   children: React.ReactNode;
@@ -22,6 +24,7 @@ export default function ContactButton({
   propertyName?: string;
   propertySlug?: string;
   minNights?: number;
+  seasonPricing?: SeasonPricing;
   [key: string]: unknown;
 }>) {
   const [open, setOpen] = useState(false);
@@ -44,6 +47,7 @@ export default function ContactButton({
         propertyName={propertyName}
         propertySlug={propertySlug}
         minNights={minNights}
+        seasonPricing={seasonPricing}
       />
     </span>
   );

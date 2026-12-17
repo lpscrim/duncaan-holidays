@@ -6,6 +6,7 @@ import LenisScroll from "./_components/Animations/LenisScroll";
 import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";
+import { getSeasonPricing, type SeasonPricing } from "@/lib/seasonPricing";
 
 type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 
@@ -65,8 +66,18 @@ export default async function RootLayout({
     getActiveProperties(),
   ]);
 
-  const propertyLinks: Array<{ slug: string; name: string; minNights: number }> = properties.map(
-    (p: ActiveProperty) => ({ slug: p.slug, name: p.name, minNights: p.minNights ?? 1 }),
+  const propertyLinks: Array<{
+    slug: string;
+    name: string;
+    minNights: number;
+    seasonPricing?: SeasonPricing;
+  }> = properties.map(
+    (p: ActiveProperty) => ({
+      slug: p.slug,
+      name: p.name,
+      minNights: p.minNights ?? 1,
+      seasonPricing: getSeasonPricing(config, p.slug),
+    }),
   );
   const siteName = config.site_name || "Dun Caan Holidays";
   const siteUrl = getSiteUrl();

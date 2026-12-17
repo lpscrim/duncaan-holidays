@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { isHiddenAdminSlug } from "@/lib/data";
+import { parseSeasonPricing, seasonPricingKey } from "@/lib/seasonPricing";
 import Link from "next/link";
 import PropertyEditor from "@/_components/Admin/PropertyEditor";
 
@@ -15,6 +16,8 @@ export default async function PropertyAdminPage({ params }: Props) {
   if (isHiddenAdminSlug(slug)) notFound();
   const property = await prisma.property.findUnique({ where: { slug } });
   if (!property) notFound();
+
+  const seasonConfig = await prisma.siteConfig.findUnique({ where: { key: seasonPricingKey(slug) } });
 
   let parentName: string | undefined;
   if (property.parentId) {
@@ -41,7 +44,10 @@ export default async function PropertyAdminPage({ params }: Props) {
         <h1 className="text-xl font-bold text-strong">{property.name}</h1>
       </div>
 
-      <PropertyEditor property={property} />
+      <PropertyEditor
+        property={property}
+        initialSeasonPricing={parseSeasonPricing(seasonConfig?.value)}
+      />
     </div>
   );
 }

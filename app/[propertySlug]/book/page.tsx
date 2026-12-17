@@ -2,7 +2,9 @@ import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getPropertyBySlug, getSiteConfig } from "@/lib/data";
 import { bookingEnabled } from "@/lib/features";
+import { getSeasonPricing } from "@/lib/seasonPricing";
 import BookingForm from "@/_components/Book/BookingForm";
+import SeasonRates from "@/_components/Book/SeasonRates";
 import Link from "next/link";
 
 interface Props {
@@ -54,6 +56,7 @@ export default async function PropertyBookPage({ params }: Props) {
 
   const nightlyRate = roundToNearest10(nightlyRatePence) / 100;
   const minNights = property.minNights ?? 1;
+  const seasonPricing = getSeasonPricing(config, propertySlug);
 
   return (
     <main id="main-content" className="min-h-screen bg-[--color-accent]/30 py-32 px-4">
@@ -65,16 +68,23 @@ export default async function PropertyBookPage({ params }: Props) {
           ← Back to {property.name}
         </Link>
         <h1 className="text-3xl font-bold text-strong mb-2">Book {property.name}</h1>
+        {seasonPricing && (
+          <SeasonRates pricing={seasonPricing} className="my-4 max-w-md text-foreground" />
+        )}
         <p className="text-muted mb-8">
-          From <span className="font-semibold">£{nightlyRate.toFixed(0)}</span> / night
+          {!seasonPricing && (
+            <>From <span className="font-semibold">£{nightlyRate.toFixed(0)}</span> / night</>
+          )}
+          {!seasonPricing && minNights > 1 && " · "}
           {minNights > 1 && (
-            <> · <span className="font-semibold">{minNights} night</span> minimum</>
+            <><span className="font-semibold">{minNights} night</span> minimum</>
           )}
         </p>
         <BookingForm
           propertySlug={propertySlug}
           nightlyRate={nightlyRate}
           minNights={minNights}
+          seasonPricing={seasonPricing}
         />
       </div>
     </main>

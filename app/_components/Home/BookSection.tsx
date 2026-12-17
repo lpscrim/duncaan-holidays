@@ -5,6 +5,9 @@ import Link from "next/link";
 import type { DateRange } from "react-day-picker";
 import ContactButton from "@/_components/Contact/ContactButton";
 import BookingCalendar from "@/_components/Book/BookingCalendar";
+import SeasonRates from "@/_components/Book/SeasonRates";
+import StayTotal from "@/_components/Book/StayTotal";
+import type { SeasonPricing } from "@/lib/seasonPricing";
 import { formatDateForInput } from "@/lib/ical";
 
 type BookSectionProps = {
@@ -14,6 +17,7 @@ type BookSectionProps = {
   bookingEnabled: boolean;
   contactPhone?: string | null;
   minNights?: number;
+  seasonPricing?: SeasonPricing;
 };
 
 export default function BookSection({
@@ -23,6 +27,7 @@ export default function BookSection({
   bookingEnabled,
   contactPhone,
   minNights = 1,
+  seasonPricing,
 }: BookSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
@@ -113,6 +118,9 @@ export default function BookSection({
               {bookingDescription ||
                 "We take bookings by enquiry. Share your preferred dates and we’ll confirm availability."}
             </p>
+            {seasonPricing && (
+              <SeasonRates pricing={seasonPricing} className="mt-8 max-w-md text-background" />
+            )}
           </div>
 
           <div className="lg:justify-self-end mx-8 sm:mx-0">
@@ -131,6 +139,7 @@ export default function BookSection({
               <form className="space-y-4" onSubmit={handleSubmit}>
                 <input type="hidden" name="form-type" value="Booking enquiry" />
                 <input type="hidden" name="property" value={propertyName ?? ""} />
+                <input type="hidden" name="property-slug" value={propertySlug ?? ""} />
                 <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground/60">
@@ -184,6 +193,7 @@ export default function BookSection({
                           ? `${range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → ${range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
                           : "Select your check-in and check-out dates"}
                       </p>
+                      {seasonPricing && <StayTotal range={range} pricing={seasonPricing} />}
                       {propertyName && range?.from && range?.to && selectedNights < minNights && (
                         <p className="mt-2 text-sm font-medium text-secondary">
                           Minimum stay: {minNights} night{minNights !== 1 ? "s" : ""}. Please select at least {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
@@ -302,6 +312,7 @@ export default function BookSection({
                     propertyName={propertyName}
                     propertySlug={propertySlug}
                     minNights={minNights}
+                    seasonPricing={seasonPricing}
                   >
                     Send enquiry
                   </ContactButton>

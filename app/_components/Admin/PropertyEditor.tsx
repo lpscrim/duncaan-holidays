@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { updateProperty } from "@/app/admin/properties/[slug]/actions";
+import { MONTH_NAMES, type Season, type SeasonPricing } from "@/lib/seasonPricing";
 
 interface Property {
   id: string;
@@ -24,7 +25,17 @@ const DEFAULT_THINGS_TO_KNOW = {
   safety: `The property has smoke and carbon monoxide alarms, a fire extinguisher, and clear emergency instructions on arrival. Please follow the provided guidance and do not leave candles or open flames unattended.`,
 };
 
-export default function PropertyEditor({ property }: { property: Property }) {
+export default function PropertyEditor({
+  property,
+  initialSeasonPricing,
+}: {
+  property: Property;
+  initialSeasonPricing: SeasonPricing;
+}) {
+  const toPounds = (pence: number) => (pence > 0 ? String(pence / 100) : "");
+  const [lowRate, setLowRate] = useState(toPounds(initialSeasonPricing.low));
+  const [highRate, setHighRate] = useState(toPounds(initialSeasonPricing.high));
+  const [seasonMonths, setSeasonMonths] = useState(initialSeasonPricing.months);
   const [name, setName] = useState(property.name);
   const [isActive] = useState(property.isActive);
   const [icalUrls, setIcalUrls] = useState<string[]>(() => {
@@ -73,6 +84,13 @@ export default function PropertyEditor({ property }: { property: Property }) {
         longitude: parseFloat(longitude) || -6.0,
         minNights: parseInt(minNights) || 1,
         reviewsWidgetId: reviewsWidgetId.trim(),
+        ...(!isGroup && {
+          seasonPricing: {
+            low: Math.round((parseFloat(lowRate) || 0) * 100),
+            high: Math.round((parseFloat(highRate) || 0) * 100),
+            months: seasonMonths,
+          },
+        }),
         thingsToKnow: {
           cancellationPolicy: thingsToKnow.cancellationPolicy.trim() || DEFAULT_THINGS_TO_KNOW.cancellationPolicy,
           houseRules: thingsToKnow.houseRules.trim() || DEFAULT_THINGS_TO_KNOW.houseRules,
@@ -193,6 +211,60 @@ export default function PropertyEditor({ property }: { property: Property }) {
               />
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Seasonal pricing */}
+      {!isGroup && (
+        <div className="bg-accent rounded-lg shadow p-6 border border-soft space-y-4">
+          <div>
+            <h2 className="text-sm font-semibold text-muted uppercase tracking-wide">Seasonal pricing</h2>
+            <p className="text-xs text-muted mt-1">
+              Guests see these rates and a total for their dates. Leave both rates blank to hide prices.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4 max-w-md">
+            {[
+              { id: "low-rate", label: "Low season (£ / night)", value: lowRate, onChange: setLowRate },
+              { id: "high-rate", label: "High season (£ / night)", value: highRate, onChange: setHighRate },
+            ].map(({ id, label, value, onChange }) => (
+              <div key={id}>
+                <label htmlFor={id} className="block text-sm font-medium text-muted mb-1">{label}</label>
+                <input
+                  id={id}
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={value}
+                  onChange={(e) => onChange(e.target.value)}
+                  className="w-full rounded-md border border-strong bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+            ))}
+          </div>
+          <fieldset>
+            <legend className="block text-sm font-medium text-muted mb-1">Season for each month</legend>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {MONTH_NAMES.map((month, i) => (
+                <label key={month} className="block text-xs text-muted">
+                  {month}
+                  <select
+                    value={seasonMonths[i] ?? ""}
+                    onChange={(e) =>
+                      setSeasonMonths((prev) =>
+                        prev.map((s, idx) => (idx === i ? ((e.target.value || null) as Season | null) : s))
+                      )
+                    }
+                    className="mt-1 w-full rounded-md border border-strong bg-background px-2 py-2 text-sm text-strong focus:outline-none focus:ring-2 focus:ring-primary"
+                  >
+                    <option value="low">Low</option>
+                    <option value="high">High</option>
+                    <option value="">On request</option>
+                  </select>
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </div>
       )}
 

@@ -4,6 +4,9 @@ import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import type { DateRange } from "react-day-picker";
 import Button from "../UI/Button";
 import BookingCalendar from "@/_components/Book/BookingCalendar";
+import SeasonRates from "@/_components/Book/SeasonRates";
+import StayTotal from "@/_components/Book/StayTotal";
+import type { SeasonPricing } from "@/lib/seasonPricing";
 import { formatDateForInput } from "@/lib/ical";
 import {
   Dialog,
@@ -248,6 +251,7 @@ export default function Contact({
   propertyName,
   propertySlug,
   minNights = 1,
+  seasonPricing,
 }: {
   open: boolean;
   setOpen: (value: boolean) => void;
@@ -255,6 +259,7 @@ export default function Contact({
   propertyName?: string;
   propertySlug?: string;
   minNights?: number;
+  seasonPricing?: SeasonPricing;
 }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
@@ -418,6 +423,10 @@ export default function Contact({
                           name="check-out"
                           value={range?.to ? formatDateForInput(range.to) : ""}
                         />
+                        <input type="hidden" name="property-slug" value={propertySlug ?? ""} />
+                        {seasonPricing && (
+                          <SeasonRates pricing={seasonPricing} className="mb-3 text-foreground" />
+                        )}
                         <BookingCalendar
                           selected={range}
                           onSelect={setRange}
@@ -431,6 +440,7 @@ export default function Contact({
                             ? `${range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → ${range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
                             : "Select your check-in and check-out dates"}
                         </p>
+                        {seasonPricing && <StayTotal range={range} pricing={seasonPricing} />}
                         {propertyName && range?.from && range?.to && selectedNights < minNights && (
                           <p className="mt-2 text-sm font-medium text-foreground/80">
                             Minimum stay: {minNights} night{minNights !== 1 ? "s" : ""}. Please select at least {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
