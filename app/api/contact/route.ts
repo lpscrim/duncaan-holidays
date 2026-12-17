@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getSiteConfig } from "@/lib/data";
-import { parseDateInput } from "@/lib/ical";
+import { getBlockedRanges } from "@/lib/availability";
+import { isAvailable, parseDateInput } from "@/lib/ical";
+import { prisma } from "@/lib/prisma";
 import { formatPence, getSeasonPricing, quoteStay } from "@/lib/seasonPricing";
 
 /** Work the total out here rather than trusting a figure sent by the browser. */
@@ -33,6 +35,22 @@ function escapeHtml(value: string) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/** Check the dates against a fresh copy of the calendar feeds. */
+async function checkAvailability(propertySlug: string, checkIn: string, checkOut: string) {
+  const from = parseDateInput(checkIn);
+  const to = parseDateInput(checkOut);
+  if (!propertySlug || !(from < to)) return "not-applicable";
+  try {
+    const property = await prisma.property.findUnique({ where: { slug: propertySlug } });
+    if (!property) return "not-applicable";
+    const blocked = await getBlockedRanges(property, { fresh: true });
+    return isAvailable(from, to, blocked) ? "available" : "unavailable";
+  } catch (error) {
+    console.error(`Could not check availability for ${propertySlug}`, error);
+    return "unknown";
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -74,7 +92,12 @@ export async function POST(request: NextRequest) {
   const checkIn = String(body["check-in"] ?? "").trim();
   const checkOut = String(body["check-out"] ?? "").trim();
   const partySize = String(body["party-size"] ?? "").trim();
-  const total = await describeTotal(String(body["property-slug"] ?? "").trim(), checkIn, checkOut);
+  const propertySlug = String(body["property-slug"] ?? "").trim();
+  const availability = await checkAvailability(propertySlug, checkIn, checkOut);
+  if (availability === "unavailable") {
+    return NextResponse.json({ error: "Those dates are no longer available." }, { status: 409 });
+  }
+  const total = await describeTotal(propertySlug, checkIn, checkOut);
 
   const detailRows: [string, string][] = [
     ["Name", `${firstName} ${lastName}`],
@@ -85,6 +108,9 @@ export async function POST(request: NextRequest) {
     ...(checkOut ? [["Check-out", checkOut] as [string, string]] : []),
     ...(partySize ? [["Guests", partySize] as [string, string]] : []),
     ...(total ? [["Total shown to guest", total] as [string, string]] : []),
+    ...(availability === "unknown"
+      ? [["Availability", "Could not be checked. Please check these dates before replying."] as [string, string]]
+      : []),
   ];
 
   const html = `

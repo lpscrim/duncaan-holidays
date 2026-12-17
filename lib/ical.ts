@@ -96,28 +96,34 @@ export function parseICal(text: string): BlockedRange[] {
 
 /**
  * Fetch and parse a single iCal URL.
- * Returns an empty array on any error so a bad feed never breaks the booking flow.
+ * Throws if it can't be read: treating that as "no bookings" would show every
+ * date as free.
  */
-async function fetchOneFeed(url: string): Promise<BlockedRange[]> {
-  try {
-    const res = await fetch(url, {
-      // Cache for 15 minutes — cheap and avoids hammering Airbnb/Booking.com
-      next: { revalidate: 900 },
-    } as RequestInit & { next?: { revalidate?: number } });
-    if (!res.ok) return [];
-    const text = await res.text();
-    return parseICal(text);
-  } catch {
-    return [];
+async function fetchOneFeed(url: string, fresh: boolean): Promise<BlockedRange[]> {
+  const res = await fetch(url, {
+    // Cache for 15 minutes — cheap and avoids hammering Airbnb/Booking.com
+    ...(fresh ? { cache: "no-store" } : { next: { revalidate: 900 } }),
+    signal: AbortSignal.timeout(8000),
+  } as RequestInit & { next?: { revalidate?: number } });
+  if (!res.ok) throw new Error(`iCal feed returned ${res.status}`);
+  const text = await res.text();
+  if (!text.includes("BEGIN:VCALENDAR")) {
+    // An error page may have been cached, so check the real feed before giving up.
+    if (!fresh) return fetchOneFeed(url, true);
+    throw new Error("iCal feed is not a calendar");
   }
+  return parseICal(text);
 }
 
 /**
  * Fetch all iCal URLs for a property and merge the blocked ranges.
+ * Throws if any feed can't be read.
  * @param icalUrls JSON string containing an array of URL strings.
+ * @param options.fresh Skip the 15-minute cache.
  */
 export async function getBlockedRangesFromICal(
-  icalUrls: string
+  icalUrls: string,
+  { fresh = false }: { fresh?: boolean } = {}
 ): Promise<BlockedRange[]> {
   let urls: string[];
   try {
@@ -130,7 +136,7 @@ export async function getBlockedRangesFromICal(
   const validUrls = urls.filter((u) => typeof u === "string" && u.startsWith("http"));
   if (validUrls.length === 0) return [];
 
-  const results = await Promise.all(validUrls.map(fetchOneFeed));
+  const results = await Promise.all(validUrls.map((url) => fetchOneFeed(url, fresh)));
   return results.flat();
 }
 

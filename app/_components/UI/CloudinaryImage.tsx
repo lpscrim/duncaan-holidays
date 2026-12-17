@@ -13,7 +13,7 @@ import NextImage from "next/image";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function CldImage({ src, quality, format, dpr, ...rest }: CldImageProps) {
   if (typeof src === "string" && src.startsWith("http")) {
-    return <NextImage src={src} alt={rest.alt ?? ""} quality={quality ? Number(quality) : 75} {...(rest as any)} />;
+    return <NextImage unoptimized src={src} alt={rest.alt ?? ""} quality={quality ? Number(quality) : 75} {...(rest as any)} />;
   }
 
   return (

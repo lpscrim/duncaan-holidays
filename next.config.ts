@@ -4,8 +4,8 @@ const nextConfig: NextConfig = {
   staticPageGenerationTimeout: 180,
 
   images: {
-    // Cloudinary handles optimization; disable Next.js image optimization
-    unoptimized: true,
+    // Don't set `unoptimized` here: it also stops Cloudinary resizing photos.
+    // Non-Cloudinary images opt out individually instead.
     qualities: [70, 75],
     remotePatterns: [
       {

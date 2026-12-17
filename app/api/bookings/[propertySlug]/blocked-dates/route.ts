@@ -1,9 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import { formatDateForInput, getBlockedRangesFromICal } from "@/lib/ical";
+import { getBlockedRanges } from "@/lib/availability";
+import { formatDateForInput } from "@/lib/ical";
 import { NextRequest, NextResponse } from "next/server";
-
-// Pending bookings older than this are considered abandoned and do not block dates
-const PENDING_TTL_MINUTES = 30;
 
 /**
  * GET /api/bookings/[propertySlug]/blocked-dates
@@ -12,6 +10,8 @@ const PENDING_TTL_MINUTES = 30;
  * for the given property. Sources:
  *  1. iCal feeds configured on the property (external channels: Airbnb, Booking.com, …)
  *  2. Local confirmed/recent-pending direct bookings
+ *
+ * Returns 503 if a feed can't be read, so guests aren't shown booked dates as free.
  */
 export async function GET(
   _req: NextRequest,
@@ -27,24 +27,16 @@ export async function GET(
     return NextResponse.json({ error: "Property not found" }, { status: 404 });
   }
 
-  // 1. iCal blocked ranges (cached 15 min by Next.js fetch)
-  const icalRanges = await getBlockedRangesFromICal(property.icalUrls);
-
-  // 2. Local bookings for this property
-  const cutoff = new Date(Date.now() - PENDING_TTL_MINUTES * 60 * 1000);
-  const localBookings = await prisma.booking.findMany({
-    where: {
-      propertyId: property.id,
-      OR: [
-        { status: "confirmed" },
-        { status: "pending", createdAt: { gte: cutoff } },
-      ],
-    },
-    select: { checkIn: true, checkOut: true },
-  });
+  let blocked;
+  try {
+    blocked = await getBlockedRanges(property);
+  } catch (error) {
+    console.error(`Could not check availability for ${propertySlug}`, error);
+    return NextResponse.json({ error: "Could not check availability" }, { status: 503 });
+  }
 
   // Send plain YYYY-MM-DD dates so they don't shift by a day in the guest's time zone.
-  const all = [...icalRanges, ...localBookings].map((r) => ({
+  const all = blocked.map((r) => ({
     checkIn: formatDateForInput(r.checkIn),
     checkOut: formatDateForInput(r.checkOut),
   }));
