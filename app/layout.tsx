@@ -5,6 +5,7 @@ import Footer from "./_components/Layout/Footer";
 import LenisScroll from "./_components/Animations/LenisScroll";
 import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
+import { getContactEmail } from "@/lib/contact";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";
 import { getSeasonPricing, type SeasonPricing } from "@/lib/seasonPricing";
 import { Analytics } from "@vercel/analytics/next";
@@ -97,7 +98,7 @@ export default async function RootLayout({
       "@type": "Place",
       name: "Isle of Skye, Scotland",
     },
-    ...(config.contact_email && { email: config.contact_email }),
+    email: getContactEmail(config),
     ...(config.contact_phone && { telephone: config.contact_phone }),
   };
 
@@ -128,7 +129,7 @@ export default async function RootLayout({
         {children}
         <Footer
           siteName={config.site_name}
-          contactEmail={config.contact_email}
+          contactEmail={getContactEmail(config)}
           contactPhone={config.contact_phone}
           properties={propertyLinks}
         />
