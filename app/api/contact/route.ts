@@ -1,5 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getSiteConfig } from "@/lib/data";
+import { parseDateInput } from "@/lib/ical";
+import { formatPence, getSeasonPricing, quoteStay } from "@/lib/seasonPricing";
+
+/** Work the total out here rather than trusting a figure sent by the browser. */
+async function describeTotal(propertySlug: string, checkIn: string, checkOut: string) {
+  if (!propertySlug || !checkIn || !checkOut) return "";
+  const from = parseDateInput(checkIn);
+  const to = parseDateInput(checkOut);
+  const days = (to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24);
+  if (!(days > 0 && days < 400)) return "";
+
+  const pricing = getSeasonPricing(await getSiteConfig(), propertySlug);
+  if (!pricing) return "";
+
+  const quote = quoteStay(from, to, pricing);
+  const parts = [
+    ...(quote.lowNights ? [`${quote.lowNights} low season × ${formatPence(pricing.low)}`] : []),
+    ...(quote.highNights ? [`${quote.highNights} high season × ${formatPence(pricing.high)}`] : []),
+    ...(quote.unpricedNights ? [`${quote.unpricedNights} with no set rate`] : []),
+  ].join(", ");
+  return quote.unpricedNights
+    ? `To be confirmed (nights: ${parts})`
+    : `${formatPence(quote.total)} (nights: ${parts})`;
+}
 
 function escapeHtml(value: string) {
   return value
@@ -49,6 +74,7 @@ export async function POST(request: NextRequest) {
   const checkIn = String(body["check-in"] ?? "").trim();
   const checkOut = String(body["check-out"] ?? "").trim();
   const partySize = String(body["party-size"] ?? "").trim();
+  const total = await describeTotal(String(body["property-slug"] ?? "").trim(), checkIn, checkOut);
 
   const detailRows: [string, string][] = [
     ["Name", `${firstName} ${lastName}`],
@@ -58,6 +84,7 @@ export async function POST(request: NextRequest) {
     ...(checkIn ? [["Check-in", checkIn] as [string, string]] : []),
     ...(checkOut ? [["Check-out", checkOut] as [string, string]] : []),
     ...(partySize ? [["Guests", partySize] as [string, string]] : []),
+    ...(total ? [["Total shown to guest", total] as [string, string]] : []),
   ];
 
   const html = `

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getBlockedRangesFromICal, isAvailable, parseDateInput } from "@/lib/ical";
+import { getSeasonPricing, quoteStay, seasonPricingKey } from "@/lib/seasonPricing";
 import Stripe from "stripe";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -98,16 +99,32 @@ export async function POST(req: NextRequest) {
   }
 
   // ── Pricing ──────────────────────────────────────────────────────────────────
-  let nightlyRatePence: number;
-  if (property.nightlyRate > 0) {
-    nightlyRatePence = property.nightlyRate;
-  } else {
-    const cfg = await prisma.siteConfig.findUnique({ where: { key: "nightly_rate" } });
-    nightlyRatePence = Math.round(parseFloat(cfg?.value ?? "100") * 100);
-  }
+  const seasonKey = seasonPricingKey(propertySlug);
+  const seasonConfig = await prisma.siteConfig.findUnique({ where: { key: seasonKey } });
+  const seasonPricing = getSeasonPricing({ [seasonKey]: seasonConfig?.value ?? "" }, propertySlug);
 
-  const roundToNearest10 = (p: number) => Math.round(p / 1000) * 1000;
-  const totalAmount = nights * roundToNearest10(nightlyRatePence);
+  let totalAmount: number;
+  if (seasonPricing) {
+    const quote = quoteStay(checkInDate, checkOutDate, seasonPricing);
+    if (quote.unpricedNights > 0) {
+      return NextResponse.json(
+        { error: "Those dates are priced on request. Please contact us to book." },
+        { status: 400 }
+      );
+    }
+    totalAmount = quote.total;
+  } else {
+    let nightlyRatePence: number;
+    if (property.nightlyRate > 0) {
+      nightlyRatePence = property.nightlyRate;
+    } else {
+      const cfg = await prisma.siteConfig.findUnique({ where: { key: "nightly_rate" } });
+      nightlyRatePence = Math.round(parseFloat(cfg?.value ?? "100") * 100);
+    }
+
+    const roundToNearest10 = (p: number) => Math.round(p / 1000) * 1000;
+    totalAmount = nights * roundToNearest10(nightlyRatePence);
+  }
 
   const platformFee = Math.round(totalAmount * PLATFORM_FEE_PCT);
   // Stripe UK domestic card processing estimate (1.5% + 20p)

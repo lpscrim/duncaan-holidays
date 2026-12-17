@@ -5,11 +5,13 @@ import ContactButton from "../Contact/ContactButton";
 import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
 import { bookingEnabled } from "@/lib/features";
+import type { SeasonPricing } from "@/lib/seasonPricing";
 
 interface PropertyLink {
   slug: string;
   name: string;
   minNights?: number;
+  seasonPricing?: SeasonPricing;
 }
 
 interface HeaderProps {
@@ -90,6 +92,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
                 propertyName={currentProperty?.name}
                 propertySlug={currentProperty?.slug}
                 minNights={currentProperty?.minNights}
+                seasonPricing={currentProperty?.seasonPricing}
               >
                 BOOK
               </ContactButton>

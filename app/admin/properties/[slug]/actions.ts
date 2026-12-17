@@ -2,6 +2,7 @@
 
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { normaliseSeasonPricing, seasonPricingKey, type SeasonPricing } from "@/lib/seasonPricing";
 import { revalidatePath } from "next/cache";
 
 export async function updateProperty(
@@ -16,6 +17,7 @@ export async function updateProperty(
     minNights?: number;
     reviewsWidgetId?: string;
     thingsToKnow?: Record<string, string>;
+    seasonPricing?: SeasonPricing;
   }
 ) {
   const session = await auth();
@@ -35,6 +37,12 @@ export async function updateProperty(
       ...(data.thingsToKnow !== undefined && { thingsToKnow: JSON.stringify(data.thingsToKnow) }),
     },
   });
+
+  if (data.seasonPricing !== undefined) {
+    const key = seasonPricingKey(slug);
+    const value = JSON.stringify(normaliseSeasonPricing(data.seasonPricing));
+    await prisma.siteConfig.upsert({ where: { key }, update: { value }, create: { key, value } });
+  }
 
   revalidatePath("/admin/properties");
   revalidatePath(`/admin/properties/${slug}`);

@@ -6,8 +6,10 @@ import { Elements } from "@stripe/react-stripe-js";
 import type { DateRange } from "react-day-picker";
 import BookingCalendar from "./BookingCalendar";
 import PaymentForm from "./PaymentForm";
+import StayTotal from "./StayTotal";
 import Button from "@/_components/UI/Button";
 import { formatDateForInput } from "@/lib/ical";
+import { quoteStay, type SeasonPricing } from "@/lib/seasonPricing";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
@@ -24,9 +26,10 @@ interface BookingFormProps {
   propertySlug: string;
   nightlyRate: number; // effective rate in whole £
   minNights: number;
+  seasonPricing?: SeasonPricing;
 }
 
-export default function BookingForm({ propertySlug, nightlyRate, minNights }: BookingFormProps) {
+export default function BookingForm({ propertySlug, nightlyRate, minNights, seasonPricing }: BookingFormProps) {
   const [step, setStep] = useState<Step>("dates");
   const [range, setRange] = useState<DateRange | undefined>();
   const [details, setDetails] = useState<GuestDetails>({
@@ -60,10 +63,14 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
       : 0;
 
   const estimatedTotal = selectedNights * nightlyRate;
+  const hasUnpricedNights =
+    seasonPricing && range?.from && range?.to
+      ? quoteStay(range.from, range.to, seasonPricing).unpricedNights > 0
+      : false;
 
   const handleProceedToDetails = () => {
     if (!range?.from || !range?.to || selectedNights < 1) return;
-    if (selectedNights < minNights) return;
+    if (selectedNights < minNights || hasUnpricedNights) return;
     setStep("details");
   };
 
@@ -160,12 +167,14 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                       year: "numeric",
                     })}
                   </p>
-                  <p className="font-semibold text-strong mt-0.5">
+                  {!seasonPricing && (
+                    <p className="font-semibold text-strong mt-0.5">
                       £{estimatedTotal.toFixed(2)} estimated total
                     </p>
+                  )}
                   {/* rateSource kept for compat — iCal-only now */}
                 </div>
-                {selectedNights >= minNights && (
+                {selectedNights >= minNights && !hasUnpricedNights && (
                   <Button
                     onClick={handleProceedToDetails}
                     className="bg-foreground text-accent text-sm font-medium px-5 py-2.5 rounded-md"
@@ -174,6 +183,7 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights }: Bo
                   </Button>
                 )}
               </div>
+              {seasonPricing && <StayTotal range={range} pricing={seasonPricing} />}
               {selectedNights < minNights && (
                 <p className="text-sm text-secondary bg-surface-soft border border-soft rounded-md px-3 py-2">
                   Minimum stay is {minNights} night{minNights !== 1 ? "s" : ""}. Please select{" "}
