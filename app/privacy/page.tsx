@@ -78,9 +78,9 @@ export default async function PrivacyPage() {
 
         <Section title="How long we keep it">
           <p>
-            If you don’t go on to book, we delete your enquiry within 12 months. If you stay with us, we
-            keep booking and payment records for up to six years after the end of the tax year they
-            relate to.
+            We keep enquiries only for as long as we need them, and review them at least once a year to
+            delete those we no longer need. If you stay with us, we keep booking and payment records for
+            as long as tax law requires, usually up to six years.
           </p>
         </Section>
 
