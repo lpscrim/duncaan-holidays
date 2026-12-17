@@ -92,6 +92,18 @@ export function formatPence(pence: number): string {
   })}`;
 }
 
+/** Nightly rates in use, e.g. "£330–£370 per night". Undefined when none are set. */
+export function formatPriceRange(pricing: SeasonPricing | undefined): string | undefined {
+  if (!pricing) return undefined;
+  const rates = (["low", "high"] as const)
+    .filter((season) => pricing[season] > 0 && pricing.months.includes(season))
+    .map((season) => pricing[season])
+    .sort((a, b) => a - b);
+  if (rates.length === 0) return undefined;
+  const [min, max] = [rates[0], rates[rates.length - 1]];
+  return `${min === max ? formatPence(min) : `${formatPence(min)}–${formatPence(max)}`} per night`;
+}
+
 /** e.g. "Mar–Apr, Sep–Oct" */
 export function formatSeasonMonths(months: (Season | null)[], season: Season | null): string {
   const runs: string[] = [];

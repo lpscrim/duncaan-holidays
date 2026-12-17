@@ -6,6 +6,7 @@ import About from "@/app/_components/Home/About";
 import Gallery from "@/app/_components/Home/Gallery";
 import BnbRoomList from "@/_components/Property/BnbRoomList";
 import { getSiteUrl } from "@/app/lib/siteUrl";
+import { formatPriceRange, getSeasonPricing } from "@/lib/seasonPricing";
 
 interface Props {
   params: Promise<{ propertySlug: string }>;
@@ -79,6 +80,8 @@ export default async function PropertyPage({ params }: Props) {
 
   const tagline = config.site_tagline || undefined;
 
+  const priceRange = formatPriceRange(getSeasonPricing(config, propertySlug));
+
   // Structured data ties this property to the Isle of Skye for local search relevance.
   const lodgingJsonLd = {
     "@context": "https://schema.org",
@@ -95,9 +98,7 @@ export default async function PropertyPage({ params }: Props) {
       latitude: property.latitude,
       longitude: property.longitude,
     },
-    ...(property.nightlyRate > 0 && {
-      priceRange: `£${Math.round(property.nightlyRate / 100)}+`,
-    }),
+    ...(priceRange && { priceRange }),
   };
 
   // BnB group: show room listing instead of booking CTA
