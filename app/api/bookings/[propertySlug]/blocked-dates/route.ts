@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { getBlockedRangesFromICal } from "@/lib/ical";
+import { formatDateForInput, getBlockedRangesFromICal } from "@/lib/ical";
 import { NextRequest, NextResponse } from "next/server";
 
 // Pending bookings older than this are considered abandoned and do not block dates
@@ -43,10 +43,11 @@ export async function GET(
     select: { checkIn: true, checkOut: true },
   });
 
-  const all = [
-    ...icalRanges.map((r) => ({ checkIn: r.checkIn, checkOut: r.checkOut })),
-    ...localBookings,
-  ];
+  // Send plain YYYY-MM-DD dates so they don't shift by a day in the guest's time zone.
+  const all = [...icalRanges, ...localBookings].map((r) => ({
+    checkIn: formatDateForInput(r.checkIn),
+    checkOut: formatDateForInput(r.checkOut),
+  }));
 
   return NextResponse.json(all);
 }

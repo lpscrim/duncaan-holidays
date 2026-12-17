@@ -2,11 +2,17 @@ import { prisma } from "@/lib/prisma";
 import { getBlockedRangesFromICal, isAvailable, parseDateInput } from "@/lib/ical";
 import { getSeasonPricing, quoteStay, seasonPricingKey } from "@/lib/seasonPricing";
 import Stripe from "stripe";
+import { bookingEnabled } from "@/lib/features";
 import { NextRequest, NextResponse } from "next/server";
 
 const PLATFORM_FEE_PCT = 0.015; // 1.5% platform cut
 
 export async function POST(req: NextRequest) {
+  // Online booking is switched off (see lib/features.ts).
+  if (!bookingEnabled) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   const body = (await req.json()) as {
     propertySlug: string;
     checkIn: string;
