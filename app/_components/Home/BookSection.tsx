@@ -108,7 +108,7 @@ export default function BookSection({
 
         <div className="relative z-10 grid min-h-[75svh] items-center gap-8 px-5 py-8 lg:py-16 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-12">
           <div className="max-w-xl text-background">
-            <p className="mb-4 inline-flex px-3 py-1 text-xs font-semibold uppercase tracking-[0.5em] text-background/80 backdrop-blur-sm">
+            <p className="mb-4 inline-flex py-1 text-xs font-semibold uppercase tracking-[0.5em]">
               Booking
             </p>
             <h2 className="text-4xl font-bold tracking-tight md:text-5xl xl:text-6xl">
