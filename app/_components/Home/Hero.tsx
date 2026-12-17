@@ -2,7 +2,6 @@ import { getSection } from "@/lib/data";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import HeroParallax from "./HeroParallax";
-import { getPropertyDetails } from "@/lib/propertyDetails";
 
 const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
@@ -23,12 +22,7 @@ export default async function Hero({ propertySlug, propertyName, tagline }: Hero
   const section = await getSection(sectionSlug);
   const coverMedia = section?.images?.[0];
   const displayTitle = section?.title || propertyName;
-  const baseTagline = section?.subtitle || tagline;
-  const locality = propertySlug ? getPropertyDetails(propertySlug)?.locality : undefined;
-  const displayTagline =
-    locality && !baseTagline?.toLowerCase().includes(locality.toLowerCase())
-      ? [locality, baseTagline].filter(Boolean).join(", ")
-      : baseTagline;
+  const displayTagline = section?.subtitle || tagline;
   const isVideo = coverMedia?.resourceType === "video";
 
   return (
