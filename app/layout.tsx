@@ -7,6 +7,7 @@ import { headers } from "next/headers";
 import { getSiteUrl } from "./lib/siteUrl";
 import { getSiteConfig, getActiveProperties } from "@/lib/data";
 import { getSeasonPricing, type SeasonPricing } from "@/lib/seasonPricing";
+import { Analytics } from "@vercel/analytics/next";
 
 type ActiveProperty = Awaited<ReturnType<typeof getActiveProperties>>[number];
 
@@ -131,6 +132,7 @@ export default async function RootLayout({
           contactPhone={config.contact_phone}
           properties={propertyLinks}
         />
+        <Analytics />
       </body>
     </html>
   );
