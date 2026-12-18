@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import type { DateRange } from "react-day-picker";
 import Button from "../UI/Button";
+import PrivacyNote from "./PrivacyNote";
 import BookingCalendar from "@/_components/Book/BookingCalendar";
 import SeasonRates from "@/_components/Book/SeasonRates";
 import StayTotal from "@/_components/Book/StayTotal";
@@ -605,7 +606,9 @@ export default function Contact({
                 </div>
               </div>
 
-              <div className="mt-10 flex items-center justify-center sm:justify-start w-full">
+              <PrivacyNote className="mt-8 text-center" />
+
+              <div className="mt-6 flex items-center justify-center sm:justify-start w-full">
                 <Button
                   type="submit"
                   disabled={isSubmitting || !minNightsMet}
