@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { useRouter } from "next/navigation";
 
@@ -28,9 +28,12 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const router = useRouter();
 
-  useEffect(() => {
+  // Reset local order when the server sends fresh data (e.g. after router.refresh()).
+  const [prevInitialImages, setPrevInitialImages] = useState(initialImages);
+  if (initialImages !== prevInitialImages) {
+    setPrevInitialImages(initialImages);
     setImages(initialImages);
-  }, [initialImages]);
+  }
 
   const persistOrder = async (nextImages: ImageItem[]) => {
     await Promise.all(

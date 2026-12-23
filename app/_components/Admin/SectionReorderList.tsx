@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import SectionCard from "@/_components/Admin/SectionCard";
 
@@ -29,9 +29,12 @@ export default function SectionReorderList({ initialSections }: SectionReorderLi
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const router = useRouter();
 
-  useEffect(() => {
+  // Reset local order when the server sends fresh data (e.g. after router.refresh()).
+  const [prevInitialSections, setPrevInitialSections] = useState(initialSections);
+  if (initialSections !== prevInitialSections) {
+    setPrevInitialSections(initialSections);
     setSections(initialSections);
-  }, [initialSections]);
+  }
 
   const persistOrder = async (nextSections: SectionItem[]) => {
     await fetch("/api/sections/reorder", {
