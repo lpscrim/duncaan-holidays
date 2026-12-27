@@ -112,14 +112,14 @@ export default async function PropertyRoomsPage({ params }: Props) {
     <section id="rooms" className="container mx-auto space-y-16 px-2 py-16 lg:py-24">
       <div className="text-center max-w-4xl mx-auto space-y-4 pt-12 pb-8 border-b border-foreground/20">
         <div className="px-4">
-          <h2 className="text-foreground/70 mb-4 md:mb-8 text-xl md:text-2xl lg:text-3xl font-medium tracking-wide">
+          <h2 className="text-foreground/70 mb-4 md:mb-8 text-lg md:text-xl lg:text-2xl font-medium tracking-wide">
             {property.name}
           </h2>
-          <h1 className="text-foreground text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl pb-4 md:pb-8">
+          <h1 className="text-foreground text-4xl font-bold tracking-tight md:text-5xl pb-4 md:pb-8">
              Rooms & Features
           </h1>
           
-          <p className="px-4 py-4 md:py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed mx-auto">
+          <p className="hidden px-4 py-4 md:py-6 text-foreground max-w-3xl text-lg xl:text-xl font-medium leading-relaxed mx-auto">
             {roomsIntro}
           </p>
         </div>
@@ -135,19 +135,19 @@ export default async function PropertyRoomsPage({ params }: Props) {
         const isEven = index % 2 === 0;
         const [hero, ...extras] = section.images;
         return (
-          <div key={section.id} className="space-y-4 py-8 xl:py-12">
+          <div key={section.id} className="space-y-4 py-6">
             <div className={`flex flex-col gap-y-8 ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} lg:items-start lg:justify-between`}>
               <div className="px-8 lg:px-12 py-4 flex-1  w-full">
-                <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl xl:text-5xl">
+                <h2 className="text-foreground text-3xl font-bold tracking-tight md:text-4xl">
                   {section.title || section.name}
                 </h2>
                 
-                  <div className="w-32 h-1 bg-accent my-4 rounded" />
+                  <div className="w-32 h-0.5 bg-accent my-4 rounded" />
                   {section.subtitle && (
-                    <p className="text-foreground/70 text-2xl mb-6 italic">{section.subtitle}</p>
+                    <p className="hidden text-foreground/70 text-2xl mb-6 italic">{section.subtitle}</p>
                   )}
                   <div
-                    className=" w-full mx-auto px-4 text-foreground text-lg xl:text-xl font-medium leading-relaxed"
+                    className=" w-full mx-auto px-4 italic text-foreground/70 text-xl lg:text-2xl leading-relaxed"
                     dangerouslySetInnerHTML={{
                       __html: formatRichText(section.description || "Description coming soon."),
                     }}

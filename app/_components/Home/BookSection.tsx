@@ -126,9 +126,7 @@ export default function BookSection({
             <div className="hidden w-full max-w-xl rounded-sm border border-white/20 bg-surface/95 p-5 shadow-[0_30px_80px_rgba(15,23,42,0.25)] backdrop-blur-sm md:p-6 lg:block">
               <div className="mb-5 flex items-baseline justify-between gap-3">
                 <div>
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-foreground/60">
-                    {propertyName || "Property"}
-                  </p>
+         
                   <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
                     Enquire about your stay
                   </h3>
@@ -197,7 +195,7 @@ export default function BookSection({
                       {seasonPricing && <StayTotal range={range} pricing={seasonPricing} />}
                       {propertyName && range?.from && range?.to && selectedNights < minNights && (
                         <p className="mt-2 text-sm font-medium text-foreground/80">
-                          Minimum stay: {minNights} night{minNights !== 1 ? "s" : ""}. Please select at least {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
+                          Please select at least {minNights - selectedNights} more night{minNights - selectedNights !== 1 ? "s" : ""}.
                         </p>
                       )}
                     </div>

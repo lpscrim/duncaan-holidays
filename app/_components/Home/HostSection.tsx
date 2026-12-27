@@ -48,7 +48,7 @@ export default function HostSection({
           </div>
 
           <div className="space-y-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-foreground/70">
+            <p className="text-sm hidden font-semibold uppercase tracking-[0.2em] text-foreground/70">
               Meet your host
             </p>
             <h3 className="text-3xl font-semibold tracking-tight text-foreground xl:text-3xl">
@@ -77,7 +77,7 @@ export default function HostSection({
                 href={reviewLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-sm bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
               >
                 See our reviews on Airbnb
               </Link>
