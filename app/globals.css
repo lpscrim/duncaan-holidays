@@ -170,6 +170,21 @@ textarea:focus-visible,
   --rdp-day_button-border-radius: 9999px;
 }
 
+/* Finger-sized days on phones, tighter once a mouse is likely */
+.calendar-popover .rdp-root {
+  --rdp-day-button-size: 38px;
+  --rdp-day-width: 40px;
+  --rdp-day-height: 40px;
+}
+
+@media (min-width: 768px) {
+  .calendar-popover .rdp-root {
+    --rdp-day-button-size: 32px;
+    --rdp-day-width: 34px;
+    --rdp-day-height: 34px;
+  }
+}
+
 .rdp-months {
   align-items: flex-start;
 }

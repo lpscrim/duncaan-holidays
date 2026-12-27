@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import type { DateRange } from "react-day-picker";
 import Button from "../UI/Button";
-import BookingCalendar from "@/_components/Book/BookingCalendar";
+import DateRangeField from "@/_components/Book/DateRangeField";
 import SeasonRates from "@/_components/Book/SeasonRates";
 import StayTotal from "@/_components/Book/StayTotal";
 import type { SeasonPricing } from "@/lib/seasonPricing";
@@ -435,21 +435,15 @@ export default function Contact({
                         {seasonPricing && (
                           <SeasonRates pricing={seasonPricing} className="mb-3 text-foreground" />
                         )}
-                        <BookingCalendar
+                        <DateRangeField
                           selected={range}
                           onSelect={setRange}
                           blockedRanges={blockedRanges}
                           status={availabilityStatus}
                           onRetry={reloadAvailability}
-                          numberOfMonths={1}
-                          compact
                           minNights={minNights}
+                          disabled={isSubmitting}
                         />
-                        <p className="mt-2 text-sm font-medium text-foreground/80">
-                          {range?.from && range?.to
-                            ? `${range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → ${range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
-                            : "Select your check-in and check-out dates"}
-                        </p>
                         {seasonPricing && <StayTotal range={range} pricing={seasonPricing} />}
                         {propertyName && range?.from && range?.to && selectedNights < minNights && (
                           <p className="mt-2 text-sm font-medium text-foreground/80">

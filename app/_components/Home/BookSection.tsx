@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { DateRange } from "react-day-picker";
 import ContactButton from "@/_components/Contact/ContactButton";
-import BookingCalendar from "@/_components/Book/BookingCalendar";
+import DateRangeField from "@/_components/Book/DateRangeField";
 import SeasonRates from "@/_components/Book/SeasonRates";
 import StayTotal from "@/_components/Book/StayTotal";
 import type { SeasonPricing } from "@/lib/seasonPricing";
@@ -172,26 +172,17 @@ export default function BookSection({
                 <div className="rounded-md border border-border bg-secondary/20 p-3">
                   <div className="grid grid-cols-1 gap-3">
                     <div>
-                      <span className="mb-2 block text-sm font-medium text-foreground/80">
-                        Check-in / Check-out
-                      </span>
                       <input type="hidden" name="check-in" value={range?.from ? formatDateForInput(range.from) : ""} />
                       <input type="hidden" name="check-out" value={range?.to ? formatDateForInput(range.to) : ""} />
-                      <BookingCalendar
+                      <DateRangeField
                         selected={range}
                         onSelect={setRange}
                         blockedRanges={blockedRanges}
                         status={availabilityStatus}
                         onRetry={reloadAvailability}
-                        numberOfMonths={1}
-                        compact
                         minNights={minNights}
+                        disabled={isSubmitting}
                       />
-                      <p className="mt-2 text-sm font-medium text-foreground/80">
-                        {range?.from && range?.to
-                          ? `${range.from.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} → ${range.to.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
-                          : "Select your check-in and check-out dates"}
-                      </p>
                       {seasonPricing && <StayTotal range={range} pricing={seasonPricing} />}
                       {propertyName && range?.from && range?.to && selectedNights < minNights && (
                         <p className="mt-2 text-sm font-medium text-foreground/80">
@@ -201,7 +192,7 @@ export default function BookSection({
                     </div>
 
                     <label className="block text-sm text-foreground/80">
-                      <span className="mb-2 block font-medium">Guests</span>
+                      <span className="hidden mb-2 block font-medium">Guests</span>
                       {propertyName === "The Rest" ? (
                         <select
                           name="party-size"
@@ -306,7 +297,7 @@ export default function BookSection({
                 <div className="flex justify-center">
                   <ContactButton
                     aria-label="Send enquiry"
-                    className="w-full max-w-sm rounded-sm bg-primary px-8 text-center py-4 text-md font-semibold shadow-sm uppercase tracking-wide text-foreground"
+                    className="w-full max-w-sm rounded-sm bg-primary px-6 text-center py-4 text-md font-semibold shadow-sm uppercase tracking-wide text-foreground"
                     contactPhone={contactPhone ?? undefined}
                     propertyName={propertyName}
                     propertySlug={propertySlug}

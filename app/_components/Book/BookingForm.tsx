@@ -4,7 +4,7 @@ import { useState, FormEvent } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import type { DateRange } from "react-day-picker";
-import BookingCalendar from "./BookingCalendar";
+import DateRangeField from "./DateRangeField";
 import PaymentForm from "./PaymentForm";
 import StayTotal from "./StayTotal";
 import Button from "@/_components/UI/Button";
@@ -136,7 +136,7 @@ export default function BookingForm({ propertySlug, nightlyRate, minNights, seas
       {/* Step 1: Date picker */}
       {step === "dates" && (
         <div className="space-y-8 py-4">
-          <BookingCalendar
+          <DateRangeField
             selected={range}
             onSelect={setRange}
             blockedRanges={blockedRanges}

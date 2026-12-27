@@ -15,7 +15,6 @@ interface BookingCalendarProps {
   status?: AvailabilityStatus;
   onRetry?: () => void;
   numberOfMonths?: number;
-  compact?: boolean;
 }
 
 export default function BookingCalendar({
@@ -26,9 +25,8 @@ export default function BookingCalendar({
   status = "ready",
   onRetry,
   numberOfMonths = 2,
-  compact = false,
 }: BookingCalendarProps) {
-  const [browsedMonth, setBrowsedMonth] = useState<Date>();
+  const [browsedMonth, setBrowsedMonth] = useState<Date | undefined>(selected?.from);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -54,7 +52,9 @@ export default function BookingCalendar({
   };
 
   // Once check-in is chosen, the day the next guest arrives can be used as check-out.
-  const changeoverDay = selected?.from && findBlockedNight(selected.from, maxBookingDate);
+  // The click after a full stay is a new check-in, so it no longer applies then.
+  const changeoverDay =
+    selected?.from && !selected.to && findBlockedNight(selected.from, maxBookingDate);
 
   const disabled = [
     { before: today },
@@ -89,10 +89,7 @@ export default function BookingCalendar({
 
   return (
     <div className="flex flex-col items-center">
-      <div
-        className={`w-full rounded-md border border-border bg-secondary/40 flex justify-center ${compact ? "py-4 px-2" : "py-8 px-8"}`}
-        style={{ minHeight: compact ? "auto" : "22rem" }}
-      >
+      <div className="flex w-full justify-center">
         <DayPicker
           mode="range"
           selected={selected}
@@ -103,8 +100,7 @@ export default function BookingCalendar({
           onMonthChange={setBrowsedMonth}
           weekStartsOn={1}
           numberOfMonths={numberOfMonths}
-          showOutsideDays
-          fixedWeeks
+          resetOnSelect
         />
       </div>
       <div role="status" className="w-full">
