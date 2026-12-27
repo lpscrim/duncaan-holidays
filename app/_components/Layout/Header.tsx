@@ -73,13 +73,13 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
         <div className="flex text-background w-full items-center justify-center relative">
           {/* Site/property name (fixed position left) */}
           <div className={`${isFixed ? "opacity-100" : "opacity-0"} flex xl:pl-10 items-center absolute left-4 sm:left-0 gap-x-4 transition-all duration-500`}>
-            <h3 className="hidden xl:block mt-1 font-light text-md lg:text-lg text-background font-simplifica text-center tracking-widest">
+            <h3 className="hidden sm:block mt-1 font-light text-md lg:text-lg text-background font-simplifica text-center tracking-widest">
               {currentProperty?.name ?? siteName}
             </h3>
           </div>
           
           {/* Main nav links */}
-          <div className="nav ml-5 xl:ml-12 mt-1 text-base/6 lg:text-lg/6 gap-x-8 xl:gap-x-16 items-center flex">
+          <div className="nav ml-5 xl:ml-12 mt-1 text-sm/6 lg:text-base/6 gap-x-8 xl:gap-x-16 items-center flex">
             <Link href={homeHref} className={navLinkClass}>HOME</Link>
             <Link href={roomsHref} className={navLinkClass}>ROOMS</Link>
             {bookingEnabled ? (
