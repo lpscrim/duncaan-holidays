@@ -82,14 +82,14 @@ export default async function Home() {
         }}
       />
       <div className="fixed inset-x-0 top-0 h-lvh z-0 bg-overlay" />
-      <div className="relative z-10 mx-auto mb-32 w-full max-w-4xl text-center space-y-6">
+      <div className="relative z-10 mx-auto mb-32 w-full max-w-5xl text-center space-y-6">
         <h1 className="space-y-6">
-          <span className="block text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white">{siteName}</span>{" "}
+          <span className="block text-5xl sm:text-7xl xl:text-8xl font-bold tracking-tight text-white">{siteName}</span>{" "}
           <span className="block text-2xl sm:text-3xl xl:text-4xl text-background">
             Holiday cottages on the Isle of Skye
           </span>
         </h1>
-        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-background sm:text-xl">
+        <p className="pt-4 mx-auto max-w-2xl text-sm leading-relaxed text-background sm:text-lg">
           Stay with Richard and Fiona in one of two self-catering homes between Broadford and Portree.
           Park House in Dunan is a spacious crofter’s cottage for up to six. The Rest in Sconser is a cosy
           annexe for two. Both have wide views of the sea and mountains.
@@ -107,7 +107,7 @@ export default async function Home() {
             <Link
               key={property.id}
               href={`/${property.slug}`}
-              className="group relative flex w-full max-w-md xl:max-w-lg flex-col overflow-hidden rounded-sm  bg-accent/70 hover:bg-accent/90 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_28px_90px_rgba(15,23,42,0.22)]"
+              className="group relative flex w-full max-w-md xl:max-w-lg flex-col overflow-hidden rounded-sm  bg-accent/70 hover:bg-accent/90 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_90px_rgba(15,23,42,0.22)]"
             >
               <div className="relative h-54 sm:h-64 w-full overflow-hidden ">
                 {heroImage ? (
@@ -118,7 +118,7 @@ export default async function Home() {
                     crop="fill"
                     gravity="auto"
                     sizes="(max-width: 768px) 100vw, 448px"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-101"
                     quality="auto"
                     format="auto"
                     dpr="auto"
@@ -131,10 +131,7 @@ export default async function Home() {
 
               <div className="flex flex-1 flex-col justify-between px-6 py-3 sm:px-7 sm:py-6">
                 <div>
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-foreground/60">
-                    {property.type === "group" ? "Property group" : "Stay with us"}
-                  </p>
-                  <h2 className="mt-3 text-2xl sm:text-[2rem] font-semibold tracking-tight text-foreground">
+                  <h2 className="text-2xl sm:text-[2rem] font-semibold tracking-tight text-foreground">
                     {property.name}
                   </h2>
                   {details && (
