@@ -73,7 +73,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
         <div className="flex text-background w-full items-center justify-center relative">
           {/* Site/property name (fixed position left) */}
           <div className={`${isFixed ? "opacity-100" : "opacity-0"} flex xl:pl-10 items-center absolute left-4 sm:left-0 gap-x-4 transition-all duration-500`}>
-            <h3 className="hidden sm:block mt-1 font-light text-base lg:text-lg text-background font-simplifica text-center tracking-widest">
+            <h3 className="hidden sm:block mt-1.5 font-light text-base lg:text-lg text-background font-simplifica text-center tracking-widest">
               {currentProperty?.name ?? siteName}
             </h3>
           </div>
