@@ -73,7 +73,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
         <div className="flex text-background w-full items-center justify-center relative">
           {/* Site/property name (fixed position left) */}
           <div className={`${isFixed ? "opacity-100" : "opacity-0"} flex xl:pl-10 items-center absolute left-4 sm:left-0 gap-x-4 transition-all duration-500`}>
-            <h3 className="hidden sm:block mt-1 font-light text-lg lg:text-xl text-background font-simplifica text-center tracking-widest">
+            <h3 className="hidden sm:block mt-1 font-light text-base lg:text-lg text-background font-simplifica text-center tracking-widest">
               {currentProperty?.name ?? siteName}
             </h3>
           </div>
@@ -110,7 +110,7 @@ if (pathname === "/" || pathname?.startsWith("/admin")) return null;
           {/* Contact button (right) */}
           <div className="hidden sm:flex items-center absolute right-3 sm:right-0 xl:pr-10 mt-2">
             <ContactButton aria-label="Contact" className="rounded-md shadow-none hover:shadow-none" contactPhone={contactPhone}>
-              <EnvelopeIcon className="size-5 sm:size-6 lg:size-7" />
+              <EnvelopeIcon className="size-5 lg:size-6" />
             </ContactButton>
           </div>
         </div>

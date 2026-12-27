@@ -1,4 +1,5 @@
 import { CldImage } from "@/_components/UI/CloudinaryImage";
+import LocationMap from "@/_components/Home/LocationMap";
 import type { ImageData } from "@/lib/data";
 import { formatRichText } from "@/lib/formatText";
 
@@ -51,13 +52,9 @@ export default function LocationSection({
 
             <div className="relative mx-auto lg:p-0 overflow-hidden w-full rounded-sm">
               <div className="relative overflow-hidden rounded-sm  border-strong aspect-3/2 w-full min-h-60 xl:min-h-116 mx-auto">
-                <iframe
+                <LocationMap
                   title={`${propertyName || "Property"} location map`}
                   src={`https://www.google.com/maps?q=${mapQuery}&z=12&output=embed`}
-                  className="h-full w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
                 />
               </div>
             </div>

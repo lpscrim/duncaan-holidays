@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type FeatureGroup = {
   title: string;
@@ -22,14 +22,59 @@ export default function FeatureSection({
   const featureGroups = groups && groups.length > 0 ? groups : [];
   const [openGroup, setOpenGroup] = useState<string | null>(() => featureGroups[0]?.title ?? null);
   const visibleCount = Math.max(1, Math.ceil(featureGroups.length / 2));
-  const visibleGroups = showAll
-    ? featureGroups
-    : featureGroups.slice(0, visibleCount);
+  const visibleGroups = featureGroups.slice(0, visibleCount);
+  const extraGroups = featureGroups.slice(visibleCount);
   const hasMoreGroups = featureGroups.length > visibleCount;
 
   if (featureGroups.length === 0 && (!features || features.length === 0)) {
     return null;
   }
+
+  const renderGroup = (group: FeatureGroup) => {
+    const isOpen = openGroup === group.title;
+
+    return (
+      <div key={group.title} className="bg-background">
+        <button
+          type="button"
+          onClick={() => {
+            setOpenGroup((current) => (current === group.title ? null : group.title));
+          }}
+          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
+          aria-expanded={isOpen}
+        >
+          <span className="text-lg font-semibold text-foreground sm:text-xl">
+            {group.title}
+          </span>
+          <span className="flex h-8 w-8 items-center justify-center text-xl text-foreground transition-transform">
+            {isOpen ? "−" : "+"}
+          </span>
+        </button>
+
+        <div
+          className={`grid transition-all duration-300 ease-out ${
+            isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="border-t border-border bg-secondary/10 px-5 py-4 text-lg leading-relaxed text-foreground/80 sm:px-6">
+              <ul className="grid gap-x-8 gap-y-2 md:grid-cols-2">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-lg text-foreground/80"
+                  >
+                    <span className="mt-3 h-1.5 w-1.5 rounded-full bg-foreground/70" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section id="features" className="container mx-auto scroll-mt-32 py-8 xl:py-16 xl:scroll-mt-28">
@@ -41,63 +86,39 @@ export default function FeatureSection({
         </div>
 
         {featureGroups.length > 0 ? (
-          <div className="divide-y divide-border">
-            {visibleGroups.map((group) => {
-              const isOpen = openGroup === group.title;
+          <div>
+            <div className="divide-y divide-border">{visibleGroups.map(renderGroup)}</div>
 
-              return (
-                <div key={group.title} className="bg-background">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpenGroup((current) => (current === group.title ? null : group.title));
-                    }}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-lg font-semibold text-foreground sm:text-xl">
-                      {group.title}
-                    </span>
-                    <span className="flex h-8 w-8 items-center justify-center text-xl text-foreground transition-transform">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-
-                  <div
-                    className={`grid transition-all duration-300 ease-out ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="border-t border-border bg-secondary/10 px-5 py-4 text-lg leading-relaxed text-foreground/80 sm:px-6">
-                        <ul className="grid gap-x-8 gap-y-2 md:grid-cols-2">
-                          {group.items.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-3 text-lg text-foreground/80"
-                            >
-                              <span className="mt-3 h-1.5 w-1.5 rounded-full bg-foreground/70" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+            {hasMoreGroups && (
+              <>
+                <div
+                  id="more-features"
+                  inert={!showAll}
+                  className={`grid transition-all duration-300 ease-out ${
+                    showAll ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="divide-y divide-border border-t border-border">
+                      {extraGroups.map(renderGroup)}
                     </div>
                   </div>
                 </div>
-              );
-            })}
 
-            {(hasMoreGroups || showAll) && (
-              <button
-                type="button"
-                onClick={() => setShowAll((prev) => !prev)}
-                className="m-4 bg-background/60 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
-              >
-                {showAll
-                  ? "Show less"
-                  : `Show all ${featureGroups.length} categories`}
-              </button>
+                <div className="border-t border-border p-4">
+                  <button
+                    type="button"
+                    onClick={() => setShowAll((prev) => !prev)}
+                    aria-expanded={showAll}
+                    aria-controls="more-features"
+                    className="bg-background/60 inline-flex items-center gap-2 rounded-md border border-foreground/30 px-5 py-3 text-sm font-semibold uppercase tracking-wide text-foreground transition hover:brightness-110"
+                  >
+                    {showAll
+                      ? "Show less"
+                      : `Show all ${featureGroups.length} categories`}
+                  </button>
+                </div>
+              </>
             )}
           </div>
         ) : (
