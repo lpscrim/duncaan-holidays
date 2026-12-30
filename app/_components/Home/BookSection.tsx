@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import type { DateRange } from "react-day-picker";
 import ContactButton from "@/_components/Contact/ContactButton";
 import DateRangeField from "@/_components/Book/DateRangeField";
@@ -15,7 +14,6 @@ type BookSectionProps = {
   propertyName?: string;
   propertySlug?: string;
   bookingDescription?: string | null;
-  bookingEnabled: boolean;
   contactPhone?: string | null;
   minNights?: number;
   seasonPricing?: SeasonPricing;
@@ -25,7 +23,6 @@ export default function BookSection({
   propertyName,
   propertySlug,
   bookingDescription,
-  bookingEnabled,
   contactPhone,
   minNights = 1,
   seasonPricing,
@@ -73,6 +70,11 @@ export default function BookSection({
         setSubmitMessage("Sorry, those dates have just been taken. Please choose different dates.");
         setRange(undefined);
         reloadAvailability();
+        return;
+      }
+
+      if (response.status === 429) {
+        setSubmitMessage("You've sent several messages in a short time. Please try again in a few minutes.");
         return;
       }
 
@@ -249,6 +251,7 @@ export default function BookSection({
                   <span className="mb-2 block font-medium">Message</span>
                   <textarea
                     name="message"
+                    maxLength={5000}
                     rows={4}
                     required
                     disabled={isSubmitting}
@@ -283,31 +286,19 @@ export default function BookSection({
                 </h3>
               </div>
 
-              {bookingEnabled ? (
-                <div className="flex justify-center ">
-                  <Link
-                    href={propertySlug ? `/${propertySlug}/book` : "/book"}
-                    aria-label="Book Now"
-                    className="block w-full max-w-sm rounded-sm bg-primary px-5 py-3 text-center text-sm font-semibold uppercase tracking-wide text-foreground"
-                  >
-                    Book now
-                  </Link>
-                </div>
-              ) : (
-                <div className="flex justify-center">
-                  <ContactButton
-                    aria-label="Send enquiry"
-                    className="w-full max-w-sm rounded-sm bg-primary px-6 text-center py-4 text-md font-semibold shadow-sm uppercase tracking-wide text-foreground"
-                    contactPhone={contactPhone ?? undefined}
-                    propertyName={propertyName}
-                    propertySlug={propertySlug}
-                    minNights={minNights}
-                    seasonPricing={seasonPricing}
-                  >
-                    Send enquiry
-                  </ContactButton>
-                </div>
-              )}
+              <div className="flex justify-center">
+                <ContactButton
+                  aria-label="Send enquiry"
+                  className="w-full max-w-sm rounded-sm bg-primary px-6 text-center py-4 text-md font-semibold shadow-sm uppercase tracking-wide text-foreground"
+                  contactPhone={contactPhone ?? undefined}
+                  propertyName={propertyName}
+                  propertySlug={propertySlug}
+                  minNights={minNights}
+                  seasonPricing={seasonPricing}
+                >
+                  Send enquiry
+                </ContactButton>
+              </div>
             </div>
           </div>
         </div>

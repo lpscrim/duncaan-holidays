@@ -7,9 +7,7 @@ import { NextRequest, NextResponse } from "next/server";
  * GET /api/bookings/[propertySlug]/blocked-dates
  *
  * Returns an array of { checkIn, checkOut } objects representing unavailable ranges
- * for the given property. Sources:
- *  1. iCal feeds configured on the property (external channels: Airbnb, Booking.com, …)
- *  2. Local confirmed/recent-pending direct bookings
+ * for the given property, from its iCal feeds (Airbnb, Booking.com, …).
  *
  * Returns 503 if a feed can't be read, so guests aren't shown booked dates as free.
  */

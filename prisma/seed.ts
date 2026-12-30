@@ -16,6 +16,12 @@ const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
+  const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim();
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword || adminPassword.length < 12) {
+    throw new Error("Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (at least 12 characters) before seeding.");
+  }
+
   console.log("Seeding database…");
 
   // Remove legacy content before reseeding to avoid stale cottage/annex records lingering.
@@ -42,8 +48,6 @@ async function main() {
   await prisma.property.deleteMany({ where: { slug: { in: ["cottage", "annex"] } } });
 
   // ── Admin user ──────────────────────────────────────────────────────────────
-  const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@example.com";
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "changeme";
   const hashed = await bcrypt.hash(adminPassword, 12);
   await prisma.adminUser.upsert({
     where: { email: adminEmail },

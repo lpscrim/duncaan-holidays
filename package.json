@@ -23,8 +23,6 @@
     "@prisma/adapter-libsql": "^7.10.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@stripe/react-stripe-js": "^6.5.0",
-    "@stripe/stripe-js": "^9.7.0",
     "@tiptap/extension-placeholder": "^3.31.0",
     "@tiptap/react": "^3.31.0",
     "@tiptap/starter-kit": "^3.31.0",
@@ -42,8 +40,7 @@
     "react-day-picker": "^10.0.1",
     "react-dom": "19.2.0",
     "react-google-reviews": "^1.8.0",
-    "resend": "^6.25.0",
-    "stripe": "^22.2.0"
+    "resend": "^6.25.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

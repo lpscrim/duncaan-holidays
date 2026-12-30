@@ -99,9 +99,6 @@ export const getAllPropertiesAdmin = async () => {
   if (!hasDatabase) return [];
   const properties = await prisma.property.findMany({
     orderBy: [{ parentId: "asc" }, { order: "asc" }],
-    include: {
-      bookings: { where: { status: "confirmed" }, select: { id: true } },
-    },
   });
   const hiddenIds = new Set(
     properties

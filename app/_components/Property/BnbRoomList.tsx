@@ -1,6 +1,4 @@
-import Link from "next/link";
 import ContactButton from "@/_components/Contact/ContactButton";
-import { bookingEnabled } from "@/lib/features";
 
 interface Room {
   id: string;
@@ -37,24 +35,15 @@ export default function BnbRoomList({ rooms, contactPhone }: { rooms: Room[]; co
               </p>
             )}
             {room.isActive ? (
-              bookingEnabled ? (
-                <Link
-                  href={`/${room.slug}/book`}
-                  className="inline-block bg-button text-accent px-5 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
-                >
-                  Book this room
-                </Link>
-              ) : (
-                <ContactButton
-                  aria-label="Enquire"
-                  className="inline-block bg-button text-accent px-5 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
-                  contactPhone={contactPhone}
-                  propertyName={room.name}
-                  minNights={room.minNights}
-                >
-                  Enquire
-                </ContactButton>
-              )
+              <ContactButton
+                aria-label="Enquire"
+                className="inline-block bg-button text-accent px-5 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
+                contactPhone={contactPhone}
+                propertyName={room.name}
+                minNights={room.minNights}
+              >
+                Enquire
+              </ContactButton>
             ) : (
               <span className="text-sm text-subtle">Not currently available</span>
             )}

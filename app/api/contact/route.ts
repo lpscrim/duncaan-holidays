@@ -7,6 +7,7 @@ import { buildGuestConfirmation } from "@/lib/guestConfirmation";
 import { getBlockedRanges } from "@/lib/availability";
 import { isAvailable, parseDateInput } from "@/lib/ical";
 import { prisma } from "@/lib/prisma";
+import { isRateLimited, rateLimitResponse } from "@/lib/rateLimit";
 import {
   formatPence,
   getSeasonPricing,
@@ -14,6 +15,23 @@ import {
   type SeasonPricing,
   type StayQuote,
 } from "@/lib/seasonPricing";
+
+const MAX_LENGTHS: Record<string, number> = {
+  "first-name": 100,
+  "last-name": 100,
+  email: 254,
+  message: 5000,
+  "form-type": 50,
+  "phone-number": 50,
+  country: 60,
+  property: 150,
+  "property-slug": 100,
+  "check-in": 30,
+  "check-out": 30,
+  "party-size": 10,
+};
+
+const HOUR_MS = 60 * 60 * 1000;
 
 /** Work the price out here rather than trusting a figure sent by the browser. */
 function describeTotal(quote: StayQuote, pricing: SeasonPricing) {
@@ -57,9 +75,14 @@ async function getStay(propertySlug: string, checkInValue: string, checkOutValue
 }
 
 export async function POST(request: NextRequest) {
+  const limited = rateLimitResponse(request, "contact", 5, 10 * 60 * 1000);
+  if (limited) return limited;
+
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object") throw new Error("Not an object");
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
@@ -67,6 +90,12 @@ export async function POST(request: NextRequest) {
   // Honeypot field — bots tend to fill every input, humans never see it.
   if (typeof body["bot-field"] === "string" && body["bot-field"].trim() !== "") {
     return NextResponse.json({ ok: true });
+  }
+
+  for (const [field, max] of Object.entries(MAX_LENGTHS)) {
+    if (String(body[field] ?? "").trim().length > max) {
+      return NextResponse.json({ error: "One of the fields is too long." }, { status: 400 });
+    }
   }
 
   const firstName = String(body["first-name"] ?? "").trim();
@@ -150,7 +179,8 @@ export async function POST(request: NextRequest) {
 
     // Guests can only be emailed from our own verified address.
     const fromAddress = process.env.CONTACT_FROM_EMAIL?.match(/[^\s<>]+@[^\s<>]+/)?.[0];
-    if (stay && fromAddress) {
+    // Anyone can type someone else's address, so cap how many each address can be sent.
+    if (stay && fromAddress && !isRateLimited(`confirmation:${email.toLowerCase()}`, 3, 24 * HOUR_MS)) {
       const siteName = config.site_name || "Dun Caan Holidays";
       const contactEmail = getContactEmail(config);
       const confirmation = buildGuestConfirmation({
