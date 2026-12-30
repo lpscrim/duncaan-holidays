@@ -9,9 +9,14 @@ import {
   isLoginLocked,
   recordLoginFailure,
 } from "@/lib/loginRateLimit";
+import { TRUSTED_COOKIE, readCookie, isTrusted } from "@/lib/adminOtp";
 
 class TooManyAttemptsError extends CredentialsSignin {
   code = "too_many_attempts";
+}
+
+class OtpRequiredError extends CredentialsSignin {
+  code = "otp_required";
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -56,6 +61,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           else await recordLoginFailure(identity);
         } catch (err) {
           console.error("[auth] rate limit update failed:", err);
+        }
+
+        // Second factor: the password alone is not enough. A browser becomes
+        // trusted only after entering the emailed code (see /api/admin/otp),
+        // which sets the admin_2fa cookie. Without it, refuse the session even
+        // when the password is correct — so sign-in can't skip the code.
+        if (user) {
+          const trustedCookie = readCookie(request?.headers.get("cookie"), TRUSTED_COOKIE);
+          if (!isTrusted(trustedCookie, user.email)) {
+            throw new OtpRequiredError();
+          }
         }
 
         return user;
