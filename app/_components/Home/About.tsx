@@ -1,6 +1,5 @@
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import { getSection, getSiteConfig } from "@/lib/data";
-import { bookingEnabled } from "@/lib/features";
 import { getSeasonPricing } from "@/lib/seasonPricing";
 import Reviews from "@/app/_components/Home/Reviews";
 import LocationSection from "@/_components/Home/LocationSection";
@@ -357,7 +356,6 @@ export default async function About({
           propertyName={propertyName}
           propertySlug={propertySlug}
           bookingDescription={config.booking_description}
-          bookingEnabled={bookingEnabled}
           contactPhone={config.contact_phone}
           minNights={minNights}
           seasonPricing={propertySlug ? getSeasonPricing(config, propertySlug) : undefined}

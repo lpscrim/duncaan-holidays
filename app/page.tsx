@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getActiveProperties, getSection, getSiteConfig } from "@/lib/data";
 import { CldImage } from "@/_components/UI/CloudinaryImage";
 import type { Metadata } from "next";
-import {bookingEnabled} from "@/lib/features";
 import { getSiteUrl } from "@/app/lib/siteUrl";
 import { buildPostalAddress, getPropertyDetails } from "@/lib/propertyDetails";
 import { SITE_DESCRIPTION } from "@/lib/siteDescription";
@@ -143,22 +142,6 @@ export default async function Home() {
                 </div>
                 
 
-                <div className=" flex items-end justify-between gap-3">
-                  
-                  <div className="space-y-1">
-                    {bookingEnabled && property.nightlyRate > 0 && (
-                      <p className="text-sm sm:text-base text-foreground/75">
-                        From{" "}
-                        <span className="font-semibold text-foreground">
-                          £{Math.round(property.nightlyRate / 100)}
-                        </span>{" "}
-                        / night
-                      </p>
-                    )}
-
-                  </div>
-                 
-                </div>
               </div>
             </Link>
             );

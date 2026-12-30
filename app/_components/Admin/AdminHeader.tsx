@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { usePathname, useRouter } from "next/navigation";
-import { bookingEnabled } from "@/lib/features";
 
 export default function AdminHeader() {
   const pathname = usePathname();
@@ -11,7 +10,6 @@ export default function AdminHeader() {
 
   const navLinks = [
     { href: "/admin", label: "Dashboard" },
-    ...(bookingEnabled ? [{ href: "/admin/bookings", label: "Bookings" }] : []),
     { href: "/", label: "Website" },
   ];
 

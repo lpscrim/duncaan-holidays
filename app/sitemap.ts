@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
 import { getActiveProperties } from "@/lib/data";
-import { bookingEnabled } from "@/lib/features";
 import { getSiteUrl } from "./lib/siteUrl";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -31,15 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     });
-
-    if (bookingEnabled && property.type !== "group") {
-      items.push({
-        url: `${baseUrl}/${property.slug}/book`,
-        lastModified: property.updatedAt ?? new Date(),
-        changeFrequency: "weekly",
-        priority: 0.8,
-      });
-    }
   }
 
   return items;

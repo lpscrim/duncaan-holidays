@@ -37,7 +37,8 @@ yarn-error.log*
 # vercel
 .vercel
 
-# database backups
+# local databases and backups
+*.db
 /backups/
 
 # typescript

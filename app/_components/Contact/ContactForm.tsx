@@ -323,6 +323,11 @@ export default function Contact({
         return;
       }
 
+      if (response.status === 429) {
+        setSubmitMessage("You've sent several messages in a short time. Please try again in a few minutes.");
+        return;
+      }
+
       if (response.ok) {
         setSubmitMessage("Thank you! Your message has been sent.");
         form.reset();
@@ -589,6 +594,7 @@ export default function Contact({
                     <textarea
                       id="message"
                       name="message"
+                      maxLength={5000}
                       rows={3}
                       required
                       disabled={isSubmitting}
