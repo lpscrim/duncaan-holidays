@@ -70,3 +70,33 @@ export async function clearLoginFailures({ emailKey }: LoginIdentity) {
     },
   });
 }
+
+export const MAX_OTP_TRIES = 5;
+
+const otpKey = (email: string) => `otp:${email.trim().toLowerCase().slice(0, 254)}`;
+
+/**
+ * Counts one try at an emailed sign-in code and returns the total in this 15-minute window.
+ * Call it before checking the code, so simultaneous guesses are all counted. New codes
+ * don't reset the count; a correct one does.
+ */
+export async function takeOtpTry(email: string): Promise<number> {
+  const key = otpKey(email);
+  const now = new Date();
+
+  await prisma.loginAttempt.updateMany({
+    where: { key, windowStart: { lt: new Date(now.getTime() - WINDOW_MS) } },
+    data: { count: 0, windowStart: now },
+  });
+
+  const row = await prisma.loginAttempt.upsert({
+    where: { key },
+    create: { key, count: 1, windowStart: now },
+    update: { count: { increment: 1 } },
+  });
+  return row.count;
+}
+
+export async function clearOtpTries(email: string) {
+  await prisma.loginAttempt.deleteMany({ where: { key: otpKey(email) } });
+}
