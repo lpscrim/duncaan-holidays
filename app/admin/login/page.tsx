@@ -18,7 +18,7 @@ export default function AdminLoginPage() {
       return "Too many failed attempts. Please try again in 15 minutes.";
     if (data.error === "send_failed")
       return "We couldn't send your code. Please try again in a moment.";
-    if (status === 401 || data.error === "invalid_credentials")
+    if (data.error === "invalid_credentials")
       return "Invalid email or password.";
     return data.error || "Something went wrong. Please try again.";
   };

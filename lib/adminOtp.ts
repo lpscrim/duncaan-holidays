@@ -4,9 +4,12 @@ import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
  * Email one-time-code (second factor) for the admin login.
  *
  * NextAuth verifies the password; this adds a 6-digit code emailed to the admin.
- * State lives in signed, httpOnly cookies — never in the database:
- *   • admin_otp — the pending challenge (hashed code + expiry + attempts), ~10 min
+ * State lives in signed, httpOnly cookies:
+ *   • admin_otp — the pending challenge (hashed code + expiry), ~10 min
  *   • admin_2fa — "this browser already passed 2FA for <email>", ~7 days
+ *
+ * Tries are counted in the LoginAttempt table (see takeOtpTry in loginRateLimit.ts),
+ * so they can't be reset from the browser.
  *
  * Signed with the NextAuth secret (already server-only), so there is no new env
  * var to set. `authorize` requires a valid admin_2fa cookie, so knowing the
@@ -18,7 +21,6 @@ export const TRUSTED_COOKIE = "admin_2fa";
 
 export const CODE_TTL_MS = 10 * 60 * 1000;
 export const TRUSTED_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-export const MAX_ATTEMPTS = 5;
 
 function signingKey(): Buffer {
   const secret = process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET;
@@ -26,20 +28,29 @@ function signingKey(): Buffer {
   return createHmac("sha256", secret).update("admin-otp-v1").digest();
 }
 
-export function sign(payload: Record<string, unknown>): string {
-  const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  const mac = createHmac("sha256", signingKey()).update(body).digest("base64url");
-  return `${body}.${mac}`;
+/** What a signed cookie is for. Part of the signature, so one kind can't be used as the other. */
+type Purpose = "otp" | "trusted";
+
+function mac(purpose: Purpose, body: string): Buffer {
+  return createHmac("sha256", signingKey()).update(`${purpose}.${body}`).digest();
 }
 
-export function verify<T = Record<string, unknown>>(token: string | undefined | null): T | null {
+export function sign(purpose: Purpose, payload: Record<string, unknown>): string {
+  const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  return `${body}.${mac(purpose, body).toString("base64url")}`;
+}
+
+export function verify<T = Record<string, unknown>>(
+  purpose: Purpose,
+  token: string | undefined | null,
+): T | null {
   if (!token || !token.includes(".")) return null;
-  const [body, mac] = token.split(".");
-  if (!body || !mac) return null;
-  const expected = createHmac("sha256", signingKey()).update(body).digest();
+  const [body, signature] = token.split(".");
+  if (!body || !signature) return null;
+  const expected = mac(purpose, body);
   let given: Buffer;
   try {
-    given = Buffer.from(mac, "base64url");
+    given = Buffer.from(signature, "base64url");
   } catch {
     return null;
   }
@@ -67,7 +78,7 @@ export function codesMatch(a: string, b: string): boolean {
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
-export type OtpState = { email: string; hash: string; exp: number; attempts: number };
+export type OtpState = { email: string; hash: string; exp: number };
 export type TrustedState = { email: string; exp: number };
 
 /** Read one cookie value out of a raw Cookie header (for use where only the header is available). */
@@ -82,7 +93,7 @@ export function readCookie(header: string | null | undefined, name: string): str
 }
 
 export function isTrusted(cookieValue: string | undefined, email: string): boolean {
-  const state = verify<TrustedState>(cookieValue);
+  const state = verify<TrustedState>("trusted", cookieValue);
   if (!state || state.exp < Date.now()) return false;
   return state.email.trim().toLowerCase() === email.trim().toLowerCase();
 }

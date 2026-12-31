@@ -3,17 +3,19 @@ import { compare } from "bcryptjs";
 import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
 import {
+  MAX_OTP_TRIES,
   buildLoginIdentity,
   clearLoginFailures,
+  clearOtpTries,
   isLoginLocked,
   recordLoginFailure,
+  takeOtpTry,
 } from "@/lib/loginRateLimit";
 import {
   OTP_COOKIE,
   TRUSTED_COOKIE,
   CODE_TTL_MS,
   TRUSTED_TTL_MS,
-  MAX_ATTEMPTS,
   sign,
   verify,
   generateCode,
@@ -108,9 +110,9 @@ export async function POST(request: NextRequest) {
     if (!(await sendCode(email, code))) {
       return NextResponse.json({ error: "send_failed" }, { status: 502 });
     }
-    const state: OtpState = { email, hash: hashCode(email, code), exp: Date.now() + CODE_TTL_MS, attempts: 0 };
+    const state: OtpState = { email, hash: hashCode(email, code), exp: Date.now() + CODE_TTL_MS };
     const res = NextResponse.json({ otpRequired: true });
-    res.cookies.set(OTP_COOKIE, sign(state), cookieOptions(CODE_TTL_MS));
+    res.cookies.set(OTP_COOKIE, sign("otp", state), cookieOptions(CODE_TTL_MS));
     return res;
   }
 
@@ -121,31 +123,37 @@ export async function POST(request: NextRequest) {
     if (!/^\d{6}$/.test(code)) {
       return NextResponse.json({ error: "Enter the 6-digit code." }, { status: 400 });
     }
-    const state = verify<OtpState>(request.cookies.get(OTP_COOKIE)?.value);
+    const state = verify<OtpState>("otp", request.cookies.get(OTP_COOKIE)?.value);
     const clearOtp = { ...cookieOptions(CODE_TTL_MS), maxAge: 0 };
     if (!state || state.exp < Date.now() || state.email.toLowerCase() !== email.toLowerCase()) {
       const res = NextResponse.json({ error: "Your code has expired. Request a new one." }, { status: 400 });
       res.cookies.set(OTP_COOKIE, "", clearOtp);
       return res;
     }
-    if (state.attempts >= MAX_ATTEMPTS) {
-      const res = NextResponse.json({ error: "Too many tries. Request a new code." }, { status: 429 });
-      res.cookies.set(OTP_COOKIE, "", clearOtp);
-      return res;
+
+    let tries: number;
+    try {
+      tries = await takeOtpTry(email);
+    } catch (err) {
+      // Without a count the limit can't be enforced, so don't check the code at all.
+      console.error("[admin 2FA] could not count the try:", err);
+      return NextResponse.json({ error: "Could not check the code. Try again shortly." }, { status: 500 });
+    }
+    if (tries > MAX_OTP_TRIES) {
+      return NextResponse.json({ error: "too_many_attempts" }, { status: 429 });
     }
     if (!codesMatch(hashCode(email, code), state.hash)) {
-      const remaining = MAX_ATTEMPTS - state.attempts - 1;
-      const res = NextResponse.json(
-        { error: remaining > 0 ? `Incorrect code. ${remaining} tries left.` : "Incorrect code." },
+      return NextResponse.json(
+        { error: `Incorrect code. Tries left: ${MAX_OTP_TRIES - tries}.` },
         { status: 401 },
       );
-      const next: OtpState = { ...state, attempts: state.attempts + 1 };
-      res.cookies.set(OTP_COOKIE, sign(next), cookieOptions(Math.max(state.exp - Date.now(), 1000)));
-      return res;
     }
+    await clearOtpTries(email).catch((err) => {
+      console.error("[admin 2FA] could not clear the tries:", err);
+    });
     const res = NextResponse.json({ ready: true });
     res.cookies.set(OTP_COOKIE, "", clearOtp);
-    res.cookies.set(TRUSTED_COOKIE, sign({ email, exp: Date.now() + TRUSTED_TTL_MS }), cookieOptions(TRUSTED_TTL_MS));
+    res.cookies.set(TRUSTED_COOKIE, sign("trusted", { email, exp: Date.now() + TRUSTED_TTL_MS }), cookieOptions(TRUSTED_TTL_MS));
     return res;
   }
 
