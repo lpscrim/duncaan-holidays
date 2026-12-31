@@ -96,7 +96,7 @@ export default function SectionReorderList({ initialSections }: SectionReorderLi
           }}
           className="cursor-grab active:cursor-grabbing"
         >
-          <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-subtle">
+          <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-subtle">
             <span>Drag to reorder</span>
           </div>
           <SectionCard

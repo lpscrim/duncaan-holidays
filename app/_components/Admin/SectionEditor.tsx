@@ -135,7 +135,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
           onClick={handleToggleVisibility}
           disabled={isTogglingVisibility}
           className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors disabled:opacity-60 cursor-pointer ${
-            isVisible ? "bg-secondary" : "bg-surface-muted"
+            isVisible ? "bg-foreground" : "bg-foreground/50"
           }`}
         >
           <span
@@ -184,7 +184,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               onChange={setDescription}
               placeholder="Section description..."
             />
-            <p className="mt-1 text-[11px] text-subtle">{DESCRIPTION_HINT}</p>
+            <p className="mt-1 text-xs text-subtle">{DESCRIPTION_HINT}</p>
           </div>
           <div className="flex items-center gap-3">
             <button
@@ -195,7 +195,7 @@ export default function SectionEditor({ section }: SectionEditorProps) {
               {isPending ? "Saving..." : "Save Text"}
             </button>
             {saved && (
-              <span className="text-primary text-sm font-medium">
+              <span className="text-green-800 text-sm font-medium">
                 ✓ Saved
               </span>
             )}

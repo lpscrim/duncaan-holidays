@@ -86,7 +86,7 @@ export default function PasswordChangeForm() {
       )}
 
       {success && (
-        <p className="text-sm text-primary bg-background border border-soft rounded px-3 py-2">{success}</p>
+        <p className="text-sm text-green-800 bg-background border border-soft rounded px-3 py-2">{success}</p>
       )}
 
       <button

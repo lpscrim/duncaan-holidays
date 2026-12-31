@@ -142,7 +142,7 @@ export default function ImageGrid({ sectionSlug, initialImages }: ImageGridProps
               />
             )}
             {index === 0 && (
-              <span className="absolute top-1 left-1 bg-secondary text-accent text-xs px-1.5 py-0.5 rounded">
+              <span className="absolute top-1 left-1 bg-secondary text-strong text-xs px-1.5 py-0.5 rounded">
                 {image.resourceType === "video" ? "Video" : "Cover"}
               </span>
             )}

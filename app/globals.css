@@ -133,6 +133,23 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
+/* The site scales 1rem down to 12.8px. These put admin text back to its usual size (12px to 24px)
+   without changing the spacing, and darken the faintest text. */
+.admin-controls {
+  --text-xs: 0.9375rem;
+  --text-sm: 1.09375rem;
+  --text-base: 1.25rem;
+  --text-lg: 1.40625rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.875rem;
+  --color-text-subtle: rgb(var(--rgb-foreground) / var(--alpha-text-muted));
+  font-size: var(--text-sm);
+}
+
+.admin-controls ::placeholder {
+  color: rgb(var(--rgb-foreground) / 0.64);
+}
+
 /* Shared command treatment for all admin actions. */
 .admin-controls button:not([role="switch"]) {
   background-color: var(--color-foreground);

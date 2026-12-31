@@ -112,7 +112,7 @@ export default function SiteConfigForm({ config }: SiteConfigFormProps) {
           {isPending ? "Saving..." : "Save Settings"}
         </button>
         {saved && (
-          <span className="text-primary text-sm font-medium">✓ Saved</span>
+          <span className="text-green-800 text-sm font-medium">✓ Saved</span>
         )}
       </div>
     </div>

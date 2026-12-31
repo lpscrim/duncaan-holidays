@@ -35,7 +35,7 @@ export default function SectionCard({ section }: SectionCardProps) {
           </div>
         )}
         {!section.isVisible && (
-          <span className="absolute top-2 right-2 bg-secondary text-accent text-xs px-2 py-0.5 rounded">
+          <span className="absolute top-2 right-2 bg-secondary text-strong text-xs px-2 py-0.5 rounded">
             Hidden
           </span>
         )}
