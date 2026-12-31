@@ -123,7 +123,7 @@ export default function AdminLoginPage() {
             </div>
 
             {error && (
-              <p className="text-button text-sm bg-surface-soft border border-soft rounded px-3 py-2">
+              <p className="text-danger text-sm bg-surface-soft border border-soft rounded px-3 py-2">
                 {error}
               </p>
             )}
@@ -155,7 +155,7 @@ export default function AdminLoginPage() {
             </div>
 
             {error && (
-              <p className="text-button text-sm bg-surface-soft border border-soft rounded px-3 py-2">
+              <p className="text-danger text-sm bg-surface-soft border border-soft rounded px-3 py-2">
                 {error}
               </p>
             )}

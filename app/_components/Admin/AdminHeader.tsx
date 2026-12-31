@@ -26,16 +26,16 @@ export default function AdminHeader() {
     <header className="bg-foreground text-background shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center gap-8">
-            <span className="font-bold text-lg tracking-wide">
+          <div className="flex items-center gap-2 sm:gap-8">
+            <span className="font-bold text-base sm:text-lg tracking-wide whitespace-nowrap">
               BnB Admin
             </span>
-            <nav className="flex gap-2 sm:gap-4">
+            <nav className="flex sm:gap-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm px-3 py-1.5 rounded transition-colors ${
+                  className={`text-sm px-2 sm:px-3 py-1.5 rounded transition-colors ${
                     pathname === link.href
                       ? "bg-overlay text-primary underline"
                       : "text-accent hover:text-primary hover:bg-overlay"
@@ -49,7 +49,7 @@ export default function AdminHeader() {
           <button
             type="button"
             onClick={handleSignOut}
-            className="text-sm text-subtle hover:text-accent px-3 py-1.5 rounded hover:bg-overlay transition-colors cursor-pointer"
+            className="text-sm text-subtle whitespace-nowrap hover:text-accent px-2 sm:px-3 py-1.5 rounded hover:bg-overlay transition-colors cursor-pointer"
           >
             Sign out
           </button>
